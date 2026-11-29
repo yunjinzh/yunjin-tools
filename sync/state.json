@@ -355,9 +355,38 @@
     },
     "appgprj_6b0a4e477e548191aab218ab52172bab": {
       "version": 1
+    },
+    "appgprj_6b0c1bee24588191ac166dca4a7211a9": {
+      "version": 2
+    },
+    "appgprj_6b0c225e476881918a3c71da555c59ed": {
+      "version": 1
+    },
+    "appgprj_6b0c3031ac6c8191aa12257df2be8935": {
+      "version": 1
+    },
+    "appgprj_6b0c3339d250819192f46783a4c323cb": {
+      "version": 1
     }
   },
-  "pending_verification": {},
+  "pending_verification": {
+    "appgprj_6b0c1bee24588191ac166dca4a7211a9": {
+      "module": "m157",
+      "version": 2
+    },
+    "appgprj_6b0c225e476881918a3c71da555c59ed": {
+      "module": "m158",
+      "version": 1
+    },
+    "appgprj_6b0c3031ac6c8191aa12257df2be8935": {
+      "module": "m159",
+      "version": 1
+    },
+    "appgprj_6b0c3339d250819192f46783a4c323cb": {
+      "module": "m160",
+      "version": 1
+    }
+  },
   "verified": {
     "appgprj_6afbcd27f570819193859b4c241e9f8c": {
       "module": "m143",

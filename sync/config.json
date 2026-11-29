@@ -10,6 +10,13 @@
     "new or updated delivery links in the owned Tools Atlas catalogue"
   ],
   "excluded_projects": {},
+  "source_file_exclusions": {
+    "appgprj_6b0c3339d250819192f46783a4c323cb": {
+      "source": ["assets/floorplan-reference.png", "dist/assets/floorplan-reference.png"],
+      "web": ["assets/floorplan-reference.png"],
+      "reason": "Original user-uploaded floor plan; keep at the source Site under its existing access policy."
+    }
+  },
   "publish_to": "main",
   "delete_policy": "never automatically remove existing modules",
   "failure_policy": "preserve existing working version and report the blocker once per source version",

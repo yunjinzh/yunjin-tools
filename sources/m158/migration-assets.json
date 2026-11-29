@@ -1,0 +1,13 @@
+{
+  "dist/assets/grounds.glb": "assets/71aea6d08d9198b0900ea74355c01eaab57a9507c1e805d9d53c0dda894344d4.glb",
+  "dist/assets/hall.glb": "assets/74a9d75280c21b07819cf0bee3af21703b2277546ededd7ff253556cdb520f47.glb",
+  "dist/assets/hall_lod1.glb": "assets/90c5d970a9b1a57300bb765e66be565b51bc8a624c70e34e05359e62ba414253.glb",
+  "dist/assets/reference.jpg": "assets/f9e834efac7cc97f71f9431d52bbdb8d6c4958368710d3915a171d6e3d2aafd4.jpg",
+  "dist/assets/terraces.glb": "assets/8c25b8c44941b8248965ca71259bd7634b1fae1f9a2479a0f21e4037cbe96d2d.glb",
+  "dist/assets/tree-a-far.glb": "assets/dcc136671df8d1ea3d23f86f5845673ee9ddae111c0bbdcd6059e4be6feb10c0.glb",
+  "dist/assets/tree-a-near.glb": "assets/3dd34aed6eddc2140b7b16f06a946dfb77500fd4912731835cb2399017d8dd02.glb",
+  "dist/assets/tree-b-far.glb": "assets/dc0298a6d95308297349573d6e8ae2ddcb8aeb81f53ec07b8b3f30b6152f2472.glb",
+  "dist/assets/tree-b-near.glb": "assets/70f11934540c836b6e40b3d3e899c40059f4608914b21b7c2755de874c999f8b.glb",
+  "dist/assets/tree-c-far.glb": "assets/7d97b7deeefd5d14055b47946348dd41d7cc9aa50c54e99fa21f2cda69f4b5fd.glb",
+  "dist/assets/tree-c-near.glb": "assets/4f522e8cf486f0de6481dcc78f6a8c3f0563ad6c584df0cb8aa6e699e8015b4e.glb"
+}

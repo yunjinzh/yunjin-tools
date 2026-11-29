@@ -1,0 +1,13 @@
+Three.js 0.180.0
+Copyright 2010-2025 Three.js authors. MIT license.
+https://github.com/mrdoob/three.js
+The full MIT license is included in THREE-LICENSE.txt.
+
+Draco decoder (distributed with Three.js)
+Copyright Google Inc. Apache License 2.0.
+https://github.com/google/draco
+https://www.apache.org/licenses/LICENSE-2.0
+
+The Forbidden City model is a procedural presentation reconstruction created
+for this project. Palace Museum reference information is cited in the project
+documentation; the model is not an official Palace Museum scan or survey.

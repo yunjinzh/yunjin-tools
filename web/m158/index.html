@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee4">
+<title>祈年殿 · 三维建筑图录</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<svg class="glyphs" aria-hidden="true"><defs>
+<symbol id="ic-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5.2" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="3.1"/><path d="m17.5 3 2 .5-.6 2"/></symbol>
+<symbol id="ic-walk" viewBox="0 0 24 24"><circle cx="14" cy="4.1" r="1.8"/><path d="m10.5 14 2-6 3.4 4.1 3.2.6M6.2 12.6l3.4-3.4 3-1.2m-2.1 6 4 2.7 1.1 4.3M10.5 14l-1.2 3.9-3 3"/></symbol>
+<symbol id="ic-route" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.2"/><circle cx="18.5" cy="6" r="2.2"/><path d="M7.9 17.5h7.8a3 3 0 0 0 0-6H9a2.8 2.8 0 1 1 0-5.5h7"/></symbol>
+<symbol id="ic-split" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><path d="M12 4.5v15M15 14l2-2 3 3"/></symbol>
+<symbol id="ic-reset" viewBox="0 0 24 24"><path d="M5 10a7.1 7.1 0 1 1 1.8 7M5 5v5h5"/></symbol>
+<symbol id="ic-full" viewBox="0 0 24 24"><path d="M4.5 9V4.5H9m6 0h4.5V9m0 6v4.5H15m-6 0H4.5V15"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24"><path d="M18.7 9.7c0 5.6-6.7 11-6.7 11s-6.7-5.4-6.7-11a6.7 6.7 0 1 1 13.4 0Z"/><circle cx="12" cy="9.4" r="2.3"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3.2"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="m8 5.5 10 6.5-10 6.5Z"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.8 9a2.3 2.3 0 1 1 3.1 2.1c-.8.3-1.1.7-1.1 1.9m.1 2.5v.2"/></symbol>
+</defs></svg>
+<header class="mast"><div class="signature"><span class="book-mark" aria-hidden="true">坛</span><div><h1>祈年殿</h1><span class="en-title" lang="en">Hall of Prayer for Good Harvests</span></div></div>
+<div class="header-actions"><button id="compare" aria-pressed="false" disabled><svg><use href="#ic-split"/></svg><span>原图比对</span></button><button id="reset" title="回到原图视角（R）" aria-label="回到原图视角" disabled><svg><use href="#ic-reset"/></svg></button><button id="full" title="全屏" aria-label="全屏"><svg><use href="#ic-full"/></svg></button></div></header>
+<main id="stage" aria-label="可交互三维建筑场景">
+<div id="viewframe"><canvas id="world" tabindex="0" aria-label="三维场景。可用鼠标环绕观察，或选择步行漫游。"></canvas><div id="split" hidden><img id="photo" alt="用户提供的祈年殿沙盘参考图"><div class="split-rule"><span>‹ ›</span></div><div class="split-label left">原始参考</div><div class="split-label right">三维重建</div><input id="splitRange" type="range" min="0" max="100" value="50" aria-label="原图和三维场景分隔位置"></div></div>
+<div id="loading" class="loading" role="status"><span class="spinner"></span><strong id="loadText">正在装配三维场景</strong><small id="loadProgress"></small></div>
+<div id="tourHud" class="tour-hud" hidden><button id="togglePlay" aria-label="暂停导览"><svg><use href="#ic-pause"/></svg></button><div class="tour-meta"><b id="tourChapter">南侧入口</b><input id="tourRange" type="range" min="0" max="1000" value="0" aria-label="导览进度"></div><span id="tourTime">0:00</span></div>
+<div id="touchPad" hidden aria-label="触屏移动方向"><button data-dir="w" aria-label="向前">↑</button><button data-dir="a" aria-label="向左">←</button><button data-dir="s" aria-label="向后">↓</button><button data-dir="d" aria-label="向右">→</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+</main>
+<footer class="dock"><div class="dock-left"><span class="little-compass" aria-hidden="true">✧</span><span id="modeCaption">原图视角</span></div>
+<nav class="mode-switch" aria-label="浏览方式"><button id="orbit" aria-pressed="true" disabled><svg><use href="#ic-orbit"/></svg><span>环绕观察</span></button><button id="walk" aria-pressed="false" disabled><svg><use href="#ic-walk"/></svg><span>步行漫游</span></button><button id="tour" aria-pressed="false" disabled><svg><use href="#ic-route"/></svg><span>路线导览</span></button></nav>
+<div class="dock-actions"><button id="points" aria-expanded="false" aria-controls="pointMenu" title="选择观察点" disabled><svg><use href="#ic-pin"/></svg><span>观察点</span></button><button id="help" aria-expanded="false" aria-controls="helpMenu" title="操作说明" aria-label="操作说明"><svg><use href="#ic-help"/></svg></button></div>
+<div id="pointMenu" class="flyout" hidden><h2>切换观察点</h2><button data-point="front">南侧御道 <span>正面全景</span></button><button data-point="upper">上层台面 <span>檐下细部</span></button><button data-point="side">东侧平台 <span>建筑侧影</span></button><button data-point="north">北侧广场 <span>背面全景</span></button><button data-point="garden">西侧林缘 <span>林地与铺装</span></button></div>
+<div id="helpMenu" class="flyout help-panel" hidden><h2>操作说明</h2><p><b>环绕</b> 拖动旋转，滚轮或双指缩放。</p><p><b>步行</b> WASD 或方向键移动，拖动转身。双击场景可锁定鼠标，Esc 解锁。触屏使用方向键和单指拖动。</p><p><b>导览</b> 点击暂停或拖动进度条。按 R 回到原图视角。</p></div>
+</footer><script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "祈年殿 · 原图对照",
+  "type": "perspective",
+  "position": [
+    -0.320699708,
+    598.267980193,
+    1375.527334756
+  ],
+  "target": [
+    -0.320699708,
+    0.144376805,
+    -0.062776821
+  ],
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "fov": 2.418424801,
+  "near": 20,
+  "far": 3500,
+  "referenceAspect": 1.3333333333333333,
+  "sourcePixels": [
+    1448,
+    1086
+  ],
+  "worldUnits": "model metres",
+  "viewingElevationDegrees": 23.5,
+  "projectionMethod": "long-focal-length fit of architectural lateral edges and near-parallel board sides",
+  "lighting": {
+    "sunPosition": [
+      -39,
+      105,
+      29
+    ],
+    "sunColor": "#fff1e2",
+    "sunIntensity": 2.3,
+    "ambientSky": "#fff4eb",
+    "ambientGround": "#c6afa2",
+    "ambientIntensity": 1.48,
+    "exposure": 1.0,
+    "background": "#e7d6c6",
+    "shadowFloorY": -1.66
+  }
+}

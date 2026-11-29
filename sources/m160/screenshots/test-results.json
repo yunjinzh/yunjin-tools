@@ -1,0 +1,75 @@
+{
+  "webgl": {
+    "renderer": true,
+    "revision": 1,
+    "drawCalls": 48,
+    "triangles": 48164
+  },
+  "launchToReadySeconds": 1.65,
+  "items": 6,
+  "orbitZoomPan": true,
+  "cameraPresets": 8,
+  "pngWithControls": [
+    3072,
+    1920
+  ],
+  "cleanPng": [
+    4096,
+    3094
+  ],
+  "walkRoutes": [
+    {
+      "room": "卧室 A",
+      "reachable": true,
+      "walkingDistance": 1.95,
+      "arrivalError": 0.029,
+      "arrived": true
+    },
+    {
+      "room": "客厅",
+      "reachable": true,
+      "walkingDistance": 0.45,
+      "arrivalError": 0.02,
+      "arrived": true
+    },
+    {
+      "room": "厨房",
+      "reachable": true,
+      "walkingDistance": 6.15,
+      "arrivalError": 0.01,
+      "arrived": true
+    },
+    {
+      "room": "卫生间",
+      "reachable": true,
+      "walkingDistance": 6.3,
+      "arrivalError": 0.022,
+      "arrived": true
+    },
+    {
+      "room": "卧室 B",
+      "reachable": true,
+      "walkingDistance": 9.15,
+      "arrivalError": 0.014,
+      "arrived": true
+    },
+    {
+      "room": "南阳台",
+      "reachable": true,
+      "walkingDistance": 12.38,
+      "arrivalError": 0.032,
+      "arrived": true
+    }
+  ],
+  "collisionChecks": {
+    "northWallStopsCamera": true,
+    "sofaBlocks": true,
+    "outsideBlocked": true,
+    "bedBlocks": true,
+    "openKitchenDoor": true
+  },
+  "mobileJoystickMoves": true,
+  "mobileNoHorizontalOverflow": true,
+  "errors": [],
+  "warnings": []
+}

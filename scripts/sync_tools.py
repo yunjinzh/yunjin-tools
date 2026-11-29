@@ -60,11 +60,13 @@ def plan(root, inventory):
             result.append({'action':'verify','project':pid,'version':version,'module':pending[pid]['module']})
     return result
 
-def copy_tree(source, destination, asset_stage, asset_index, web=False):
+def copy_tree(source, destination, asset_stage, asset_index, web=False, excluded_paths=()):
     mapping = {}
     destination.mkdir(parents=True)
     for file in sorted(source.rglob('*')):
         rel = file.relative_to(source)
+        if rel.as_posix() in excluded_paths:
+            continue
         if any(part in EXCLUDE for part in rel.parts) or file.is_symlink() or not file.is_file():
             continue
         if file.name.startswith('.env') and file.name not in {'.env.example','.env.sample','.env.template'}:
@@ -121,14 +123,17 @@ def import_site(root, metadata, source, web=None, entry='index.html', category='
         raise ValueError('Source checkout does not match the selected saved version')
     mid = previous['id'] if previous else f"m{max([int(m['id'][1:]) for m in modules] or [0])+1:03d}"
     index = read(root/'assets/index.json', {})
+    exclusions = read(root/'sync/config.json', {}).get('source_file_exclusions', {}).get(pid, {})
     (root/'sync').mkdir(exist_ok=True)
     # Inspect and stage every file before replacing an existing module.
     with tempfile.TemporaryDirectory(prefix='.stage-', dir=root/'sync') as temp:
         stage = Path(temp)
         (stage/'assets').mkdir()
-        source_map = copy_tree(source, stage/'source', stage/'assets', index)
+        source_map = copy_tree(source, stage/'source', stage/'assets', index,
+                               excluded_paths=exclusions.get('source', []))
         if web is not None:
-            copy_tree(web, stage/'web', stage/'assets', index, web=True)
+            copy_tree(web, stage/'web', stage/'assets', index, web=True,
+                      excluded_paths=exclusions.get('web', []))
         for file in (stage/'assets').iterdir():
             target = root/'assets'/file.name
             if not target.exists():

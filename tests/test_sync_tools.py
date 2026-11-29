@@ -48,6 +48,25 @@ class IncrementalSyncTests(unittest.TestCase):
         self.assertEqual(sync.plan(self.root,[]),[])
         self.assertEqual((self.root/'modules.json').read_bytes(),before)
 
+    def test_uploaded_reference_is_excluded_from_sources_web_and_deduplicated_assets(self):
+        uploaded=self.source/'dist/reference.png'
+        uploaded.write_bytes(b'User upload test fixture\n'*4000)
+        public=self.source/'dist/public/reference.png'
+        public.parent.mkdir();public.write_bytes(b'Public fixture')
+        subprocess.run(['git','-C',str(self.source),'add','dist'],check=True)
+        subprocess.run(['git','-C',str(self.source),'commit','-qm','Reference fixtures'],check=True)
+        sync.save(self.root/'sync/config.json', {'source_file_exclusions': {
+            'new-project': {'source':['dist/reference.png'], 'web':['reference.png']}}})
+        for version in [1,2]:
+            self.meta['version']=version
+            self.import_tool()
+            self.assertFalse((self.root/'sources/m002/dist/reference.png').exists())
+            self.assertFalse((self.root/'web/m002/reference.png').exists())
+            self.assertEqual(sync.read(self.root/'assets/index.json'),{})
+            self.assertEqual(sync.read(self.root/'sources/m002/migration-assets.json'),{})
+            self.assertEqual((self.root/'web/m002/public/reference.png').read_bytes(),b'Public fixture')
+        self.assertTrue(uploaded.exists())
+
     def test_drafts_are_skipped_and_unverified_imports_stay_pending(self):
         draft={**self.meta,'version':0,'status':'active'}
         self.assertEqual(sync.plan(self.root,[draft]),[])

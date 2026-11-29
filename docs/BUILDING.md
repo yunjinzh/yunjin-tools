@@ -135,3 +135,33 @@ Sites 保存版本为第 1 版，原始单文件源码位于 [sources/m156/dist/
 提供十二种文章风格、六种界面配色、实时预览、查找替换、撤销重做、历史快照、图片插入和富文本复制，可导出 Markdown、纯文本和带样式的独立 HTML。原始 HTML 作为文字呈现，外部图片默认不加载；用户可在设置中启用。文稿、偏好和快照保存在当前浏览器，原站与 Pages 不自动互通；原实现不协调多个标签页对同一文稿的写入。
 
 运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/mdstudio.mjs` 检查样式图册、主题、偏好、编辑与查找替换、导入取消及确认、历史恢复、内嵌图片、原生剪贴板、实际导出文件、模块隔离、390/360/800 像素布局及存储失败时的下载。入口和结果目录使用与墨页相同的 `APP_URL`、`QA_DIR` 参数。下载的 HTML 字节在独立空白文档中渲染并比对样式；云端浏览器限制 `file://` 导航，因此本轮不声称完成本地文件打开检查。未覆盖所有粘贴目标、打印成 PDF、超大文稿和真实手机输入法。
+
+## 空间工坊 · 场景与绘图工具（m157）
+
+第 2 版包含地形造景、地理勘景、自然物生成和效果线绘制四个独立工具。原始五个 HTML 保存在 [sources/m157/dist](../sources/m157/dist/)，对应源提交 `563a27142349c5a808b49525234f27f835f1a359`。它们自带脚本、样式和示例数据，无需安装依赖或后端；Pages 直接发布静态文件。
+
+网页中的“下载离线 ZIP”包含对应的原始单文件 HTML，解压后打开。这样可以避免把统一入口注入的运行时路径带入离线文件。运行 `python scripts/package_spatial_suite.py` 可从原始源码重建四个确定性 ZIP 和网页下载链接；该步骤不修改 `sources/`。修改源码版本后需重新打包，再运行统一构建和资源校验。
+
+地形支持配方、笔刷、16 位灰度高度图及 GLB/OBJ/FBX 等导出；自然物支持配方与种子、模型、矢量图和透明 PNG；效果线支持分层 ZIP。地理勘景内置纽约与北京离线样区，其他地点的搜索、建筑和高程数据依赖 Photon、Overpass 和 Mapzen 等外部服务。离线包保留这项联网边界，不保证任意地点都能获取数据。保留 OpenStreetMap、地形数据及 Three.js 的署名和许可；推测建筑高度不等同于测绘结果。
+
+## 祈年殿 · 地景档案（m158）
+
+第 1 版源码保存在 [sources/m158/dist](../sources/m158/dist/)，对应源提交 `207e47cce32f24c102e83b433513137c03f7b2aa`。这是静态 Three.js 建筑沙盘，包含祈年殿、台基、地面、树木的 GLB 与远近细节版本、参考图片和相机配置。先运行 `python scripts/restore_assets.py m158` 恢复去重资源，再通过 HTTP 静态服务器打开 `dist/index.html`；无独立安装或后端步骤。
+
+Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导览。GLB 由 Pages 同源提供，参考图片由统一资源映射读取，Three.js 及其许可保留。此次未重建上游三维资产，也未迁入原站用户数据。
+
+## 紫禁城 · 三维故宫（m159）
+
+第 1 版源码保存在 [sources/m159](../sources/m159/)，对应源提交 `4f8781398ba77c12536c25a41e1575f9179a4f54`。发布使用保存版本中的 `dist`，包含约 100 万三角面的模型、本地 Draco 解码器及 Three.js。运行 `python scripts/restore_assets.py m159` 恢复去重模型，再按[原始 README](../sources/m159/README.md)启动 HTTP 静态服务器；网页代码可用 `npm ci && npm run build` 重建。
+
+保留 10 个中轴地标、全景、俯视、自由漫游、自动导览、日照和 PNG 截图。模型是程序化展示级近似，原实现的漫游没有碰撞，不代表官方扫描或测绘数字孪生。原 README 提到的 `output/forbidden-city.blend` 不在该保存提交中，本次归档实际取得的建模脚本、网页源码与 GLB，不声称包含该 Blender 场景或重新执行上游 Blender 验收。Three.js MIT 与 Draco 的许可说明一并保留。
+
+四个模块的交互回归使用 `CHROMIUM_PATH=/usr/bin/chromium node tests/spatial-architecture.mjs`，覆盖真实下载、配方回读、模型载入、漫游、导览和 390px 移动视口。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后测试真实入口，线上页面不替换资源。离线 ZIP 检查实际下载字节与原始 HTML 一致，并将解出的 HTML 在独立上下文中运行、检查无需额外资源；不将此检查等同于所有浏览器的 `file://` 行为或真实手机性能验收。
+
+## 南序 · 两室住宅（m160）
+
+第 1 版的原始代码及生成模型来自提交 `884f1b3c2261583da9df53daa72cca25a8f0ac2b`，归档在 [sources/m160](../sources/m160/)。这是单层六空间住宅模型，43.1 m² 为源配置中六个图示面积之和，包含阳台；墙体、家具与日照属于概念细化，不用于施工或精确日照分析。Three.js r170 和相关组件的许可保留在 `THIRD-PARTY-NOTICES.txt`。
+
+本次使用保存版本中的静态 `dist`，保留外观、剖切、平面、房间选择、漫游、时间光照、PNG 截图及 GLB/配置下载。源项目附带的用户上传户型图及其副本不进入公开仓库，已为此项目登记持续生效的源文件排除路径。发布版的原图按钮打开原站，沿用其访问权限；其余原始 JavaScript 保留。详见[同步说明](../sources/m160/MIGRATION-NOTES.md)。
+
+运行 `python scripts/restore_assets.py m160` 后，可用 `python scripts/package_nanshu.py --source sources/m160/dist --output /tmp/nanshu-web` 重建公开静态适配。原始构建脚本要求本地存在原图；本仓库不提供该上传文件。`tests/spatial-architecture.mjs nanshu nanshu-mobile` 验证桌面模式、漫游、剖切设置、夜景、原图入口、实际 PNG/GLB/JSON 下载及手机房间面板和摇杆。PNG 验收使用 2048 长边，不代表已测试所有高分辨率导出或实际手机 GPU。
