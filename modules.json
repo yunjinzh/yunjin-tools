@@ -2416,5 +2416,21 @@
     "migration": "web",
     "web": "web/m161",
     "entry": "index.html"
+  },
+  {
+    "id": "m162",
+    "name": "地铸 Terraforma · 地景模型工作台",
+    "description": "从地图选区生成可打印的城市与地形模型",
+    "category": "空间与三维",
+    "original_url": "https://terraforma-relief-lab.yunjinzh.chatgpt.site",
+    "original_status": "原站已保存发布版本；按同步检查范围验证",
+    "source": "sources/m162",
+    "source_project": "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc",
+    "source_version": 1,
+    "source_commit": "95bf0c46bc26c4240fdc72463650535301c84903",
+    "kind": "web",
+    "migration": "web",
+    "web": "web/m162",
+    "entry": "index.html"
   }
 ]

@@ -173,3 +173,11 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 发布副本为动态卡片解析统一资源路径，并将离线下载改为预制 ZIP。恢复资源后，运行 `python scripts/package_landscape_archive.py --source sources/m161/dist --output /tmp/landscape-archive-web` 可重建适配副本。ZIP 为 34750994 字节，SHA-256 为 `632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94`；解压得到的 HTML 内置 129 张图片、字体和全部代码，原源码保持完整。详见[同步说明](../sources/m161/MIGRATION-NOTES.md)。
 
 运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/landscape-archive.mjs` 检查筛选、搜索、图片查看、漫游、平面图、导览、照明、390px 触控布局及禁用 WebGL 时的 Canvas 回退。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后检查真实入口，线上不替换资源；离线检查核对实际下载 ZIP 的字节、CRC、全部图片与字体，再将解出的原样 HTML 通过隔离的本地 HTTP 入口载入全新上下文，断网后验证操作和无额外资源请求。当前托管 Chromium 禁止 `file://`，因此未直接验证该协议，也不代表真实手机 GPU 或全部浏览器的性能验收。
+
+## 地铸 Terraforma · 地景模型工作台（m162）
+
+第 1 版静态运行文件保存在 [sources/m162/dist](../sources/m162/dist/)，对应提交 `95bf0c46bc26c4240fdc72463650535301c84903`。运行 `python scripts/restore_assets.py m162` 恢复去重图片后，通过 HTTP 静态服务器打开入口即可运行；原提交没有独立开发构建工程。Three.js、Leaflet、fflate 和 Manifold 的许可与本地 WASM 引擎一并保留，无独立后端或 API 密钥要求。
+
+保存版内置纽约与富士山样区，支持矩形或多边形选区、制造参数、分层轮廓预览及 3MF/STL 导出。其他区域依赖外部地图、地名、建筑与高程服务，来源和降级情况由原界面说明。发布副本适配动态资源路径，并对齐裁切边界与 Float32 底板尺寸，修复部分矩形选区在序列化时出现非流形边的问题；可用 `python scripts/prepare_terraforma.py --source sources/m162/dist --output /tmp/terraforma-web` 重建。详见[同步说明](../sources/m162/MIGRATION-NOTES.md)。
+
+运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/terraforma.mjs` 检查两处内置样区、模型重算与取消、选区约束、制造参数、切片预览、390px 布局、软件渲染和断网失败时保留旧模型。实际下载的 3MF/STL 另由 Python 独立解析，检查尺寸、单位、三角形、边闭合、方向、体积及两种格式的几何一致性。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后验证真实线上文件，不替换远程资源。本检查不代表任意外部地点的数据可用性、地理测量精度、真实手机性能或实际切片打印结果。

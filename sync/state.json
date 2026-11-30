@@ -370,9 +370,17 @@
     },
     "appgprj_6b0cb3e8d46881919e71c4770eb4a767": {
       "version": 1
+    },
+    "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc": {
+      "version": 1
     }
   },
-  "pending_verification": {},
+  "pending_verification": {
+    "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc": {
+      "module": "m162",
+      "version": 1
+    }
+  },
   "verified": {
     "appgprj_6afbcd27f570819193859b4c241e9f8c": {
       "module": "m143",
