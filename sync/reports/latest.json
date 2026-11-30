@@ -1,2265 +1,303 @@
 {
-  "completed_at": "2026-11-29T15:08:17.546961+00:00",
+  "completed_at": "2026-11-30T00:26:51.081193+00:00",
   "trigger": "Automation_9ccf5b150eac8191a04eee37c908d561",
   "result": "added",
-  "added": 4,
+  "added": 1,
   "updated": 0,
-  "catalogue_count": 160,
-  "summary": "新增空间工坊 v2、祈年殿地景档案 v1、三维故宫 v1、南序两室住宅 v1。四个模块的真实 HTTPS 入口、资源、交互和下载验证通过；空间工坊提供四个保留原始 HTML 的离线 ZIP。南序原始上传户型图已排除，公开页面保留原站入口。",
+  "catalogue_count": 161,
+  "summary": "新增城与地形三维地景展馆 v1（m161），支持 32 城 64 件展品的区域/主题浏览、漫游与高清卡片查看。真实 HTTPS 入口、资源、交互和离线 ZIP 下载验证通过；发布副本已适配动态资源路径和离线打包，原始源码完整保留。",
   "discovery": {
     "role": "owner",
     "pages": [
       50,
       50,
-      19
+      21
     ],
-    "sites": 119,
-    "unique_sites": 119,
+    "sites": 121,
+    "unique_sites": 121,
     "pagination_complete": true,
     "catalogue_version": 22,
     "catalogue_changed": false,
-    "published_during_run": [
+    "skipped_drafts": [
       {
-        "id": "appgprj_6b0c3339d250819192f46783a4c323cb",
-        "title": "南序 · 两室住宅",
-        "initial_version": 0,
-        "published_version": 1
+        "id": "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc",
+        "title": "立地 Terraforma · 地景打印工坊",
+        "version": 0
       }
     ]
   },
   "modules": [
     {
-      "id": "m157",
-      "title": "空间工坊 · 场景与绘图工具",
+      "id": "m161",
+      "title": "城与地形 · 三维地景展馆",
       "action": "new",
-      "project": "appgprj_6b0c1bee24588191ac166dca4a7211a9",
-      "source_version": 2,
-      "source_version_id": "appgprj_6b0c1bee24588191ac166dca4a7211a9~appgver_266a8550a3908191878397d033ba4fbd",
-      "source_commit": "563a27142349c5a808b49525234f27f835f1a359",
-      "source_deployment": {
-        "id": "appgdep_6b0c1f900a0c81919db55c88da0a6cc7",
-        "status": "succeeded",
-        "type": "publish",
-        "version_id": "appgprj_6b0c1bee24588191ac166dca4a7211a9~appgver_266a8550a3908191878397d033ba4fbd",
-        "url": "https://spatial-instrument-suite-yunjin.yunjinzh.chatgpt.site",
-        "updated_at": "2026-11-29T12:50:35.067966+00:00"
-      },
-      "original_url": "https://spatial-instrument-suite-yunjin.yunjinzh.chatgpt.site",
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/index.html",
-      "deployment_commit": "5a7f1e59c1cce15876c8df124dd124f15239997e"
-    },
-    {
-      "id": "m158",
-      "title": "祈年殿 · 地景档案",
-      "action": "new",
-      "project": "appgprj_6b0c225e476881918a3c71da555c59ed",
+      "project": "appgprj_6b0cb3e8d46881919e71c4770eb4a767",
       "source_version": 1,
-      "source_version_id": "appgprj_6b0c225e476881918a3c71da555c59ed~appgver_66d1fe03f8288191a2b233ceeb6bace0",
-      "source_commit": "207e47cce32f24c102e83b433513137c03f7b2aa",
+      "source_version_id": "appgprj_6b0cb3e8d46881919e71c4770eb4a767~appgver_8cbf4505e8a48191b009827b08c9264f",
+      "source_commit": "3ee2fa84d1c937252de96a7e3f612159bb412788",
       "source_deployment": {
-        "id": "appgdep_6b0c258b11dc8191a0f520b8d73edbe3",
+        "id": "appgdep_6b0cb810caf88191a398e0a2fd2b092d",
         "status": "succeeded",
         "type": "publish",
-        "version_id": "appgprj_6b0c225e476881918a3c71da555c59ed~appgver_66d1fe03f8288191a2b233ceeb6bace0",
-        "url": "https://qiniandian-landscape-archive.yunjinzh.chatgpt.site",
-        "updated_at": "2026-11-29T13:16:13.011935+00:00"
+        "version_id": "appgprj_6b0cb3e8d46881919e71c4770eb4a767~appgver_8cbf4505e8a48191b009827b08c9264f",
+        "url": "https://landscape-archive-32.yunjinzh.chatgpt.site",
+        "updated_at": "2026-11-29T23:41:19.604887+00:00"
       },
-      "original_url": "https://qiniandian-landscape-archive.yunjinzh.chatgpt.site",
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/index.html",
-      "deployment_commit": "5a7f1e59c1cce15876c8df124dd124f15239997e"
-    },
-    {
-      "id": "m159",
-      "title": "紫禁城 · 三维故宫",
-      "action": "new",
-      "project": "appgprj_6b0c3031ac6c8191aa12257df2be8935",
-      "source_version": 1,
-      "source_version_id": "appgprj_6b0c3031ac6c8191aa12257df2be8935~appgver_a67c019290fc8191b2939a863bedf12a",
-      "source_commit": "4f8781398ba77c12536c25a41e1575f9179a4f54",
-      "source_deployment": {
-        "id": "appgdep_6b0c32e1252c81918b5e30f92414124f",
-        "status": "succeeded",
-        "type": "publish",
-        "version_id": "appgprj_6b0c3031ac6c8191aa12257df2be8935~appgver_a67c019290fc8191b2939a863bedf12a",
-        "url": "https://gugong-imperial-palace-3d.yunjinzh.chatgpt.site",
-        "updated_at": "2026-11-29T14:13:04.774761+00:00"
-      },
-      "original_url": "https://gugong-imperial-palace-3d.yunjinzh.chatgpt.site",
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/index.html",
-      "deployment_commit": "5a7f1e59c1cce15876c8df124dd124f15239997e"
-    },
-    {
-      "id": "m160",
-      "title": "南序 · 两室住宅",
-      "action": "new",
-      "project": "appgprj_6b0c3339d250819192f46783a4c323cb",
-      "source_version": 1,
-      "source_version_id": "appgprj_6b0c3339d250819192f46783a4c323cb~appgver_dbced232158c8191bd68121fc794ebfe",
-      "source_commit": "884f1b3c2261583da9df53daa72cca25a8f0ac2b",
-      "source_deployment": {
-        "id": "appgdep_6b0c39ed134c8191ab8344c90d431a4d",
-        "status": "succeeded",
-        "type": "publish",
-        "version_id": "appgprj_6b0c3339d250819192f46783a4c323cb~appgver_dbced232158c8191bd68121fc794ebfe",
-        "url": "https://nanshu-apartment-431.yunjinzh.chatgpt.site",
-        "updated_at": "2026-11-29T14:43:07.791553+00:00"
-      },
-      "original_url": "https://nanshu-apartment-431.yunjinzh.chatgpt.site",
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/index.html",
-      "deployment_commit": "5a7f1e59c1cce15876c8df124dd124f15239997e"
+      "original_url": "https://landscape-archive-32.yunjinzh.chatgpt.site",
+      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m161/index.html",
+      "deployment_commit": "edf5d868585a5cc524ab7bd1754f094f82471540"
     }
   ],
-  "deployment_commit": "5a7f1e59c1cce15876c8df124dd124f15239997e",
+  "deployment_commit": "edf5d868585a5cc524ab7bd1754f094f82471540",
   "entry_url": "https://yunjinzh.github.io/yunjin-tools/",
   "deployment": {
-    "id": 46275728911,
+    "id": 46328552259,
     "name": "Deploy tools to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_sha": "5a7f1e59c1cce15876c8df124dd124f15239997e",
-    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46275728911",
-    "created_at": "2026-11-29T14:58:15Z",
-    "updated_at": "2026-11-29T15:01:27Z",
+    "head_sha": "edf5d868585a5cc524ab7bd1754f094f82471540",
+    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46328552259",
+    "created_at": "2026-11-30T00:22:55Z",
+    "updated_at": "2026-11-30T00:24:57Z",
     "event": "push",
     "run_attempt": 1
   },
   "build": {
     "performed": true,
-    "catalogue": 160,
+    "catalogue": 161,
     "kinds": {
-      "web": 123,
+      "web": 124,
       "server": 16,
       "missing": 19,
       "extension": 1,
       "desktop": 1
     },
-    "files": 4214,
-    "bytes": 811773836,
+    "files": 4224,
+    "bytes": 812941363,
     "limit_bytes": 996147200
   },
   "validation": {
     "sync_regression": {
-      "ok": true,
+      "passed": true,
       "tests": 8
     },
-    "asset_hashes": {
-      "ok": true,
-      "catalogue_entries": 160,
-      "asset_records": 3246
+    "asset_validation": {
+      "passed": true,
+      "records": 3377,
+      "hashes": true
     },
-    "source_integrity": [
-      {
-        "module_id": "m157",
-        "source_commit": "563a27142349c5a808b49525234f27f835f1a359",
-        "source_files_verified": 5,
-        "all_bytes_match": true
-      },
-      {
-        "module_id": "m158",
-        "source_commit": "207e47cce32f24c102e83b433513137c03f7b2aa",
-        "source_files_verified": 23,
-        "all_bytes_match": true
-      },
-      {
-        "module_id": "m159",
-        "source_commit": "4f8781398ba77c12536c25a41e1575f9179a4f54",
-        "source_files_verified": 25,
-        "all_bytes_match": true
-      },
-      {
-        "module_id": "m160",
-        "source_commit": "884f1b3c2261583da9df53daa72cca25a8f0ac2b",
-        "source_files_verified": 48,
-        "all_included_bytes_match": true,
-        "excluded_user_uploads": [
-          "assets/floorplan-reference.png",
-          "dist/assets/floorplan-reference.png"
+    "source_integrity": {
+      "source_commit": "3ee2fa84d1c937252de96a7e3f612159bb412788",
+      "exact_files": 138,
+      "omitted_platform_config": [
+        ".openai/hosting.json"
+      ],
+      "source_clean": true
+    },
+    "browser": {
+      "local": {
+        "base": "http://127.0.0.1:4173/yunjin-tools/",
+        "localAssets": true,
+        "outcomes": [
+          {
+            "name": "desktop",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "All 7 region and 6 theme filters, combined filter, Chinese/English search, empty/reset, 64 exhibits",
+              "HD/model images, zoom/reset, next/previous/wrap/keyboard, locate, WebGL gallery, WASD movement, map teleport, guided tour advance/pause, warm lighting",
+              "Region/theme room rebuilds, guide, actual offline ZIP download and CRC/SHA-256, all 129 image bytes and font verified"
+            ],
+            "download": {
+              "bytes": 34750994,
+              "sha256": "632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94",
+              "html_bytes": 46495150,
+              "images": 129,
+              "font": 1,
+              "zip_crc": true,
+              "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94.zip"
+            },
+            "httpRequests": 116
+          },
+          {
+            "name": "mobile",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "390px touch layout, search, detail/image/zoom, locate, joystick movement, lighting, hall switch, home return"
+            ],
+            "httpRequests": 58
+          },
+          {
+            "name": "canvas-fallback",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "WebGL disabled at Chromium launch; native Canvas gallery, keyboard movement, lighting and HD card"
+            ],
+            "httpRequests": 34
+          },
+          {
+            "name": "downloaded-offline",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "Fresh browser loads actual downloaded HTML once over isolated HTTP, then works offline: 64 exhibits, HD/model images, zoom, 3D gallery and movement; no additional network resources"
+            ],
+            "transport": "Isolated HTTP document, then browser context offline; file:// is blocked by managed Chromium",
+            "httpRequests": 1
+          }
         ],
-        "original_source_code_unchanged": true
+        "offline_transport_note": "file:// was blocked by managed Chromium; the successful artifact check loads the downloaded HTML once over isolated HTTP and then disconnects the context."
+      },
+      "public": {
+        "base": "https://yunjinzh.github.io/yunjin-tools/",
+        "localAssets": false,
+        "outcomes": [
+          {
+            "name": "desktop",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "All 7 region and 6 theme filters, combined filter, Chinese/English search, empty/reset, 64 exhibits",
+              "HD/model images, zoom/reset, next/previous/wrap/keyboard, locate, WebGL gallery, WASD movement, map teleport, guided tour advance/pause, warm lighting",
+              "Region/theme room rebuilds, guide, actual offline ZIP download and CRC/SHA-256, all 129 image bytes and font verified"
+            ],
+            "download": {
+              "bytes": 34750994,
+              "sha256": "632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94",
+              "html_bytes": 46495150,
+              "images": 129,
+              "font": 1,
+              "zip_crc": true,
+              "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94.zip"
+            },
+            "httpRequests": 116
+          },
+          {
+            "name": "mobile",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "390px touch layout, search, detail/image/zoom, locate, joystick movement, lighting, hall switch, home return"
+            ],
+            "httpRequests": 58
+          },
+          {
+            "name": "canvas-fallback",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "WebGL disabled at Chromium launch; native Canvas gallery, keyboard movement, lighting and HD card"
+            ],
+            "httpRequests": 34
+          },
+          {
+            "name": "downloaded-offline",
+            "ok": true,
+            "errors": [],
+            "failures": [],
+            "checks": [
+              "Fresh browser loads actual downloaded HTML once over isolated HTTP, then works offline: 64 exhibits, HD/model images, zoom, 3D gallery and movement; no additional network resources"
+            ],
+            "transport": "Isolated HTTP document, then browser context offline; file:// is blocked by managed Chromium",
+            "httpRequests": 1
+          }
+        ]
       }
-    ],
-    "local_browser": {
+    },
+    "smoke": {
+      "local": {
+        "base": "http://127.0.0.1:4173/yunjin-tools/",
+        "localAssets": true,
+        "outcomes": [
+          {
+            "id": "m161",
+            "name": "城与地形 · 三维地景展馆",
+            "http": 200,
+            "errors": [],
+            "failures": [],
+            "title": "城与地形 · 地景档案馆",
+            "textLength": 562,
+            "canvas": 0,
+            "ok": true
+          }
+        ]
+      },
+      "public": {
+        "base": "https://yunjinzh.github.io/yunjin-tools/",
+        "localAssets": false,
+        "outcomes": [
+          {
+            "id": "m161",
+            "name": "城与地形 · 三维地景展馆",
+            "http": 200,
+            "errors": [],
+            "failures": [],
+            "title": "城与地形 · 地景档案馆",
+            "textLength": 562,
+            "canvas": 0,
+            "ok": true
+          }
+        ]
+      }
+    },
+    "portal": {
+      "local": {
+        "ok": true,
+        "checks": [
+          "Portal: 161 entries, search, empty state, category and availability filters, 390px viewport",
+          "Module storage isolation: get, set and clear",
+          "PDF reader: built-in sample action completes without a visible import/load error"
+        ]
+      },
+      "public": {
+        "ok": true,
+        "checks": [
+          "Portal: 161 entries, search, empty state, category and availability filters, 390px viewport",
+          "Module storage isolation: get, set and clear",
+          "PDF reader: built-in sample action completes without a visible import/load error"
+        ]
+      }
+    },
+    "https": {
+      "deployment_commit": "edf5d868585a5cc524ab7bd1754f094f82471540",
+      "local_resource_substitution": false,
+      "checked": 166,
+      "images_decoded": 129,
+      "bytes": 70384604,
       "ok": true,
-      "cases": [
-        {
-          "name": "world",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "nature",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "lines",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "scout",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "qiniandian",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "gugong",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "spatial-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "qiniandian-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "gugong-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "offline-packages",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "nanshu",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "nanshu-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        }
-      ],
-      "raw_asset_substitution": true,
-      "note": "Only the repository Raw asset URLs were resolved to local files before publication."
+      "failures": []
     },
-    "public_browser": {
-      "base": "https://yunjinzh.github.io/yunjin-tools/",
-      "localAssetSubstitution": false,
-      "ok": true,
-      "results": [
-        {
-          "name": "world",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "nature",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "lines",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "scout",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "qiniandian",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "gugong",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "spatial-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "qiniandian-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "gugong-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "nanshu",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "nanshu-mobile",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        },
-        {
-          "name": "offline-packages",
-          "ok": true,
-          "errors": [],
-          "failures": []
-        }
-      ],
-      "downloads": [
-        {
-          "label": "world-painted",
-          "name": "world-river-285-recipe.json",
-          "bytes": 1355,
-          "sha256": "60310ae4797d4bc704bddb8be5c0ed07f0210b5594cba779c95f197f8c02c36f",
-          "kind": "json"
-        },
-        {
-          "label": "world-clean",
-          "name": "world-river-285-recipe.json",
-          "bytes": 260,
-          "sha256": "9ba3a81ffc32513a776446eea6c59a87493cac9455d0030e4e44f6443cf539ea",
-          "kind": "json"
-        },
-        {
-          "label": "world-restored",
-          "name": "world-river-285-recipe.json",
-          "bytes": 1355,
-          "sha256": "60310ae4797d4bc704bddb8be5c0ed07f0210b5594cba779c95f197f8c02c36f",
-          "kind": "json"
-        },
-        {
-          "label": "world-height",
-          "name": "world-river-285-height_min-9.541_max1373.650m.png",
-          "bytes": 32964,
-          "sha256": "b2b3f4a76139a0a4b8820c3bc73ef47fae1918303090e1b43c7ef76ad3d42017",
-          "kind": "png"
-        },
-        {
-          "label": "world-height-import",
-          "name": "world-river-285-recipe.json",
-          "bytes": 87659,
-          "sha256": "de514af9de2b6a6f74d14fa4b4ed49054a1ac9dd34fcf9ca9e5d59dad299e41b",
-          "kind": "json"
-        },
-        {
-          "label": "world-model",
-          "name": "world-river-285-scene.glb",
-          "bytes": 12910540,
-          "sha256": "f4b5a2a9e6532a645a2b30ae964516395ff10d6e74f322f79be692644d3849f7",
-          "kind": "glb"
-        },
-        {
-          "label": "world-model",
-          "name": "world-river-285-scene.obj",
-          "bytes": 19451290,
-          "sha256": "2ad304d0df7a697bb1e7061314e8127d6c7915ed637ffdf653991488dc6e67f2",
-          "kind": "obj"
-        },
-        {
-          "label": "world-model",
-          "name": "world-river-285-scene.fbx",
-          "bytes": 27176976,
-          "sha256": "0352690e6e58ecfb49f02ef4c5150dba00fc3b7114bf06168b025300565a2a92",
-          "kind": "fbx"
-        },
-        {
-          "label": "world-contours",
-          "name": "world-river-285-contours-50m.svg",
-          "bytes": 195796,
-          "sha256": "e3c27629c1698898edfad27bb4fa97a57d6f473036ce1366c926ce65aedff9b0",
-          "kind": "svg"
-        },
-        {
-          "label": "world-view",
-          "name": "world-river-285-map.png",
-          "bytes": 480856,
-          "sha256": "2bdd1ff4a10460d2dd6d2957f93bc804be4af13779efd38d8c84b03867a9dad3",
-          "kind": "png"
-        },
-        {
-          "label": "nature-recipe",
-          "name": "青竹_285.json",
-          "bytes": 393,
-          "sha256": "25852e8d1c329fc19bef92518f3e6e60956706996d3a36bf04305c4dcf16e694",
-          "kind": "json"
-        },
-        {
-          "label": "nature-glb",
-          "name": "青竹_285.glb",
-          "bytes": 556412,
-          "sha256": "e98c47a69b91c37a399ee70e105af130d443a5055fdcf187fa42f3142a32f658",
-          "kind": "glb"
-        },
-        {
-          "label": "nature-obj",
-          "name": "青竹_285.obj",
-          "bytes": 785250,
-          "sha256": "7be705169534a231cc9394c387bd14f2c5a8543c5b522cff3a081f06317889e3",
-          "kind": "obj"
-        },
-        {
-          "label": "nature-svg",
-          "name": "青竹_285.svg",
-          "bytes": 1111266,
-          "sha256": "056c7f8f6ef3b432e0511c14d14fb1e23230b42c59d51b3a7eae62be906076d5",
-          "kind": "svg"
-        },
-        {
-          "label": "nature-png",
-          "name": "青竹_285.png",
-          "bytes": 289728,
-          "sha256": "6e27a02fe59992ac88c01e631ef8a51216310a49561569b0b400b2d72318d339",
-          "kind": "png"
-        },
-        {
-          "label": "nature-sheet",
-          "name": "青竹_285_六个体.png",
-          "bytes": 506729,
-          "sha256": "cf7d4cf25a7fa44ade546b340d395963ac4c5e325038816cbb8426758490479d",
-          "kind": "png"
-        },
-        {
-          "label": "lines-composite",
-          "name": "圆点渐变_1200x1200_815886_0.5x.png",
-          "bytes": 190640,
-          "sha256": "299d8468c57a262f0f54e24d859fb50885c8feeb943ce5d8b5c5ac4cbc247316",
-          "kind": "png"
-        },
-        {
-          "label": "lines-composite",
-          "name": "圆点渐变_1200x1200_815886.svg",
-          "bytes": 113002,
-          "sha256": "46a906c11b2fddfcd1c7d47b8e8002edf148b88ac4822435d7660dc3c28d010a",
-          "kind": "svg"
-        },
-        {
-          "label": "lines-layers",
-          "name": "圆点渐变_1200x1200_815886_分层.zip",
-          "bytes": 598464,
-          "sha256": "102d71e8b972ca14279bb17fe74bad46e36f4169a7d8e82f2220c4f4cd0b5d28",
-          "kind": "zip"
-        },
-        {
-          "label": "scout-geo",
-          "name": "北京 · 钟鼓楼街区.geojson",
-          "bytes": 62102,
-          "sha256": "3e51b960cf6e44cfd63cb2fde74df7091f7e5327f336046f5de9ff681e3c89b0",
-          "kind": "json"
-        },
-        {
-          "label": "scout-osm",
-          "name": "北京 · 钟鼓楼街区.osm",
-          "bytes": 87282,
-          "sha256": "946e78d7de737f7e3d74cc3a3fcc286a3a3a2984f1c1bf1c951c02b8edc13279",
-          "kind": "osm"
-        },
-        {
-          "label": "scout-model",
-          "name": "北京 · 钟鼓楼街区.glb",
-          "bytes": 373676,
-          "sha256": "4c47cd504bee3dae0b1f71409ea14850b5defaa670a3d6971662f353dee4171b",
-          "kind": "glb"
-        },
-        {
-          "label": "scout-model",
-          "name": "北京 · 钟鼓楼街区.fbx",
-          "bytes": 1056848,
-          "sha256": "f69c872cd7e31e5881c169a1ceb06ef50eeb5cb6079f225e28fbca4a1be9d460",
-          "kind": "fbx"
-        },
-        {
-          "label": "scout-model",
-          "name": "北京 · 钟鼓楼街区.obj",
-          "bytes": 802358,
-          "sha256": "613f7ccda83cce88b6d74238844ca6c4b228c85f0edd4f943a23958458b6b55a",
-          "kind": "obj"
-        },
-        {
-          "label": "scout-view",
-          "name": "北京 · 钟鼓楼街区_线稿.svg",
-          "bytes": 451251,
-          "sha256": "a8891dce05a6144a4f7393ecfacf44d158446713139e7cdd5979fa126e67e9af",
-          "kind": "svg"
-        },
-        {
-          "label": "scout-view",
-          "name": "北京 · 钟鼓楼街区.png",
-          "bytes": 118961,
-          "sha256": "f5eca3ca0cd34060af653d2b8763c083eb3dd27d05172cceaece09c63333809c",
-          "kind": "png"
-        },
-        {
-          "label": "gugong-capture",
-          "name": "故宫-全景-1795964727051.png",
-          "bytes": 480281,
-          "sha256": "f1e2bf825653b7f2add3b421f6f5f8da1a4fa9425feb4ce04736f958bb5e508f",
-          "kind": "png"
-        },
-        {
-          "label": "nanshu-config",
-          "name": "house-config.json",
-          "bytes": 20911,
-          "sha256": "da9e43966493d2aac0be636045f8e37f50a3638e5b469b5532731f6b5b43df58",
-          "kind": "json"
-        },
-        {
-          "label": "nanshu-complete",
-          "name": "nanshu-apartment.glb",
-          "bytes": 5109840,
-          "sha256": "1092648d14cbf7d310e536f59fe9abd9b5e4c945ea95a4bc9debd7fd6034a0e2",
-          "kind": "glb"
-        },
-        {
-          "label": "nanshu-current",
-          "name": "南序住宅-当前模型.glb",
-          "bytes": 5516684,
-          "sha256": "5ab598a9ca68b1cda20bb049cb0dbf52a6fcee528bdf6bc6cc7ef943dd653a08",
-          "kind": "glb"
-        },
-        {
-          "label": "nanshu-capture",
-          "name": "南序住宅-exterior.png",
-          "bytes": 517793,
-          "sha256": "a1bd81ba81cf5ade5a72e2cac4eb4a4d31ccba09b2fe19fcde96f5395e4264bb",
-          "kind": "png"
-        },
-        {
-          "label": "world-offline",
-          "name": "world.zip",
-          "bytes": 32358,
-          "sha256": "4039082f67cab95816988cd0dacc0517990a9c9d1b118c8f0ea5baa624d86b34",
-          "kind": "zip"
-        },
-        {
-          "label": "nature-offline",
-          "name": "nature.zip",
-          "bytes": 25680,
-          "sha256": "0655ef8028d0afdabe691081ddb02b9773380b84f05e880d1dec850cecce8117",
-          "kind": "zip"
-        },
-        {
-          "label": "lines-offline",
-          "name": "lines.zip",
-          "bytes": 24397,
-          "sha256": "b5b547272e295530a1a1a5c1703dff5e293f64046bb84630c4c29188142afb6f",
-          "kind": "zip"
-        },
-        {
-          "label": "scout-offline",
-          "name": "scout.zip",
-          "bytes": 229337,
-          "sha256": "5b73dca0c7c86b09282eeb9286cc3b97c9b95203c55abad4963b647802ed7ff4",
-          "kind": "zip"
-        }
-      ]
-    },
-    "public_smoke": {
-      "base": "https://yunjinzh.github.io/yunjin-tools/",
-      "localAssets": false,
-      "outcomes": [
-        {
-          "id": "m157",
-          "name": "空间工坊 · 场景与绘图工具",
-          "http": 200,
-          "errors": [],
-          "failures": [],
-          "title": "造景仪器室 · 空间创作工具",
-          "textLength": 288,
-          "canvas": 0,
-          "ok": true
-        },
-        {
-          "id": "m158",
-          "name": "祈年殿 · 地景档案",
-          "http": 200,
-          "errors": [],
-          "failures": [],
-          "title": "祈年殿 · 三维建筑图录",
-          "textLength": 78,
-          "canvas": 1,
-          "ok": true
-        },
-        {
-          "id": "m159",
-          "name": "紫禁城 · 三维故宫",
-          "http": 200,
-          "errors": [],
-          "failures": [],
-          "title": "紫禁城 · 三维建筑漫游",
-          "textLength": 563,
-          "canvas": 2,
-          "ok": true
-        },
-        {
-          "id": "m160",
-          "name": "南序 · 两室住宅",
-          "http": 200,
-          "errors": [],
-          "failures": [],
-          "title": "南序住宅 · 三维户型浏览",
-          "textLength": 292,
-          "canvas": 1,
-          "ok": true
-        }
-      ]
-    },
-    "public_portal_flows": {
-      "ok": true,
-      "checks": [
-        "Portal: 160 entries, search, empty state, category and availability filters, 390px viewport",
-        "Module storage isolation: get, set and clear",
-        "PDF reader: built-in sample action completes without a visible import/load error"
-      ]
-    },
-    "public_resources": {
-      "deployment_commit": "5a7f1e59c1cce15876c8df124dd124f15239997e",
-      "base": "https://yunjinzh.github.io/yunjin-tools/",
-      "ok": true,
-      "files": 88,
-      "results": [
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/index.html",
-          "status": 200,
-          "bytes": 3854,
-          "sha256": "72d60794162940bc14c892b231a31b760822482da0248506487b70aaaccc2e19",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/modules.json",
-          "status": 200,
-          "bytes": 105290,
-          "sha256": "6cc5d549d5d6893ae1796512c3d77cdab092fb3eb8316ca42fd813838af16863",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/runtime.js",
-          "status": 200,
-          "bytes": 5207,
-          "sha256": "19c4c5ea3f45222ab8544998dffe6c188922756a41eab13b3c4bd259768665a0",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/scout.zip",
-          "status": 200,
-          "bytes": 229337,
-          "sha256": "5b73dca0c7c86b09282eeb9286cc3b97c9b95203c55abad4963b647802ed7ff4",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/lines.zip",
-          "status": 200,
-          "bytes": 24397,
-          "sha256": "b5b547272e295530a1a1a5c1703dff5e293f64046bb84630c4c29188142afb6f",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/lines.html",
-          "status": 200,
-          "bytes": 71280,
-          "sha256": "f71153a48b398cbdd317af79a2f986b72c5b955a1432effeca784d88a1ec79fc",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/nature.html",
-          "status": 200,
-          "bytes": 70864,
-          "sha256": "25be568feaae4a1347c8fc33661cb5334a5b561fcbb79f5ffc655e2a55f0d39e",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/scout.html",
-          "status": 200,
-          "bytes": 987989,
-          "sha256": "20e2efc67bc3b68468d018225d27501430be1c5a8a054da0595e9ab710447900",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/migration-config.js",
-          "status": 200,
-          "bytes": 284,
-          "sha256": "8ec5f560336f8f2f66149d80c59a3c07b08405c002cbc2c41ca0f527d020ea7c",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/index.html",
-          "status": 200,
-          "bytes": 265106,
-          "sha256": "c28edb963bd6a139ef989a7d103e7a53431a6b1f85a4bce53fa9572252b1797d",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/world.zip",
-          "status": 200,
-          "bytes": 32358,
-          "sha256": "4039082f67cab95816988cd0dacc0517990a9c9d1b118c8f0ea5baa624d86b34",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/nature.zip",
-          "status": 200,
-          "bytes": 25680,
-          "sha256": "0655ef8028d0afdabe691081ddb02b9773380b84f05e880d1dec850cecce8117",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m157/world.html",
-          "status": 200,
-          "bytes": 90565,
-          "sha256": "31e90daf73a63c04643696ed6b76dc12edbde92dcb439d149ed1617cd880dfe6",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/navigation.js",
-          "status": 200,
-          "bytes": 6154,
-          "sha256": "e4766a96c0b7aa62f38e211b4071d7da8dc167f6b175e58a5cb27b2c3d3a2166",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/style.css",
-          "status": 200,
-          "bytes": 7795,
-          "sha256": "f6967ee5f199756b9950068f5ca3de73069a0b286f18da657bebbd82f96fdecc",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/app.js",
-          "status": 200,
-          "bytes": 23365,
-          "sha256": "b6aa6ddd30ea861a56068888b52a667665fb0349de2b79119bd10a70a7af632d",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/migration-config.js",
-          "status": 200,
-          "bytes": 800,
-          "sha256": "535b6f35be5da075c5ce575aeee9becb498b641995b495c3c11d4b2490737ab4",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/studio.js",
-          "status": 200,
-          "bytes": 1914,
-          "sha256": "a279a4cdd50a95f2d3b1a95962516779d2e89c0454aec4c8785bb37d5defd1e5",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/index.html",
-          "status": 200,
-          "bytes": 5849,
-          "sha256": "32a6194bd0b697d99d6631d3489af86c6f144fe1efb538b98eee67c297d9751a",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/vendor/GLTFLoader.js",
-          "status": 200,
-          "bytes": 110336,
-          "sha256": "69defdd7c86991d9328ed24579daf76f38494d35fc2a2df167b3efdfc7e0d9b6",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/vendor/OrbitControls.js",
-          "status": 200,
-          "bytes": 32175,
-          "sha256": "57fab20693e4432abab94ebdf9f3c64deadd221dadb3a8c396a0f2436690934d",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/vendor/THREE-LICENSE.txt",
-          "status": 200,
-          "bytes": 1081,
-          "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/vendor/BufferGeometryUtils.js",
-          "status": 200,
-          "bytes": 31809,
-          "sha256": "e31df334d47ef570f095f3e95755aa820cb3e9562c9819e43062405d850d23b9",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/vendor/three.module.js",
-          "status": 200,
-          "bytes": 691648,
-          "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/tree-b-far.glb",
-          "status": 200,
-          "bytes": 362368,
-          "sha256": "dc0298a6d95308297349573d6e8ae2ddcb8aeb81f53ec07b8b3f30b6152f2472",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/tree-b-near.glb",
-          "status": 200,
-          "bytes": 683404,
-          "sha256": "70f11934540c836b6e40b3d3e899c40059f4608914b21b7c2755de874c999f8b",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/camera.json",
-          "status": 200,
-          "bytes": 859,
-          "sha256": "9a685f82511760f73121c3425e84a27f661d9a5913de0c3e5412462910056022",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/tree-a-near.glb",
-          "status": 200,
-          "bytes": 630808,
-          "sha256": "3dd34aed6eddc2140b7b16f06a946dfb77500fd4912731835cb2399017d8dd02",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/hall_lod1.glb",
-          "status": 200,
-          "bytes": 3717576,
-          "sha256": "90c5d970a9b1a57300bb765e66be565b51bc8a624c70e34e05359e62ba414253",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/tree-a-far.glb",
-          "status": 200,
-          "bytes": 352700,
-          "sha256": "dcc136671df8d1ea3d23f86f5845673ee9ddae111c0bbdcd6059e4be6feb10c0",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/tree-c-near.glb",
-          "status": 200,
-          "bytes": 651848,
-          "sha256": "4f522e8cf486f0de6481dcc78f6a8c3f0563ad6c584df0cb8aa6e699e8015b4e",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/grounds.glb",
-          "status": 200,
-          "bytes": 3509528,
-          "sha256": "71aea6d08d9198b0900ea74355c01eaab57a9507c1e805d9d53c0dda894344d4",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/terraces.glb",
-          "status": 200,
-          "bytes": 4925516,
-          "sha256": "8c25b8c44941b8248965ca71259bd7634b1fae1f9a2479a0f21e4037cbe96d2d",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/tree-layout.json",
-          "status": 200,
-          "bytes": 10924,
-          "sha256": "33409fdbf7c524a75e1210b94137dc0b896a7e7b71c611be93dd2542f5751eae",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/hall.glb",
-          "status": 200,
-          "bytes": 8618056,
-          "sha256": "74a9d75280c21b07819cf0bee3af21703b2277546ededd7ff253556cdb520f47",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m158/assets/tree-c-far.glb",
-          "status": 200,
-          "bytes": 356412,
-          "sha256": "7d97b7deeefd5d14055b47946348dd41d7cc9aa50c54e99fa21f2cda69f4b5fd",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/style.css",
-          "status": 200,
-          "bytes": 12176,
-          "sha256": "b24d3640f14f51b72864a65a17fe77896a782d86fe980097a2f0efc5d670ad99",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/app.js",
-          "status": 200,
-          "bytes": 622759,
-          "sha256": "9f49f2ada9376895ab230e8edc11550a1ff071fa716c42a60f48527e59b73171",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/migration-config.js",
-          "status": 200,
-          "bytes": 380,
-          "sha256": "81f54685bd0439df3f0c7a8de4b454a6147a9cdbc1874676bfd8f9a1081b816e",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/index.html",
-          "status": 200,
-          "bytes": 5840,
-          "sha256": "10b4ae29ac93514450d3db2371ca322886e5d0b90be9d48af1e883e084455cca",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/assets/THIRD-PARTY-NOTICES.txt",
-          "status": 200,
-          "bytes": 549,
-          "sha256": "76ea28728bc846626f674e1ab46da4ee65f403c82d056159043d7cf49964311c",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/assets/THREE-LICENSE.txt",
-          "status": 200,
-          "bytes": 1081,
-          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/assets/forbidden-city.glb",
-          "status": 200,
-          "bytes": 8357204,
-          "sha256": "57ebcd07199d519bcb58b52a895007fea5256b606c2d311e60487970ab5c5027",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/assets/landmarks.json",
-          "status": 200,
-          "bytes": 3262,
-          "sha256": "1cbc534ff19f47b9950f4aa5df2d15a49031314644ec6141c20798f136f28c00",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/assets/draco/draco_wasm_wrapper.js",
-          "status": 200,
-          "bytes": 58456,
-          "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/assets/draco/draco_decoder.wasm",
-          "status": 200,
-          "bytes": 192420,
-          "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/viewer.js",
-          "status": 200,
-          "bytes": 902752,
-          "sha256": "9a6c230cd279cc9869f37723f6bc4f5f17cfb9cf15466523da3052ac9de9b73a",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/THIRD-PARTY-NOTICES.txt",
-          "status": 200,
-          "bytes": 2651,
-          "sha256": "5df8ff94c71d658400fbf5588e364858564dbedac7a2167117ebadf9f824ae11",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/style.css",
-          "status": 200,
-          "bytes": 15228,
-          "sha256": "2891d68176666429575daa01c84236d753caf439cbd1d110900678ff55553585",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/house-config.json",
-          "status": 200,
-          "bytes": 20911,
-          "sha256": "da9e43966493d2aac0be636045f8e37f50a3638e5b469b5532731f6b5b43df58",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/migration-config.js",
-          "status": 200,
-          "bytes": 278,
-          "sha256": "8daf66c0c5d161c8f2ddacf14d44f715250f2d5813dc202ff1030d356b5ba33a",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/index.html",
-          "status": 200,
-          "bytes": 4891,
-          "sha256": "3a05dc29b229cb13ce5330c757f8e3dc0e22ec77eb99721b3b240cc93e4e1b4f",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m160/assets/models/nanshu-apartment.glb",
-          "status": 200,
-          "bytes": 5109840,
-          "sha256": "1092648d14cbf7d310e536f59fe9abd9b5e4c945ea95a4bc9debd7fd6034a0e2",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/factory-reconstruction.svg",
-          "status": 200,
-          "bytes": 2393,
-          "sha256": "a0070e7e39e1a93926a0e77b623500f6714fd919789967f69da828da4dd31ba7",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/night-ring.svg",
-          "status": 200,
-          "bytes": 1630,
-          "sha256": "fd59c5a5771d4e91621a05cd303a044042f4abb049343b7e1520501d375ae92c",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/chess.svg",
-          "status": 200,
-          "bytes": 2128,
-          "sha256": "f394b383345247d9392ff38b5c18dc93b270448a576d0782d1f90b927e58faaa",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/map-atelier.svg",
-          "status": 200,
-          "bytes": 1502,
-          "sha256": "29e80822ef48d7d95079b23cb272ca16aef0f5260bb22d6dbfb0ccbc7a114634",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/earth-plates.svg",
-          "status": 200,
-          "bytes": 3234,
-          "sha256": "96cd3cfa88d0aa0c156c5e23f3188e6e6cf00b6cbc6dfa97b8b1af455185184d",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/unveiling.svg",
-          "status": 200,
-          "bytes": 2094,
-          "sha256": "59d998fc7505f9664cea054dc970224211230450b1cf5c235270128b0042bc96",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/gem.svg",
-          "status": 200,
-          "bytes": 3950,
-          "sha256": "8cbf304d22f01366d4a5325fe7c174fc1003a39c39d008538552b83c7bfdfd08",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/designlab.svg",
-          "status": 200,
-          "bytes": 3191,
-          "sha256": "a84e3cb621e91fd066179caf06b3d65da7df675fc22b3e32c7321346b6973c3b",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/qingtu.svg",
-          "status": 200,
-          "bytes": 3620,
-          "sha256": "b27bd7fd946d3f846ca0ccf7adc3e07c947a19e3c83979fdb649ce2598525140",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/style.css",
-          "status": 200,
-          "bytes": 8684,
-          "sha256": "864939fb9f1dba919cf6ee04bab8991e2d2ac41d7d2c0a252f8d7b5873806c5c",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/cartography-evolution.svg",
-          "status": 200,
-          "bytes": 2858,
-          "sha256": "e2d20e21fb976e1d149e5a27f3debb975b4ae0dfd132366725ef0236ff9e8f72",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/qingdi.svg",
-          "status": 200,
-          "bytes": 3134,
-          "sha256": "2d9280a2c793d2a55beabed8d0dbbe3e888a8d9ecc8dfc33dde4d80fa5bb93a0",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/kunye-training.svg",
-          "status": 200,
-          "bytes": 2739,
-          "sha256": "98a020b89bdb0e59942b27f06cd9b8ff03aa56b146d69d5bf0ae130abe175fd0",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/fieldnotes.svg",
-          "status": 200,
-          "bytes": 2599,
-          "sha256": "cd8bbd5d8ec7a17d8575972f2b3ef426e9bd512eb04b9e72e599d17727f164fe",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/stageshow.svg",
-          "status": 200,
-          "bytes": 2933,
-          "sha256": "2dadfe2242245d729ddc8529acf32108693b2a5b0130215478e740137c06a3e1",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/ridge.svg",
-          "status": 200,
-          "bytes": 10524,
-          "sha256": "32f9d6216b6c89cb6bb54e30c6f2a4dfec34d23774a8fddc0b6e343766a45094",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/funding-insights.svg",
-          "status": 200,
-          "bytes": 1620,
-          "sha256": "aac52f0740fe681b95c67ba7a264cb78c3766bddb6747ca1bbeef65525c7e0c3",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/spatial-workbench.svg",
-          "status": 200,
-          "bytes": 2230,
-          "sha256": "5f40684b7546464782b3f3abb70408ae60b2fd6bc1fac7807134365892e3a968",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/app.js",
-          "status": 200,
-          "bytes": 3777,
-          "sha256": "982ea5fe3ca1f24d7e70ee15988f538168abfd92373637f562a4ec9fc5e558d4",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/xiyou-gallery.svg",
-          "status": 200,
-          "bytes": 2595,
-          "sha256": "a3a7406b29a359c685df50611baca806ee0860c14b541236f654077d52842670",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/index.html",
-          "status": 200,
-          "bytes": 3905,
-          "sha256": "4c4ea0e2d245398ffd283dafdf6a00795c810160154220c37be7d6f9067b53a1",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/portal/shape-studio.svg",
-          "status": 200,
-          "bytes": 3110,
-          "sha256": "87a315e355c1f667028cba999587108cf59afd9f5dd132adf84f7bf299ada648",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/sources/m157/dist/index.html",
-          "status": 200,
-          "bytes": 264917,
-          "sha256": "1b970fcf8da69ffb7d64ae1ac36be85c6bd3cbf210cbfceffc309976e2cb0fb7",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/sources/m158/dist/app.js",
-          "status": 200,
-          "bytes": 22995,
-          "sha256": "9911f681f048104413f957bbc1b7e3ba524e722bf92cf5e0ea096c4c14a694cb",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/sources/m159/src/main.js",
-          "status": 200,
-          "bytes": 24180,
-          "sha256": "1d3a693d75c9e7a40f1075127dcb168d832e33fd5dd7eabafe70c6ef531fdaf9",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/sources/m159/README.md",
-          "status": 200,
-          "bytes": 3453,
-          "sha256": "f0842b4098a82a409e827e00fd4fa0e0b9f321ecc06a1ced2cdadad77a637bd0",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/sources/m160/src/main.js",
-          "status": 200,
-          "bytes": 14099,
-          "sha256": "8b912b396aacf7e4c11c6adc4c4998a15cf81d0a081f0cc21231dd1a858ac458",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/sources/m160/MIGRATION-NOTES.md",
-          "status": 200,
-          "bytes": 1249,
-          "sha256": "56282f2f9549017b3e83945d101ce49833dd2551f067956b30b2caafc6060e99",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/scripts/package_spatial_suite.py",
-          "status": 200,
-          "bytes": 1763,
-          "sha256": "775eb4f57ab6c7e8e74c349a474b185651d8a937b39053ac13354b9a52d3fefb",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/scripts/package_nanshu.py",
-          "status": 200,
-          "bytes": 1670,
-          "sha256": "c47428acdbe3cc37813deb8bd6d1d9e75530756142ffa5eeda7d3ea86bbd2f79",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/scripts/sync_tools.py",
-          "status": 200,
-          "bytes": 14872,
-          "sha256": "ba56af2fc54bf2dcce9e2a633c796331c92aa2807599d4ec0ffd962dd17f1ac9",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/tests/test_sync_tools.py",
-          "status": 200,
-          "bytes": 6836,
-          "sha256": "670ac716dfa3735ae73e6efc56617ece9aad72e3676d6002fb0a32a2d6e36f92",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/tests/spatial-architecture.mjs",
-          "status": 200,
-          "bytes": 24611,
-          "sha256": "39696720012f4217e154b4be512fc1d7c0248a4be9260de0817475274804905d",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/5a7f1e59c1cce15876c8df124dd124f15239997e/docs/BUILDING.md",
-          "status": 200,
-          "bytes": 30701,
-          "sha256": "b13710145a008541ac9e1c80f7b27981b55cf2fc98b56500f4d8e7bf5eef4dfe",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/f9e834efac7cc97f71f9431d52bbdb8d6c4958368710d3915a171d6e3d2aafd4.jpg",
-          "status": 200,
-          "bytes": 1185655,
-          "sha256": "f9e834efac7cc97f71f9431d52bbdb8d6c4958368710d3915a171d6e3d2aafd4",
-          "matches": true,
-          "ok": true,
-          "attempts": [
-            {
-              "status": 200,
-              "matches": true
-            }
-          ]
-        }
-      ]
-    },
-    "download_verification": {
-      "performed": true,
-      "new_installation_package": false,
-      "kind": "Browser-generated model, image, vector, geographic data and recipe exports; four standalone-tool ZIP downloads",
-      "offline_archives_match_local_checksums": true,
-      "base": "https://yunjinzh.github.io/yunjin-tools/",
-      "ok": true,
-      "files": 35,
-      "results": [
-        {
-          "label": "world-painted",
-          "name": "world-river-285-recipe.json",
-          "bytes": 1355,
-          "sha256": "60310ae4797d4bc704bddb8be5c0ed07f0210b5594cba779c95f197f8c02c36f",
-          "kind": "json",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "world-clean",
-          "name": "world-river-285-recipe.json",
-          "bytes": 260,
-          "sha256": "9ba3a81ffc32513a776446eea6c59a87493cac9455d0030e4e44f6443cf539ea",
-          "kind": "json",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "world-restored",
-          "name": "world-river-285-recipe.json",
-          "bytes": 1355,
-          "sha256": "60310ae4797d4bc704bddb8be5c0ed07f0210b5594cba779c95f197f8c02c36f",
-          "kind": "json",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "world-height",
-          "name": "world-river-285-height_min-9.541_max1373.650m.png",
-          "bytes": 32964,
-          "sha256": "b2b3f4a76139a0a4b8820c3bc73ef47fae1918303090e1b43c7ef76ad3d42017",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 128,
-          "height": 128,
-          "mode": "I;16"
-        },
-        {
-          "label": "world-height-import",
-          "name": "world-river-285-recipe.json",
-          "bytes": 87659,
-          "sha256": "de514af9de2b6a6f74d14fa4b4ed49054a1ac9dd34fcf9ca9e5d59dad299e41b",
-          "kind": "json",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "world-model",
-          "name": "world-river-285-scene.glb",
-          "bytes": 12910540,
-          "sha256": "f4b5a2a9e6532a645a2b30ae964516395ff10d6e74f322f79be692644d3849f7",
-          "kind": "glb",
-          "decoded_or_parsed": true,
-          "meshes": 4,
-          "vertices": 319621,
-          "finite_geometry_and_valid_indices": true
-        },
-        {
-          "label": "world-model",
-          "name": "world-river-285-scene.obj",
-          "bytes": 19451290,
-          "sha256": "2ad304d0df7a697bb1e7061314e8127d6c7915ed637ffdf653991488dc6e67f2",
-          "kind": "obj",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "world-model",
-          "name": "world-river-285-scene.fbx",
-          "bytes": 27176976,
-          "sha256": "0352690e6e58ecfb49f02ef4c5150dba00fc3b7114bf06168b025300565a2a92",
-          "kind": "fbx",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "world-contours",
-          "name": "world-river-285-contours-50m.svg",
-          "bytes": 195796,
-          "sha256": "e3c27629c1698898edfad27bb4fa97a57d6f473036ce1366c926ce65aedff9b0",
-          "kind": "svg",
-          "decoded_or_parsed": true,
-          "elements": 20
-        },
-        {
-          "label": "world-view",
-          "name": "world-river-285-map.png",
-          "bytes": 480856,
-          "sha256": "2bdd1ff4a10460d2dd6d2957f93bc804be4af13779efd38d8c84b03867a9dad3",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 922,
-          "height": 580,
-          "mode": "RGBA"
-        },
-        {
-          "label": "nature-recipe",
-          "name": "青竹_285.json",
-          "bytes": 393,
-          "sha256": "25852e8d1c329fc19bef92518f3e6e60956706996d3a36bf04305c4dcf16e694",
-          "kind": "json",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "nature-glb",
-          "name": "青竹_285.glb",
-          "bytes": 556412,
-          "sha256": "e98c47a69b91c37a399ee70e105af130d443a5055fdcf187fa42f3142a32f658",
-          "kind": "glb",
-          "decoded_or_parsed": true,
-          "meshes": 3,
-          "vertices": 15384,
-          "finite_geometry_and_valid_indices": true
-        },
-        {
-          "label": "nature-obj",
-          "name": "青竹_285.obj",
-          "bytes": 785250,
-          "sha256": "7be705169534a231cc9394c387bd14f2c5a8543c5b522cff3a081f06317889e3",
-          "kind": "obj",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "nature-svg",
-          "name": "青竹_285.svg",
-          "bytes": 1111266,
-          "sha256": "056c7f8f6ef3b432e0511c14d14fb1e23230b42c59d51b3a7eae62be906076d5",
-          "kind": "svg",
-          "decoded_or_parsed": true,
-          "elements": 9755
-        },
-        {
-          "label": "nature-png",
-          "name": "青竹_285.png",
-          "bytes": 289728,
-          "sha256": "6e27a02fe59992ac88c01e631ef8a51216310a49561569b0b400b2d72318d339",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 1800,
-          "height": 1171,
-          "mode": "RGBA"
-        },
-        {
-          "label": "nature-sheet",
-          "name": "青竹_285_六个体.png",
-          "bytes": 506729,
-          "sha256": "cf7d4cf25a7fa44ade546b340d395963ac4c5e325038816cbb8426758490479d",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 1600,
-          "height": 1080,
-          "mode": "RGBA"
-        },
-        {
-          "label": "lines-composite",
-          "name": "圆点渐变_1200x1200_815886_0.5x.png",
-          "bytes": 190640,
-          "sha256": "299d8468c57a262f0f54e24d859fb50885c8feeb943ce5d8b5c5ac4cbc247316",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 600,
-          "height": 600,
-          "mode": "RGBA"
-        },
-        {
-          "label": "lines-composite",
-          "name": "圆点渐变_1200x1200_815886.svg",
-          "bytes": 113002,
-          "sha256": "46a906c11b2fddfcd1c7d47b8e8002edf148b88ac4822435d7660dc3c28d010a",
-          "kind": "svg",
-          "decoded_or_parsed": true,
-          "elements": 5
-        },
-        {
-          "label": "lines-layers",
-          "name": "圆点渐变_1200x1200_815886_分层.zip",
-          "bytes": 598464,
-          "sha256": "102d71e8b972ca14279bb17fe74bad46e36f4169a7d8e82f2220c4f4cd0b5d28",
-          "kind": "zip",
-          "decoded_or_parsed": true,
-          "members": [
-            "合成.svg",
-            "合成.png",
-            "图层/01_放射集中线.png",
-            "图层/02_圆点渐变.png"
-          ],
-          "crc_verified": true
-        },
-        {
-          "label": "scout-geo",
-          "name": "北京 · 钟鼓楼街区.geojson",
-          "bytes": 62102,
-          "sha256": "3e51b960cf6e44cfd63cb2fde74df7091f7e5327f336046f5de9ff681e3c89b0",
-          "kind": "json",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "scout-osm",
-          "name": "北京 · 钟鼓楼街区.osm",
-          "bytes": 87282,
-          "sha256": "946e78d7de737f7e3d74cc3a3fcc286a3a3a2984f1c1bf1c951c02b8edc13279",
-          "kind": "osm",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "scout-model",
-          "name": "北京 · 钟鼓楼街区.glb",
-          "bytes": 373676,
-          "sha256": "4c47cd504bee3dae0b1f71409ea14850b5defaa670a3d6971662f353dee4171b",
-          "kind": "glb",
-          "decoded_or_parsed": true,
-          "meshes": 206,
-          "vertices": 8907,
-          "finite_geometry_and_valid_indices": true
-        },
-        {
-          "label": "scout-model",
-          "name": "北京 · 钟鼓楼街区.fbx",
-          "bytes": 1056848,
-          "sha256": "f69c872cd7e31e5881c169a1ceb06ef50eeb5cb6079f225e28fbca4a1be9d460",
-          "kind": "fbx",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "scout-model",
-          "name": "北京 · 钟鼓楼街区.obj",
-          "bytes": 802358,
-          "sha256": "613f7ccda83cce88b6d74238844ca6c4b228c85f0edd4f943a23958458b6b55a",
-          "kind": "obj",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "scout-view",
-          "name": "北京 · 钟鼓楼街区_线稿.svg",
-          "bytes": 451251,
-          "sha256": "a8891dce05a6144a4f7393ecfacf44d158446713139e7cdd5979fa126e67e9af",
-          "kind": "svg",
-          "decoded_or_parsed": true,
-          "elements": 5013
-        },
-        {
-          "label": "scout-view",
-          "name": "北京 · 钟鼓楼街区.png",
-          "bytes": 118961,
-          "sha256": "f5eca3ca0cd34060af653d2b8763c083eb3dd27d05172cceaece09c63333809c",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 922,
-          "height": 580,
-          "mode": "RGBA"
-        },
-        {
-          "label": "gugong-capture",
-          "name": "故宫-全景-1795964727051.png",
-          "bytes": 480281,
-          "sha256": "f1e2bf825653b7f2add3b421f6f5f8da1a4fa9425feb4ce04736f958bb5e508f",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 998,
-          "height": 724,
-          "mode": "RGBA"
-        },
-        {
-          "label": "nanshu-config",
-          "name": "house-config.json",
-          "bytes": 20911,
-          "sha256": "da9e43966493d2aac0be636045f8e37f50a3638e5b469b5532731f6b5b43df58",
-          "kind": "json",
-          "decoded_or_parsed": true
-        },
-        {
-          "label": "nanshu-complete",
-          "name": "nanshu-apartment.glb",
-          "bytes": 5109840,
-          "sha256": "1092648d14cbf7d310e536f59fe9abd9b5e4c945ea95a4bc9debd7fd6034a0e2",
-          "kind": "glb",
-          "decoded_or_parsed": true,
-          "meshes": 264,
-          "vertices": 79764,
-          "finite_geometry_and_valid_indices": true
-        },
-        {
-          "label": "nanshu-current",
-          "name": "南序住宅-当前模型.glb",
-          "bytes": 5516684,
-          "sha256": "5ab598a9ca68b1cda20bb049cb0dbf52a6fcee528bdf6bc6cc7ef943dd653a08",
-          "kind": "glb",
-          "decoded_or_parsed": true,
-          "meshes": 264,
-          "vertices": 79764,
-          "finite_geometry_and_valid_indices": true
-        },
-        {
-          "label": "nanshu-capture",
-          "name": "南序住宅-exterior.png",
-          "bytes": 517793,
-          "sha256": "a1bd81ba81cf5ade5a72e2cac4eb4a4d31ccba09b2fe19fcde96f5395e4264bb",
-          "kind": "png",
-          "decoded_or_parsed": true,
-          "width": 2048,
-          "height": 1280,
-          "mode": "RGBA"
-        },
-        {
-          "label": "world-offline",
-          "name": "world.zip",
-          "bytes": 32358,
-          "sha256": "4039082f67cab95816988cd0dacc0517990a9c9d1b118c8f0ea5baa624d86b34",
-          "kind": "zip",
-          "decoded_or_parsed": true,
-          "members": [
-            "world.html"
-          ],
-          "crc_verified": true
-        },
-        {
-          "label": "nature-offline",
-          "name": "nature.zip",
-          "bytes": 25680,
-          "sha256": "0655ef8028d0afdabe691081ddb02b9773380b84f05e880d1dec850cecce8117",
-          "kind": "zip",
-          "decoded_or_parsed": true,
-          "members": [
-            "nature.html"
-          ],
-          "crc_verified": true
-        },
-        {
-          "label": "lines-offline",
-          "name": "lines.zip",
-          "bytes": 24397,
-          "sha256": "b5b547272e295530a1a1a5c1703dff5e293f64046bb84630c4c29188142afb6f",
-          "kind": "zip",
-          "decoded_or_parsed": true,
-          "members": [
-            "lines.html"
-          ],
-          "crc_verified": true
-        },
-        {
-          "label": "scout-offline",
-          "name": "scout.zip",
-          "bytes": 229337,
-          "sha256": "5b73dca0c7c86b09282eeb9286cc3b97c9b95203c55abad4963b647802ed7ff4",
-          "kind": "zip",
-          "decoded_or_parsed": true,
-          "members": [
-            "scout.html"
-          ],
-          "crc_verified": true
-        }
-      ]
-    },
-    "preview_environment": {
-      "managed_sites_browser_tool": "not available",
-      "repository_preview": "loopback HTTP under the Pages subpath",
-      "browser": "isolated Chromium with software WebGL rendering",
-      "public_tests_use_real_https": true,
-      "public_resource_substitutions": false,
-      "offline_archive_test": "Actual downloaded HTML bytes served in a separate fresh context, with no additional resource requests."
+    "actual_download": {
+      "bytes": 34750994,
+      "sha256": "632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94",
+      "html_bytes": 46495150,
+      "images": 129,
+      "font": 1,
+      "zip_crc": true,
+      "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94.zip"
     }
   },
   "limitations": [
-    "地理勘景已验证纽约、北京内置样区及数据导入导出；其他地点依赖 Photon、Overpass 和 Mapzen 外部服务，本轮未作任意地点联网覆盖验收。",
-    "三维故宫是展示级程序化近似，漫游未设置碰撞；不是官方扫描或测绘数字孪生。",
-    "三维故宫 README 提到的 output/forbidden-city.blend 不在已保存源提交内；实际取得的脚本、网页和 GLB 已完整归档。未重新执行上游 Blender 或 Windows 启动器验收。",
-    "南序住宅是依据源配置生成的概念模型，43.1 m² 包含阳台；原始用户上传户型图未导入，原图按钮引导至原站。PNG 验收使用 2048 长边，未覆盖全部高分辨率和备用 Canvas 渲染路径。",
-    "移动端检查使用 390px 触屏仿真和软件 WebGL，不代表真实手机性能、所有浏览器或全部 file:// 策略。",
-    "既有 19 项待补原包保持原状态；本轮目录版本没有变化，也未读取未开放的 GPT 聊天或附件。"
+    "展品为三维展厅内的模型画面和高清卡片，本版本没有 64 个独立可旋转、测量或下载的地标三维模型。",
+    "原始保存提交只提供静态 dist，无独立开发构建工程；全部 138 个运行文件按原字节归档，平台配置排除。",
+    "托管 Chromium 禁止 file://。实际下载 HTML 在隔离的本地 HTTP 入口仅载入一次后断网，功能验证无额外资源请求；未直接验证 file://。线上 HTTPS 检查没有用本地资源替换。",
+    "移动端使用 390px 触控仿真与软件 WebGL；另验证禁用 WebGL 时的 Canvas 回退，不代表真实手机性能或全部浏览器。",
+    "既有 19 项待补来源维持原状态，目录仍为 v22；未读取未开放的 GPT 聊天或附件。"
   ],
   "uncompleted": [],
   "existing_missing_sources": 19,
   "pending_verification": {},
   "notification": {
     "notify": true,
-    "reason": "Four new runnable tools verified on public HTTPS."
+    "reason": "One new runnable tool verified on public HTTPS."
   }
 }
