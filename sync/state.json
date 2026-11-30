@@ -375,16 +375,7 @@
       "version": 2
     }
   },
-  "pending_verification": {
-    "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc": {
-      "module": "m162",
-      "version": 2
-    },
-    "appgprj_6b0c3031ac6c8191aa12257df2be8935": {
-      "module": "m159",
-      "version": 2
-    }
-  },
+  "pending_verification": {},
   "verified": {
     "appgprj_6afbcd27f570819193859b4c241e9f8c": {
       "module": "m143",
@@ -500,10 +491,10 @@
     },
     "appgprj_6b0c3031ac6c8191aa12257df2be8935": {
       "module": "m159",
-      "version": 1,
-      "deployment_commit": "5a7f1e59c1cce15876c8df124dd124f15239997e",
+      "version": 2,
+      "deployment_commit": "366b51d6319e4eac8616d77a68d8a56185b0d7fd",
       "url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/index.html",
-      "verified_at": "2026-11-29T15:08:17.468072+00:00"
+      "verified_at": "2026-11-30T02:45:24.161869+00:00"
     },
     "appgprj_6b0c3339d250819192f46783a4c323cb": {
       "module": "m160",
@@ -521,11 +512,27 @@
     },
     "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc": {
       "module": "m162",
-      "version": 1,
-      "deployment_commit": "1d712a3b33b70084fd34e9c664ae36be2e856a5c",
+      "version": 2,
+      "deployment_commit": "366b51d6319e4eac8616d77a68d8a56185b0d7fd",
       "url": "https://yunjinzh.github.io/yunjin-tools/apps/m162/index.html",
-      "verified_at": "2026-11-30T00:55:50.837439+00:00"
+      "verified_at": "2026-11-30T02:45:24.120143+00:00"
     }
   },
-  "repository_baseline_commit": "4012307ff43942fc97e8bfbd45b415431591f2cc"
+  "repository_baseline_commit": "4012307ff43942fc97e8bfbd45b415431591f2cc",
+  "pending_source_deliveries": {
+    "appgprj_6b0c3031ac6c8191aa12257df2be8935": {
+      "module": "m159",
+      "status": "awaiting_readable_source",
+      "blocks_web_update": false,
+      "items": [
+        "output/forbidden-city.blend",
+        "editable PBR source textures",
+        "upstream geometry QA JSON and acceptance screenshots",
+        "complete project ZIP"
+      ],
+      "reason": "The source README describes these deliverables, but they are not present in the saved commit. The fetched web source, build scripts and complete runtime GLB are archived; missing auxiliary deliverables remain pending.",
+      "source_version": 2,
+      "source_commit": "779da1e293ede1ad09f5ed03f69dc4d4846c8999"
+    }
+  }
 }
