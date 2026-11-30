@@ -2400,5 +2400,21 @@
     "migration": "web",
     "web": "web/m160",
     "entry": "index.html"
+  },
+  {
+    "id": "m161",
+    "name": "城与地形 · 三维地景展馆",
+    "description": "32 座城市、64 处地标的可漫游地景档案馆，支持区域与主题布展。",
+    "category": "三维与交互",
+    "original_url": "https://landscape-archive-32.yunjinzh.chatgpt.site",
+    "original_status": "原站已保存发布版本；按同步检查范围验证",
+    "source": "sources/m161",
+    "source_project": "appgprj_6b0cb3e8d46881919e71c4770eb4a767",
+    "source_version": 1,
+    "source_commit": "3ee2fa84d1c937252de96a7e3f612159bb412788",
+    "kind": "web",
+    "migration": "web",
+    "web": "web/m161",
+    "entry": "index.html"
   }
 ]

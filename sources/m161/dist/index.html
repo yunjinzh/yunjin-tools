@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#112820"><meta name="description" content="城与地形，32 座城市、64 件地景档案模型的三维交互展览。"><title>城与地形 · 地景档案馆</title><link rel="stylesheet" href="museum.css"></head><body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="i-brand" viewBox="0 0 40 40"><path d="M3 13 20 4l17 9-17 9zM3 19l17 9 17-9M3 25l17 9 17-9M11 13l9-5 9 5-9 5z" /></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="m3.5 7.2 8.5-4.5 8.5 4.5v9.6L12 21.5l-8.5-4.7zM4 7.4l8 4.6 8-4.6M12 12v9"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5"/><rect x="14" y="3.5" width="6.5" height="6.5"/><rect x="3.5" y="14" width="6.5" height="6.5"/><rect x="14" y="14" width="6.5" height="6.5"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.8"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.8"/><path d="M7.3 10.4h6.2M10.4 7.3v6.2m5.1 1.9 5 5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+</defs></svg>
+<header class="sitehead"><div class="headinner">
+<button id="brand" class="brand" aria-label="地景档案馆首页"><svg><use href="#i-brand"/></svg><span>地景档案馆<small>LANDSCAPE ARCHIVE</small></span></button>
+<nav class="topnav" aria-label="参观导航"><button data-nav="home" class="selected">展览首页</button><button data-nav="room">三维展厅</button><button data-nav="catalog">馆藏目录</button></nav>
+<button class="guideLink" id="help"><svg><use href="#i-compass"/></svg><span>观展指南</span></button></div></header>
+<main id="home" class="pageview">
+<section class="hero"><img id="heroArt" src="entrance.webp" alt="层叠等高线纸雕托起山间楼阁、石桥与水面"><div class="heroShade"></div>
+<div class="heroBody"><div class="heroKicker"><b></b> 地景模型常设展 <em></em> PERMANENT EXHIBITION</div>
+<h1>城与地形</h1><div class="heroEN" lang="en">Cities <i>&amp;</i> Landforms</div>
+<p>从山脊到街巷，走进 32 座城市的 64 处地标。</p>
+<div class="heroBtns"><button class="goldButton" id="start"><svg><use href="#i-cube"/></svg>进入三维展厅</button><button class="clearButton" id="all"><svg><use href="#i-grid"/></svg>浏览全部馆藏</button></div></div>
+<div class="heroTag"><span></span> 序厅意象 <em>/</em> MODEL STUDY</div></section>
+<section class="hallSection wrap"><div class="sectionhead"><div><div class="eyebrow"><i></i> EXHIBITION HALLS</div><h2>展厅导览</h2></div><div class="segments" id="modeHome"><button data-mode="region" class="chosen">按区域</button><button data-mode="theme">按特色</button></div></div>
+<div class="hallRail" id="hallRail"></div>
+<div class="railFoot"><span id="railSummary"></span><div><button id="railPrev" class="iconButton" title="向前浏览展厅" aria-label="向前浏览展厅"><svg><use href="#i-left"/></svg></button><button id="railNext" class="iconButton" title="向后浏览展厅" aria-label="向后浏览展厅"><svg><use href="#i-right"/></svg></button></div></div></section>
+<section class="selection wrap"><div class="sectionhead"><div><div class="eyebrow"><i></i> CURATOR’S SELECTION</div><h2>从这三处看起</h2></div><button class="textButton" id="moreWorks">查看全部 64 件</button></div><div class="picks" id="picks"></div></section>
+<footer><span>地景档案馆 <small>LANDSCAPE ARCHIVE</small></span><button class="footBtn" id="offlineHome"><svg><use href="#i-download"/></svg>下载离线展馆</button></footer>
+</main>
+<main id="catalog" class="pageview" hidden><section class="wrap catalogWrap"><div class="eyebrow"><i></i> THE COLLECTION</div><div class="catHead"><h1>馆藏目录</h1><label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="搜索城市、地标或特征" aria-label="搜索城市、地标或特征"></label></div><div class="filters"><label>区域<select id="fRegion"></select></label><label>特色<select id="fTheme"></select></label><span id="resultCount" aria-live="polite"></span></div><div id="catGrid" class="catGrid"></div><div id="empty" hidden><p>未找到匹配的展品</p><button id="clearFilter" class="textButton">清除筛选</button></div></section></main>
+<main id="room" class="pageview" hidden>
+<div id="stage"><div id="gpuMessage" hidden><strong>当前设备未启用 WebGL</strong><p>可在馆藏目录中查看全部高清展品。</p><button id="fallbackCatalog">打开馆藏目录</button></div></div>
+<div class="roomTop"><div class="roomId"><small id="roomEn"></small><h2 id="roomTitle"></h2><span id="roomCount"></span></div><div class="roomTools"><button id="switchHall"><svg><use href="#i-layers"/></svg><span>换展厅</span></button><button id="mapToggle" aria-label="展厅平面图" title="展厅平面图"><svg><use href="#i-map"/></svg></button><button id="light" aria-label="切换暖光展灯" title="切换暖光展灯" aria-pressed="false"><svg><use href="#i-light"/></svg></button><button id="full" aria-label="切换全屏" title="切换全屏"><svg><use href="#i-expand"/></svg></button></div></div>
+<div class="roomHint" id="roomHint">拖动环顾 · W A S D 或方向键行走 · 点击画框查看</div>
+<div id="mapPanel" hidden><div><b>展厅平面图</b><button id="mapClose" aria-label="关闭平面图"><svg><use href="#i-close"/></svg></button></div><svg id="floorMap" viewBox="0 0 300 100" aria-label="展厅位置与可选展品"></svg><small>点击展位直达 <span>● 当前位置</span></small></div>
+<div id="joy" aria-label="拖动摇杆移动"><i></i></div>
+<div class="roomDock"><div class="activeCard" id="activeCard"><img id="activeThumb" alt=""><div><small id="activeCity"></small><b id="activeName"></b></div><button id="readActive" title="查看高清卡片" aria-label="查看高清卡片"><svg><use href="#i-zoom"/></svg></button></div><div class="roomSequence"><button id="prevStop" aria-label="前一处展位" title="前一处展位"><svg><use href="#i-left"/></svg></button><button id="tour" class="tour"><svg><use href="#i-play"/></svg><span>自动导览</span></button><button id="nextStop" aria-label="后一处展位" title="后一处展位"><svg><use href="#i-right"/></svg></button></div></div>
+</main>
+<dialog id="hallDlg" class="panel"><div class="dlgHead"><div><div class="eyebrow"><i></i> HALL DIRECTORY</div><h2>选择展厅</h2></div><button class="iconButton" data-close="hallDlg" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div class="segments" id="modeDlg"><button data-mode="region">按区域</button><button data-mode="theme">按特色</button></div><div id="hallList"></div></dialog>
+<dialog id="guideDlg" class="panel"><div class="dlgHead"><div><div class="eyebrow"><i></i> VISITOR GUIDE</div><h2>观展指南</h2></div><button class="iconButton" data-close="guideDlg" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div class="guideRows"><div><b>自由漫游</b><p>电脑拖动画面环顾，W A S D 或方向键移动。手机在左下摇杆行走，拖动画面转身。</p></div><div><b>驻足看展</b><p>点击墙上画框查看高清卡片。可切换到模型画面，用滚轮或双指缩放，放大后拖动查看细节。</p></div><div><b>选择路线</b><p>按区域沿城市顺序看展，或按特色跨城参观。使用展厅平面图直达任一展位，也可开启自动导览。展灯按钮可切换自然光与暖光。</p></div><div><b>离线参观</b><p>下载单文件展馆，用桌面浏览器打开即可断网参观。全部展品、高清卡片和三维引擎均已内置。设备不支持 WebGL 时会自动启用轻量三维模式。</p><button class="solid" id="offlineGuide"><svg><use href="#i-download"/></svg>下载离线展馆</button></div></div></dialog>
+<dialog id="viewer" class="viewer"><div class="vHeader"><div><small id="vMeta"></small><strong id="vTitle"></strong></div><div class="vRight"><div class="vTabs"><button id="tabHd">完整卡片</button><button id="tabArt">模型画面</button></div><button class="glassIcon" aria-label="关闭展品" data-close="viewer"><svg><use href="#i-close"/></svg></button></div></div><div id="imgArea"><img id="zoomImg" draggable="false" alt="展品"><button id="vPrev" class="vNav" aria-label="上一件"><svg><use href="#i-left"/></svg></button><button id="vNext" class="vNav" aria-label="下一件"><svg><use href="#i-right"/></svg></button></div><div class="vBottom"><div class="vText"><strong id="vEnglish"></strong><p id="vDesc"></p></div><button id="locate" class="locate"><svg><use href="#i-compass"/></svg><span>定位展位</span></button><div class="vZoom"><button id="zoomOut" aria-label="缩小"><svg><use href="#i-minus"/></svg></button><button id="zoomReset" title="恢复适屏"><span>100%</span></button><button id="zoomIn" aria-label="放大"><svg><use href="#i-plus"/></svg></button></div></div></dialog>
+<div id="notice" role="status" hidden></div>
+<script src="media/catalog.js"></script><script src="three.js"></script><script src="shell.js"></script><script src="canvas-room.js"></script><script src="engine.js"></script><script src="museum.js"></script>
+</body></html>

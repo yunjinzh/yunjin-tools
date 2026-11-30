@@ -165,3 +165,11 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 本次使用保存版本中的静态 `dist`，保留外观、剖切、平面、房间选择、漫游、时间光照、PNG 截图及 GLB/配置下载。源项目附带的用户上传户型图及其副本不进入公开仓库，已为此项目登记持续生效的源文件排除路径。发布版的原图按钮打开原站，沿用其访问权限；其余原始 JavaScript 保留。详见[同步说明](../sources/m160/MIGRATION-NOTES.md)。
 
 运行 `python scripts/restore_assets.py m160` 后，可用 `python scripts/package_nanshu.py --source sources/m160/dist --output /tmp/nanshu-web` 重建公开静态适配。原始构建脚本要求本地存在原图；本仓库不提供该上传文件。`tests/spatial-architecture.mjs nanshu nanshu-mobile` 验证桌面模式、漫游、剖切设置、夜景、原图入口、实际 PNG/GLB/JSON 下载及手机房间面板和摇杆。PNG 验收使用 2048 长边，不代表已测试所有高分辨率导出或实际手机 GPU。
+
+## 城与地形 · 三维地景展馆（m161）
+
+第 1 版的 138 个静态运行文件来自提交 `3ee2fa84d1c937252de96a7e3f612159bb412788`，归档在 [sources/m161/dist](../sources/m161/dist/)。先运行 `python scripts/restore_assets.py m161` 恢复去重资源，即可用 HTTP 静态服务器打开；该保存提交没有独立开发构建工程。展馆按 7 个区域、6 个主题展示 32 城的 64 件模型画面及高清卡片，三维交互发生在展厅中，不提供独立地标三维模型文件。Three.js r160 的 MIT 许可随原脚本保留。
+
+发布副本为动态卡片解析统一资源路径，并将离线下载改为预制 ZIP。恢复资源后，运行 `python scripts/package_landscape_archive.py --source sources/m161/dist --output /tmp/landscape-archive-web` 可重建适配副本。ZIP 为 34750994 字节，SHA-256 为 `632573a160099685b8afae316806322ae2c83021bed86b27dbe4b4d11c029e94`；解压得到的 HTML 内置 129 张图片、字体和全部代码，原源码保持完整。详见[同步说明](../sources/m161/MIGRATION-NOTES.md)。
+
+运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/landscape-archive.mjs` 检查筛选、搜索、图片查看、漫游、平面图、导览、照明、390px 触控布局及禁用 WebGL 时的 Canvas 回退。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后检查真实入口，线上不替换资源；离线检查核对实际下载 ZIP 的字节、CRC、全部图片与字体，再将解出的原样 HTML 通过隔离的本地 HTTP 入口载入全新上下文，断网后验证操作和无额外资源请求。当前托管 Chromium 禁止 `file://`，因此未直接验证该协议，也不代表真实手机 GPU 或全部浏览器的性能验收。
