@@ -1,3 +1,5 @@
 {
-  "dist/assets/forbidden-city.glb": "assets/57ebcd07199d519bcb58b52a895007fea5256b606c2d311e60487970ab5c5027.glb"
+  "dist/assets/forbidden-city.part01.bin": "assets/b6a739bcd88d8a1605837f823a0274d6d63236d27a8db5a78d07a26ffd95d20f.bin",
+  "dist/assets/forbidden-city.part02.bin": "assets/e4d7d5bf1c5a49b372be05a5575808af3bef0ecf88455f5d04541d1830051616.bin",
+  "dist/assets/forbidden-city.part03.bin": "assets/eca278e9f98abd3cd2741117ce669d701709eabcd825764ead429e9953c64b5e.bin"
 }

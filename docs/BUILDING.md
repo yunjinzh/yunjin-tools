@@ -152,11 +152,11 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 
 ## 紫禁城 · 三维故宫（m159）
 
-第 1 版源码保存在 [sources/m159](../sources/m159/)，对应源提交 `4f8781398ba77c12536c25a41e1575f9179a4f54`。发布使用保存版本中的 `dist`，包含约 100 万三角面的模型、本地 Draco 解码器及 Three.js。运行 `python scripts/restore_assets.py m159` 恢复去重模型，再按[原始 README](../sources/m159/README.md)启动 HTTP 静态服务器；网页代码可用 `npm ci && npm run build` 重建。
+第 2 版源码保存在 [sources/m159](../sources/m159/)，对应源提交 `779da1e293ede1ad09f5ed03f69dc4d4846c8999`。发布使用保存版本中的 `dist`，包含 2,691,904 个三角面的三片模型、本地 Draco 解码器及 Three.js。运行 `python scripts/restore_assets.py m159` 恢复去重分片，再按[原始 README](../sources/m159/README.md)启动 HTTP 静态服务器；网页代码可用 `npm ci --ignore-scripts --no-audit --no-fund && npm run build` 重建，本次重建的 app.js 与保存版完全一致。
 
-保留 10 个中轴地标、全景、俯视、自由漫游、自动导览、日照和 PNG 截图。模型是程序化展示级近似，原实现的漫游没有碰撞，不代表官方扫描或测绘数字孪生。原 README 提到的 `output/forbidden-city.blend` 不在该保存提交中，本次归档实际取得的建模脚本、网页源码与 GLB，不声称包含该 Blender 场景或重新执行上游 Blender 验收。Three.js MIT 与 Draco 的许可说明一并保留。
+保留 10 个中轴地标、全景、俯视、自由漫游、自动导览、日照和 PNG 截图，新增琉璃瓦、斗拱彩绘、门窗、石栏台阶近景与光影质量开关。完整 GLB 为 44,401,156 字节，SHA-256 为 `65b95c3cb8229619e8a2488ecd34712422941886bb3c7730ad87fcb68156f8ee`。模型是程序化展示级近似，漫游没有碰撞。原 README 提到的 Blender 场景、可编辑贴图、QA JSON、截图与完整工程 ZIP 不在该保存提交中，未重新执行上游 Blender 验收。实际同步范围见[同步说明](../sources/m159/MIGRATION-NOTES.md)；Three.js MIT 与 Draco 的许可说明一并保留。
 
-四个模块的交互回归使用 `CHROMIUM_PATH=/usr/bin/chromium node tests/spatial-architecture.mjs`，覆盖真实下载、配方回读、模型载入、漫游、导览和 390px 移动视口。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后测试真实入口，线上页面不替换资源。离线 ZIP 检查实际下载字节与原始 HTML 一致，并将解出的 HTML 在独立上下文中运行、检查无需额外资源；不将此检查等同于所有浏览器的 `file://` 行为或真实手机性能验收。
+四个模块的交互回归使用 `CHROMIUM_PATH=/usr/bin/chromium node tests/spatial-architecture.mjs`，覆盖真实下载、配方回读、模型载入、漫游、导览和 390px 移动视口。可追加 `gugong gugong-mobile` 单独检查故宫；软件 WebGL 下等待上限为 180 秒，采用系统减少动画偏好，桌面先检查默认精细光影，再通过原生开关使用流畅光影完成导航。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后测试真实入口，线上页面不替换资源。离线 ZIP 检查实际下载字节与原始 HTML 一致，并将解出的 HTML 在独立上下文中运行、检查无需额外资源；不将此检查等同于所有浏览器的 `file://` 行为或真实手机性能验收。
 
 ## 南序 · 两室住宅（m160）
 
@@ -176,8 +176,8 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 
 ## 地铸 Terraforma · 地景模型工作台（m162）
 
-第 1 版静态运行文件保存在 [sources/m162/dist](../sources/m162/dist/)，对应提交 `95bf0c46bc26c4240fdc72463650535301c84903`。运行 `python scripts/restore_assets.py m162` 恢复去重图片后，通过 HTTP 静态服务器打开入口即可运行；原提交没有独立开发构建工程。Three.js、Leaflet、fflate 和 Manifold 的许可与本地 WASM 引擎一并保留，无独立后端或 API 密钥要求。
+第 2 版静态运行文件保存在 [sources/m162/dist](../sources/m162/dist/)，对应提交 `3686411995a7f7a945ab22c47de2280f0c5fb7e8`。运行 `python scripts/restore_assets.py m162` 恢复去重图片后，通过 HTTP 静态服务器打开入口即可运行；原提交没有独立开发构建工程。Three.js、Leaflet、fflate、Manifold 与矢量瓦片解码器的许可和本地 WASM 引擎一并保留，无独立后端或 API 密钥要求。
 
-保存版内置纽约与富士山样区，支持矩形或多边形选区、制造参数、分层轮廓预览及 3MF/STL 导出。其他区域依赖外部地图、地名、建筑与高程服务，来源和降级情况由原界面说明。发布副本适配动态资源路径，并对齐裁切边界与 Float32 底板尺寸，修复部分矩形选区在序列化时出现非流形边的问题；可用 `python scripts/prepare_terraforma.py --source sources/m162/dist --output /tmp/terraforma-web` 重建。详见[同步说明](../sources/m162/MIGRATION-NOTES.md)。
+保存版内置纽约与富士山样区，支持矩形或多边形选区、制造参数、分层轮廓预览及 3MF/STL 导出。第二版新增 OpenFreeMap、VersaTiles、内置纽约矢量底图与 Natural Earth 全球概览，支持切换、失败回退与重试；其他区域的地名、建筑与高程仍依赖外部服务，来源和降级情况由原界面说明。发布副本沿用动态资源路径和 Float32 裁切边界修复；可用 `python scripts/prepare_terraforma.py --source sources/m162/dist --output /tmp/terraforma-web` 重建。详见[同步说明](../sources/m162/MIGRATION-NOTES.md)。
 
-运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/terraforma.mjs` 检查两处内置样区、模型重算与取消、选区约束、制造参数、切片预览、390px 布局、软件渲染和断网失败时保留旧模型。实际下载的 3MF/STL 另由 Python 独立解析，检查尺寸、单位、三角形、边闭合、方向、体积及两种格式的几何一致性。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后验证真实线上文件，不替换远程资源。本检查不代表任意外部地点的数据可用性、地理测量精度、真实手机性能或实际切片打印结果。
+运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/terraforma.mjs` 检查两处内置样区、模型重算与取消、选区约束、制造参数、切片预览、两种真实在线底图及内置回退、390px 布局、软件渲染和断网失败时保留旧模型。实际下载的 3MF/STL 另由 Python 独立解析，检查尺寸、单位、三角形、边闭合、方向、体积及两种格式的几何一致性。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后验证真实线上文件，不替换远程资源。本检查不代表任意外部地点的数据可用性、地理测量精度、真实手机性能或实际切片打印结果。

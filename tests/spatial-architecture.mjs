@@ -22,11 +22,12 @@ const browser = await chromium.launch({
   ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } } : {})
 });
 async function save(page, selector, label, kind) {
-  const waiting = page.waitForEvent('download', { timeout: 90000 });
+  const timeout = label.startsWith('gugong-') ? 180000 : 90000;
+  const waiting = page.waitForEvent('download', { timeout });
   // A software-rendered million-triangle scene can occupy the UI thread while
   // producing its PNG. Keep this bounded, and handle cancellation on click errors.
   waiting.catch(() => {});
-  await page.locator(selector).click({ timeout: 90000 });
+  await page.locator(selector).click({ timeout });
   const download = await waiting;
   const file = path.join(output, label + path.extname(download.suggestedFilename()));
   await download.saveAs(file);
@@ -65,11 +66,11 @@ async function move(page, selector) {
 async function hold(page, key) {
   await page.keyboard.down(key); await page.waitForTimeout(700); await page.keyboard.up(key);
 }
-async function walkUntilMoved(page, readPosition) {
+async function walkUntilMoved(page, readPosition, timeout = 20000) {
   const initial = await page.evaluate(readPosition);
   await page.keyboard.down('w');
   try {
-    await expect.poll(() => page.evaluate(readPosition), { timeout: 20000 }).not.toEqual(initial);
+    await expect.poll(() => page.evaluate(readPosition), { timeout }).not.toEqual(initial);
   } finally { await page.keyboard.up('w'); }
 }
 async function noOverflow(page) {
@@ -80,9 +81,10 @@ async function check(name, relative, task, mobile = false) {
   const viewport = mobile ? { width: 390, height: 844 } : relative.startsWith('m157/')
     ? { width: 1440, height: 1000 } : { width: 1280, height: 800 };
   const context = await browser.newContext({ viewport,
+    ...(relative.startsWith('m159/') ? { reducedMotion: 'reduce' } : {}),
     isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1, acceptDownloads: true, serviceWorkers: 'block' });
   const page = await context.newPage();
-  page.setDefaultTimeout(relative.startsWith('m157/') ? 20000 : 60000);
+  page.setDefaultTimeout(relative.startsWith('m159/') ? 180000 : relative.startsWith('m157/') ? 20000 : 60000);
   console.log(JSON.stringify({ starting: name, viewport }));
   const errors = [], failures = [];
   if (local) await page.route('https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/**', route => {
@@ -109,7 +111,8 @@ const templeReady = async p => {
   await p.waitForFunction(() => window.worldQA?.ready || window.worldQA?.error, null, { timeout: 90000 });
   assert.equal(await p.evaluate(() => window.worldQA.error), null);
 };
-const palaceReady = p => p.waitForFunction(() => window.palace?.ready, null, { timeout: 90000 });
+const palaceReady = p => p.waitForFunction(() => window.palace?.ready, null, { timeout: 180000 });
+const palaceSettled = p => p.waitForFunction(() => document.querySelector('#viewport').getAttribute('aria-busy') !== 'true');
 try {
   await check('world', 'm157/world.html', async p => {
     await terrainReady(p); await p.selectOption('#res', '128'); await terrainReady(p);
@@ -206,18 +209,51 @@ try {
     await p.click('#reset'); await expect(p.locator('body')).toHaveAttribute('data-mode', 'reference');
   });
   await check('gugong', 'm159/index.html', async p => {
-    await palaceReady(p); assert((await p.evaluate(() => palace.stats)).triangles > 100000);
+    await palaceReady(p); assert.deepEqual(await p.evaluate(() => palace.stats), { meshes: 186, triangles: 2691904 });
+    await expect(p.locator('#render-status')).toContainText('269.2 万');
+    await p.waitForFunction(() => document.querySelector('#loading').hidden);
+    await p.screenshot({ path: path.join(output, 'gugong-overview.png') });
+    console.log(JSON.stringify({ progress: 'gugong-default-quality-overview' }));
+    // The complete 2.7-million-triangle model is expensive in SwiftShader.
+    // Use the product's native quality switch for subsequent desktop navigation.
+    await p.click('#quality-button'); await expect(p.locator('#quality-button')).toHaveAttribute('aria-pressed', 'false');
+    await expect(p.locator('#quality-button')).toContainText('流畅光影');
+    for (const [detail, title] of [['tiles', '琉璃瓦'], ['brackets', '斗拱'], ['doors', '门窗'], ['stone', '石材']]) {
+      await p.click(`[data-detail="${detail}"]`); await palaceSettled(p);
+      await expect(p.locator('.scene-kicker')).toContainText(title);
+      assert.equal(await p.evaluate(() => palace.selected), 'taihedian');
+      await expect.poll(() => p.locator('.landmark-label').evaluateAll(els => els.every(el => el.hidden))).toBe(true);
+      await p.screenshot({ path: path.join(output, `gugong-${detail}.png`) });
+      console.log(JSON.stringify({ progress: `gugong-${detail}` }));
+    }
+    const detailPosition = await p.evaluate(() => palace.camera.position.toArray());
+    await p.click('[data-view="walk"]');
+    assert.deepEqual(await p.evaluate(() => palace.camera.position.toArray()), detailPosition);
+    await walkUntilMoved(p, () => palace.camera.position.toArray(), 90000); await p.keyboard.press('Escape'); await palaceSettled(p);
+    await p.click('#quality-button'); await expect(p.locator('#quality-button')).toHaveAttribute('aria-pressed', 'true');
+    await p.click('#quality-button'); await expect(p.locator('#quality-button')).toHaveAttribute('aria-pressed', 'false');
+    await p.locator('#sun-slider').fill('16.5'); await p.locator('#sun-slider').blur(); await expect(p.locator('#sun-time')).toHaveText('16:30');
+    console.log(JSON.stringify({ progress: 'gugong-detail-walk-quality-sun' }));
     await p.click('.landmark-button[data-landmark="taihedian"]'); await expect(p.locator('#selection-name')).toHaveText('太和殿');
     await p.click('[data-view="top"]'); await expect(p.locator('[data-view="top"]')).toHaveAttribute('aria-pressed', 'true');
     await p.click('[data-view="walk"]'); await p.waitForTimeout(1600);
-    await walkUntilMoved(p, () => palace.camera.position.toArray()); await p.keyboard.press('Escape');
+    await walkUntilMoved(p, () => palace.camera.position.toArray(), 90000); await p.keyboard.press('Escape');
     await p.click('#labels-button'); await expect(p.locator('#labels-button')).toHaveAttribute('aria-pressed', 'false');
     await p.click('#labels-button'); await p.locator('#sun-slider').fill('18'); await expect(p.locator('#sun-time')).toHaveText('18:00');
     await p.click('#tour-button'); await p.waitForFunction(() => palace.selected === 'wumen');
-    await p.waitForFunction(() => palace.selected === 'taihemen', null, { timeout: 12000 });
+    await p.waitForFunction(() => palace.selected === 'taihemen', null, { timeout: 90000 });
     await p.click('#tour-button'); await expect(p.locator('#tour-button')).toHaveAttribute('aria-pressed', 'false');
+    console.log(JSON.stringify({ progress: 'gugong-landmarks-walk-tour' }));
     await p.click('#about-button'); await expect(p.locator('#info-dialog')).toBeVisible();
-    await expect(p.locator('#dialog-content')).toContainText('展示'); await p.click('#dialog-close');
+    await expect(p.locator('#dialog-content')).toContainText('展示');
+    const model = await save(p, '#dialog-content a[download="forbidden-city.glb"]', 'gugong-detail-v2', 'glb');
+    assert.equal(model.bytes.length, 44401156);
+    assert.equal(crypto.createHash('sha256').update(model.bytes).digest('hex'), '65b95c3cb8229619e8a2488ecd34712422941886bb3c7730ad87fcb68156f8ee');
+    const gltf = JSON.parse(model.bytes.toString('utf8', 20, 20 + model.bytes.readUInt32LE(12)));
+    assert.equal(gltf.materials.length, 20); assert.equal(gltf.images.length, 60);
+    assert.equal(gltf.meshes.flatMap(m => m.primitives).reduce((n, part) => n + gltf.accessors[part.indices].count / 3, 0), 2691904);
+    console.log(JSON.stringify({ progress: 'gugong-actual-glb-verified' }));
+    await p.click('#dialog-close');
     await p.click('#reset-button'); await p.waitForTimeout(1600); await save(p, '#capture-button', 'gugong-capture', 'png');
   });
   await check('spatial-mobile', 'm157/index.html', async p => {
@@ -240,8 +276,20 @@ try {
   await check('gugong-mobile', 'm159/index.html', async p => {
     await palaceReady(p); await p.click('#sidebar-toggle'); await expect(p.locator('#sidebar-toggle')).toHaveAttribute('aria-expanded', 'true');
     await p.click('.landmark-button[data-landmark="taihedian"]'); await expect(p.locator('#sidebar-toggle')).toHaveAttribute('aria-expanded', 'false');
+    console.log(JSON.stringify({ progress: 'gugong-mobile-landmark' }));
     await expect(p.locator('#selection-name')).toHaveText('太和殿'); await p.click('[data-view="walk"]');
-    await expect(p.locator('#walk-controls')).toBeVisible(); await p.click('[data-view="overview"]'); await p.waitForTimeout(1600);
+    await expect(p.locator('#walk-controls')).toBeVisible();
+    const initial = await p.evaluate(() => palace.camera.position.toArray());
+    const button = await p.locator('[data-move="forward"]').boundingBox();
+    await p.mouse.move(button.x + button.width / 2, button.y + button.height / 2); await p.mouse.down();
+    try { await expect.poll(() => p.evaluate(() => palace.camera.position.toArray()), { timeout: 90000 }).not.toEqual(initial); }
+    finally { await p.mouse.up(); }
+    await p.click('[data-view="overview"]'); await palaceSettled(p);
+    console.log(JSON.stringify({ progress: 'gugong-mobile-walk' }));
+    await p.click('[data-detail="doors"]'); await palaceSettled(p);
+    await expect(p.locator('.scene-kicker')).toContainText('门窗');
+    // The saved mobile layout intentionally hides this desktop quality control.
+    await expect(p.locator('#quality-button')).toBeHidden();
   }, true);
   await check('nanshu', 'm160/index.html?qa=1', async p => {
     await p.waitForFunction(() => window.houseQA?.v, null, { timeout: 60000 });

@@ -26,7 +26,7 @@ async function run(name, settings, callback, fallback = false) {
     serviceWorkers: 'block', acceptDownloads: true, ...settings });
   context.setDefaultTimeout(30000);
   const page = await context.newPage();
-  const result = { name, ok: false, errors: [], failures: [], expectedOfflineFailures: [], checks: [], downloads: [] };
+  const result = { name, ok: false, errors: [], failures: [], mapServiceFailures: [], expectedOfflineFailures: [], checks: [], downloads: [] };
   let offline = false;
   // Only unpublished loopback previews use these exact local repository assets.
   // Public HTTPS checks do not substitute or intercept any resources.
@@ -35,10 +35,12 @@ async function run(name, settings, callback, fallback = false) {
     return fs.existsSync(file) ? route.fulfill({ path: file, headers: { 'Access-Control-Allow-Origin': '*' } }) : route.abort();
   });
   page.on('pageerror', error => result.errors.push(error.message));
-  page.on('response', response => { if (response.status() >= 400) result.failures.push({ url: response.url(), status: response.status() }); });
+  const destination = url => offline ? result.expectedOfflineFailures :
+    ['tiles.openfreemap.org', 'tiles.versatiles.org'].includes(new URL(url).hostname) ? result.mapServiceFailures : result.failures;
+  page.on('response', response => { if (response.status() >= 400) destination(response.url()).push({ url: response.url(), status: response.status() }); });
   page.on('requestfailed', request => {
     const error = request.failure()?.errorText;
-    if (error && error !== 'net::ERR_ABORTED') (offline ? result.expectedOfflineFailures : result.failures).push({ url: request.url(), error });
+    if (error && error !== 'net::ERR_ABORTED') destination(request.url()).push({ url: request.url(), error });
   });
   const controls = { offline: async () => { offline = true; await context.setOffline(true); } };
   try {
@@ -173,7 +175,48 @@ await run('map-selection', {}, async (page, result) => {
   await page.locator('#applyArea').click(); await ready(page);
   const polygon = await exportMesh(page, result, 'polygon', 'stl', 160);
   assert.ok(polygon.volume_mm3 > 0);
-  result.checks.push('Real map/embedded overlays, invalid and valid coordinates, rectangle generation, intersecting-polygon rejection, undo, triangle selection; actual exports remain closed and 160mm');
+  result.checks.push('Vector basemap/embedded fallback, invalid and valid coordinates, rectangle generation, intersecting-polygon rejection, undo, triangle selection; actual exports remain closed and 160mm');
+});
+
+await run('basemaps', {}, async (page, result, controls) => {
+  await page.locator('#mapTab').click();
+  await page.locator('#baseSource').selectOption('local');
+  const tiles = page.locator('#map canvas[data-base]');
+  await expect.poll(() => tiles.count()).toBeGreaterThan(0);
+  await expect.poll(() => tiles.evaluateAll(nodes => nodes.every(n => n.dataset.base === 'local'))).toBe(true);
+  await expect(page.locator('#baseStatus')).toContainText('内置地图');
+  await expect(page.locator('#baseRetry')).toBeHidden();
+  await expect(page.locator('.leaflet-control-attribution')).toContainText('OpenStreetMap');
+  await page.screenshot({ path: path.join(output, 'basemap-local.png') });
+  result.providers = [];
+  for (const [mode, label] of [['open', 'OpenFreeMap'], ['versa', 'VersaTiles']]) {
+    await page.locator('#baseSource').selectOption(mode);
+    await expect.poll(() => tiles.evaluateAll(nodes => nodes.length > 0 && nodes.every(n => n.dataset.base !== 'pending')), { timeout: 45000 }).toBe(true);
+    const states = await tiles.evaluateAll(nodes => nodes.map(n => n.dataset.base));
+    const status = await page.locator('#baseStatus').innerText();
+    assert.ok(states.every(s => s === mode || s === 'local'));
+    if (states.includes(mode)) assert.ok(status.includes(label), status);
+    else { assert.ok(status.includes('街道服务未返回'), status); await expect(page.locator('#baseRetry')).toBeVisible(); }
+    result.providers.push({ name: label, onlineTiles: states.filter(s => s === mode).length, localTiles: states.filter(s => s === 'local').length, status });
+    await page.screenshot({ path: path.join(output, `basemap-${mode}.png`) });
+  }
+  await page.locator('#baseSource').selectOption('local');
+  await page.locator('#search').fill('北京'); await page.locator('#search').press('Enter');
+  await page.locator('#searchResults button').first().click();
+  await expect(page.locator('#baseStatus')).toHaveText('内置全球概览');
+  await controls.offline();
+  await page.locator('#baseSource').selectOption('auto');
+  await expect.poll(() => tiles.evaluateAll(nodes => nodes.length > 0 && nodes.every(n => n.dataset.base === 'local')), { timeout: 45000 }).toBe(true);
+  await expect(page.locator('#baseStatus')).toContainText('街道服务未返回');
+  await expect(page.locator('#baseStatus')).toContainText('内置全球概览');
+  await page.locator('#baseRetry').click();
+  await expect(page.locator('#baseRetry')).toBeVisible({ timeout: 45000 });
+  await page.locator('#baseSource').selectOption('local');
+  await expect(page.locator('#baseStatus')).toHaveText('内置全球概览');
+  await expect(page.locator('#baseRetry')).toBeHidden();
+  await expect(page.locator('#applyArea')).toBeEnabled();
+  await page.screenshot({ path: path.join(output, 'basemap-offline.png') });
+  result.checks.push('Native selector loads embedded NYC vectors/sample map, both actual external providers, and Natural Earth overview; explicit offline requests retain geographic fallback/status and retry UI without substituting remote tiles');
 });
 
 await run('mobile', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async (page, result) => {
@@ -216,4 +259,4 @@ await run('software-fallback', {}, async (page, result) => {
 }, true);
 
 fs.writeFileSync(path.join(output, selected.size ? 'browser-selected.json' : 'browser.json'), JSON.stringify({ base, localAssets: local, outcomes }, null, 2));
-if (outcomes.length !== (selected.size || 5) || outcomes.some(result => !result.ok)) process.exitCode = 1;
+if (outcomes.length !== (selected.size || 6) || outcomes.some(result => !result.ok)) process.exitCode = 1;

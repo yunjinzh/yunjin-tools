@@ -363,7 +363,7 @@
       "version": 1
     },
     "appgprj_6b0c3031ac6c8191aa12257df2be8935": {
-      "version": 1
+      "version": 2
     },
     "appgprj_6b0c3339d250819192f46783a4c323cb": {
       "version": 1
@@ -372,10 +372,19 @@
       "version": 1
     },
     "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc": {
-      "version": 1
+      "version": 2
     }
   },
-  "pending_verification": {},
+  "pending_verification": {
+    "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc": {
+      "module": "m162",
+      "version": 2
+    },
+    "appgprj_6b0c3031ac6c8191aa12257df2be8935": {
+      "module": "m159",
+      "version": 2
+    }
+  },
   "verified": {
     "appgprj_6afbcd27f570819193859b4c241e9f8c": {
       "module": "m143",

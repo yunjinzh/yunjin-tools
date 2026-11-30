@@ -16,14 +16,8 @@ class AreaMap{
     if(this.ready)return;this.ready=true;
     this.map=L.map('map',{zoomControl:false,zoomSnap:0,zoomDelta:.5,minZoom:2,maxZoom:19,attributionControl:true,preferCanvas:true,doubleClickZoom:false,worldCopyJump:false,maxBounds:[[-85,-540],[85,540]],maxBoundsViscosity:1});
     this.map.attributionControl.setPrefix(false);
-    const boundsL=b=>[[b[1],b[0]],[b[3],b[2]]];
-    this.land=L.geoJSON(window.ATLAS_LAND,{interactive:false,style:{color:'#5c716e',weight:1,fillColor:'#43534c',fillOpacity:1},attribution:'Natural Earth'}).addTo(this.map);
-    this.tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
-    // Physical land is beneath online raster tiles, so coastlines remain visible offline.
-    this.map.createPane('raster');this.map.getPane('raster').style.zIndex=420;this.tiles.options.pane='raster';this.tiles.addTo(this.map);
-    this.map.createPane('sampleCarto');this.map.getPane('sampleCarto').style.zIndex=425;
-    this.localImage=L.imageOverlay(window.TERRA_LOCAL?.mapImage||'assets/manhattan-map.webp',boundsL(ATLAS_SAMPLE.bounds),{pane:'sampleCarto',opacity:1,interactive:false}).addTo(this.map);
-    this.fujiImage=L.imageOverlay(window.TERRA_LOCAL?.fujiMap||'assets/fuji-map.webp',boundsL(ATLAS_FUJI.bounds),{pane:'sampleCarto',interactive:false}).addTo(this.map);
+    this.map.createPane('basemap');this.map.getPane('basemap').style.zIndex=410;
+    this.basemap=new TerraBasemap(this.map,$('baseSource'),$('baseStatus'),$('baseRetry'));
     this.map.createPane('selection');this.map.getPane('selection').style.zIndex=450;this.sel=L.layerGroup().addTo(this.map);
     L.control.zoom({position:'bottomleft',zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(this.map);
     this.map.on('move zoom resize',()=>this.render());

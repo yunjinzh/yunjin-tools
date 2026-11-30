@@ -3,3 +3,5 @@ output/
 *.tar.gz
 *.log
 .sites/
+__pycache__/
+*.py[cod]

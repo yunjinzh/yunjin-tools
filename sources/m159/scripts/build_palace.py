@@ -27,9 +27,12 @@ scene.unit_settings.length_unit = 'METERS'
 col = bpy.data.collections.new('ASSET_ForbiddenCity')
 scene.collection.children.link(col)
 batch = {}
+SOFFIT_FACES={}
 MATS = {}
 PARENTS = {}
 BUILDINGS = 0
+UV_SCALE_BY_MATERIAL = {}
+DETAIL_COUNTS={'barrel_tiles':0,'end_tiles':0,'drip_tiles':0,'dougong_sets':0,'lattice_leaves':0,'carved_stone_posts':0}
 
 
 def tex(name, kind, rgb):
@@ -76,32 +79,18 @@ def mat(name, color, rough=.8, metal=0, texture=None):
     MATS[name]=m
 
 
-mat('GlazedYellow',(.73,.46,.10),.43,.08,'tile')
-mat('RidgeGold',(.79,.57,.21),.43,.16)
-mat('Vermilion',(.43,.065,.038),.88,0,'brick')
-mat('RedLacquer',(.42,.035,.022),.49,0,'wood')
-mat('DarkWood',(.105,.058,.035),.8)
-mat('PaintedBlue',(.035,.16,.19),.69)
-mat('PaintedGreen',(.055,.23,.15),.71)
-mat('Marble',(.68,.68,.60),.8,0,'paving')
-mat('Limestone',(.46,.45,.39),.9,0,'paving')
-mat('Courtyard',(.43,.42,.36),.97,0,'paving')
-mat('WallStone',(.28,.29,.27),.98,0,'brick')
-mat('Water',(.09,.27,.25),.24,.18)
-mat('Leaf',(.095,.20,.085),.98)
-mat('LeafLight',(.20,.27,.105),.98)
-mat('Bark',(.19,.12,.067),1)
-mat('Earth',(.23,.25,.18),1)
-mat('DarkRoof',(.22,.24,.20),.86,0,'tile')
-mat('Bronze',(.23,.18,.07),.44,.55)
-mat('Ruins',(.48,.48,.42),.95,0,'brick')
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from palace_materials import create_materials, UV_SCALE_BY_MATERIAL
+MATS=create_materials(OUTPUT)
+for name,material in MATS.items():
+    material.use_backface_culling=name not in ('GlazedYellow','DarkRoof','Water')
 
 
 def V(x,z,h):
     return (x,-z,h)
 
 
-def add(group, material, verts, faces, uv=None):
+def add(group, material, verts, faces, uv=None,soffit=False):
     k = (group,material)
     if k not in batch:
         batch[k]=[[],[],[]]
@@ -109,6 +98,7 @@ def add(group, material, verts, faces, uv=None):
     off=len(vs)
     vs.extend([V(*v) for v in verts])
     for i,f in enumerate(faces):
+        if soffit:SOFFIT_FACES.setdefault(k,set()).add(len(fs))
         fs.append(tuple(off+j for j in f))
         if uv is not None:
             us.append(uv[i])
@@ -119,7 +109,7 @@ def add(group, material, verts, faces, uv=None):
             n=(b-a).cross(c-a)
             axis=max(range(3), key=lambda j:abs(n[j]))
             axes=[j for j in range(3) if j!=axis]
-            scale=8 if material in ('Courtyard','Marble','Limestone','WallStone','Vermilion','Ruins') else 2
+            scale=UV_SCALE_BY_MATERIAL.get(material,3)
             us.append([(p[axes[0]]/scale,p[axes[1]]/scale) for p in pts])
 
 
@@ -130,12 +120,70 @@ def box(g,x,z,h,w,d,H,m):
     add(g,m,vs,fs)
 
 
-def cyl(g,x,z,h,r,H,m,n=8,r2=None):
+def profile_solid(g,points,center,depth,material,axis='x',omit_floor=False):
+    """Extrude a vertical outline without nested/coplanar primitive faces."""
+    verts=[]
+    for side in (-1,1):
+        for along,height in points:
+            if axis=='x':verts.append((along,center+side*depth/2,height))
+            else:verts.append((center+side*depth/2,along,height))
+    n=len(points)
+    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]
+    floor=min(p[1] for p in points)
+    faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)
+              if not (omit_floor and abs(points[i][1]-floor)<1e-7 and abs(points[(i+1)%n][1]-floor)<1e-7)]
+    add(g,material,verts,faces)
+
+
+def beam_between(g,a,b,width,depth,material):
+    """Rectangular beam in the x/height facade plane, useful for lattice ribs."""
+    dx=b[0]-a[0];dh=b[2]-a[2];L=math.hypot(dx,dh)
+    if L<.0001:return
+    trim=min(width*.65,L*.12)
+    a=(a[0]+dx/L*trim,a[1],a[2]+dh/L*trim)
+    b=(b[0]-dx/L*trim,b[1],b[2]-dh/L*trim)
+    nx=-dh/L*width/2;nh=dx/L*width/2
+    pts=[(a[0]+nx,a[2]+nh),(b[0]+nx,b[2]+nh),(b[0]-nx,b[2]-nh),(a[0]-nx,a[2]-nh)]
+    profile_solid(g,pts,(a[1]+b[1])/2,depth,material)
+
+
+def disk_facing(g,x,z,h,r,depth,material,n=12):
+    verts=[]
+    for side in (-1,1):
+        for j in range(n):
+            a=j*math.tau/n
+            verts.append((x+r*math.cos(a),z+side*depth/2,h+r*math.sin(a)))
+    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]
+    faces += [(j,(j+1)%n,(j+1)%n+n,j+n) for j in range(n)]
+    add(g,material,verts,faces)
+
+
+def diamond_ring(g,x,z,h,a,b,width,depth,material):
+    # A continuous, closed extruded diamond. Four separate bars leave seams or
+    # overlapping mitres; this sixteen-vertex annulus does neither.
+    slope=math.hypot(a,b)
+    ia=max(a*.12,a-width*slope/b)
+    ib=max(b*.12,b-width*slope/a)
+    verts=[]
+    for side in (-1,1):
+        for aa,bb in ((a,b),(ia,ib)):
+            verts.extend([(x-aa,z+side*depth/2,h),(x,z+side*depth/2,h+bb),
+                          (x+aa,z+side*depth/2,h),(x,z+side*depth/2,h-bb)])
+    faces=[]
+    for i in range(4):
+        j=(i+1)%4
+        faces.extend([(i,j,4+j,4+i),(8+i,12+i,12+j,8+j),
+                      (i,8+i,8+j,j),(4+i,4+j,12+j,12+i)])
+    add(g,material,verts,faces)
+
+
+def cyl(g,x,z,h,r,H,m,n=8,r2=None,cap_bottom=True):
     r2 = r if r2 is None else r2
     vs=[]
     for hh,rr in ((h,r),(h+H,r2)):
         vs += [(x+rr*math.cos(i*2*math.pi/n),z+rr*math.sin(i*2*math.pi/n),hh) for i in range(n)]
-    fs=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]
+    fs=[tuple(range(n,2*n))]
+    if cap_bottom:fs.append(tuple(range(n-1,-1,-1)))
     fs += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
     add(g,m,vs,fs)
 
@@ -155,7 +203,8 @@ def tube(g,pts,r,m,n=5):
     fs=[]
     for i in range(len(pts)-1):
         for j in range(n): fs.append((i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j))
-    fs += [tuple(range(n-1,-1,-1)),tuple((len(pts)-1)*n+j for j in range(n))]
+    if (Vector(pts[0])-Vector(pts[-1])).length>.00001:
+        fs += [tuple(range(n-1,-1,-1)),tuple((len(pts)-1)*n+j for j in range(n))]
     add(g,m,vs,fs)
 
 
@@ -171,8 +220,8 @@ def roof(g,x,z,base,w,d,H,kind='hip',detail=1,material='GlazedYellow'):
         return
     pyramid=kind=='pyramid'
     rh=0 if pyramid else max(.4,(w-d*.78)/2)
-    seg=16 if detail>1 else 8
-    ts=7 if detail>1 else 4
+    seg=36 if detail>2 else (18 if detail>1 else 8)
+    ts=14 if detail>2 else (8 if detail>1 else 4)
     def pos(u,t,s):
         xx=u*(rh+(w/2-rh)*t)
         zz=s*d/2*t
@@ -190,6 +239,7 @@ def roof(g,x,z,base,w,d,H,kind='hip',detail=1,material='GlazedYellow'):
                 ff.append(f)
                 uu.append([(vv[j][0]/1.8, (vv[j][1]-z)/2.8) for j in f])
         add(g,material,vv,ff,uu)
+        add(g,'DarkWood',[(a,b,c-.22) for a,b,c in vv],[tuple(reversed(f)) for f in ff],soffit=True)
     for s in (-1,1):
         vv=[]
         for it in range(ts+1):
@@ -206,6 +256,22 @@ def roof(g,x,z,base,w,d,H,kind='hip',detail=1,material='GlazedYellow'):
                 if t==0:f=(a,a+ss+1,a+ss)
                 ff.append(f)
         add(g,material,vv,ff)
+        add(g,'DarkWood',[(a,b,c-.22) for a,b,c in vv],[tuple(reversed(f)) for f in ff],soffit=True)
+    # A closed fascia ribbon gives the eave real thickness. The roof bed is
+    # separated from timber rather than duplicating a coincident underside.
+    for side in (-1,1):
+        top=[pos(-1+2*j/seg,1,side) for j in range(seg+1)]
+        verts=top+[(a,b,c-.28) for a,b,c in top]
+        faces=[(j,j+1,j+1+len(top),j+len(top)) for j in range(seg)]
+        add(g,material,verts,faces)
+        if detail>1:
+            # Round rafter ends and the darker timber soffit beneath the glaze.
+            rafter_count=max(10,int(w/.68))
+            for j in range(1,rafter_count):
+                u=-.97+1.94*j/rafter_count
+                a=pos(u,.93,side);b=pos(u,1,side)
+                tube(g,[(a[0],a[1],a[2]-.38),(b[0],b[1]+side*.22,b[2]-.38)],.105,'PaintedGreen',12)
+            tube(g,[(a,b,c-.30) for a,b,c in top],.13,'PaintedBlue',6)
     # Thick carved eave, hip ridges and upturned corners.
     for s in (-1,1):
         tube(g,[pos(-1+2*j/seg,1,s) for j in range(seg+1)],.16 if detail>1 else .12,'RidgeGold')
@@ -223,13 +289,55 @@ def roof(g,x,z,base,w,d,H,kind='hip',detail=1,material='GlazedYellow'):
             tube(g,[(x+sx*rh,z,base+H),(x+sx*(rh+.2),z,base+H+1.25)],.29,'RidgeGold',6)
     else:
         cyl(g,x,z,base+H,.45,.95,'RidgeGold',10,r2=.2)
-    # Clay tile ribs catch light even at a grazing view.
-    count=max(8,int(w/(1.5 if detail>1 else 3.7)))
-    for s in (-1,1):
-        for i in range(1,count):
-            u=-.97+1.94*i/count
-            pts=[(a,b,c+.035) for a,b,c in [pos(u,j/ts,s) for j in range(ts+1)]]
-            tube(g,pts,.065 if detail>1 else .055,material,4)
+    # Primary halls have individually overlapped half-round barrel tiles, round
+    # end tiles (瓦当) and teardrop drip tiles (滴水). Ordinary roofs use a modest
+    # number of safely raised ribs plus their baked/normal tile material.
+    if detail>2:
+        count=max(16,int(w/.42))
+        rows=max(8,int(math.hypot(d*.5,H)/.58))
+        DETAIL_COUNTS['barrel_tiles']+=count*rows*2
+        DETAIL_COUNTS['end_tiles']+=count*2
+        DETAIL_COUNTS['drip_tiles']+=(count-1)*2
+        radius=.115
+        for side in (-1,1):
+            for i in range(count):
+                u=-.985+1.97*(i+.5)/count
+                for row in range(rows):
+                    t0=row/rows;t1=min(1,(row+1)/rows+.006)
+                    verts=[]
+                    for end_index,t in enumerate((t0,t1)):
+                        p=pos(u,t,side)
+                        for j in range(5):
+                            a=j*math.pi/4
+                            # Each cover tile rises by 6cm at its lower lap,
+                            # so overlapping courses never share one surface.
+                            lift=.025+.06*end_index
+                            verts.append((p[0]+radius*math.cos(a),p[1],p[2]+lift+radius*math.sin(a)))
+                    faces=[(j,j+1,j+6,j+5) for j in range(4)]
+                    add(g,material,verts,faces)
+                p=pos(u,1,side)
+                disk_facing(g,p[0],p[1]+side*.12,p[2]+.065,.155,.075,material,12)
+                # Raised six-petal rosette, readable at the close roof camera.
+                for petal in range(6):
+                    a=petal*math.tau/6
+                    disk_facing(g,p[0]+.073*math.cos(a),p[1]+side*.175,p[2]+.065+.073*math.sin(a),.033,.027,'RidgeGold',6)
+                if i<count-1:
+                    q=pos(u+.985/count,1,side)
+                    # A shallow solid pendant with a pointed drip tip.
+                    outline=[(q[0]-.105,q[2]+.075),(q[0]+.105,q[2]+.075),(q[0]+.09,q[2]-.105),(q[0],q[2]-.25),(q[0]-.09,q[2]-.105)]
+                    profile_solid(g,outline,q[1]+side*.13,.07,material)
+    else:
+        count=max(8,int(w/(1.4 if detail>1 else 3.7)))
+        radius=.07 if detail>1 else .055
+        for s in (-1,1):
+            for i in range(1,count):
+                u=-.97+1.94*i/count
+                pts=[(a,b,c+radius+.025) for a,b,c in [pos(u,j/ts,s) for j in range(ts+1)]]
+                tube(g,pts,radius,material,5 if detail>1 else 4)
+                if detail>1:
+                    p=pos(u,1,s)
+                    disk_facing(g,p[0],p[1]+s*.12,p[2]+.06,.12,.07,material,8)
+                    DETAIL_COUNTS['end_tiles']+=1
     if kind=='gable':
         # The vertical gable end distinguishes xieshan from the full hip roof.
         for sx in (-1,1):
@@ -237,94 +345,261 @@ def roof(g,x,z,base,w,d,H,kind='hip',detail=1,material='GlazedYellow'):
             add(g,'Vermilion',[(xx,z-d*.22,base+H*.40),(xx,z+d*.22,base+H*.40),(xx,z,base+H*.98)],[(0,1,2)])
 
 
-def stairs(g,x,z,h,width,total_h,depth,sign=1,steps=None):
+def stairs(g,x,z,h,width,total_h,depth,sign=1,steps=None,omit_floor=False):
     steps=steps or max(4,int(total_h/.28))
+    far=z+sign*depth/2
+    near=z-sign*depth/2
+    outline=[(far,h)]
     for i in range(steps):
-        # All steps sit on ground, with rear edge touching the platform.
-        t=(i+1)/steps
-        zz=z+sign*(depth/2-depth*t/2)
-        box(g,x,zz,h,width,depth*t,total_h*t,'Marble')
+        outline.append((far-sign*depth*i/steps,h+total_h*(i+1)/steps))
+        outline.append((far-sign*depth*(i+1)/steps,h+total_h*(i+1)/steps))
+    outline.append((near,h))
+    profile_solid(g,outline,x,width,'Marble','z',omit_floor)
+    # The outer stair strings support handrails, with vertical posts resting
+    # on the actual rising step profile rather than on overlapping step boxes.
+    for side in (-1,1):
+        xx=x+side*(width/2-.23)
+        tube(g,[(xx,far,h+1.15),(xx,near,h+total_h+1.15)],.13,'Marble',8)
+        for i in range(0,steps+1,max(1,steps//6)):
+            t=i/steps
+            zz=far-sign*depth*t;hh=h+total_h*t
+            cyl(g,xx,zz,hh,.15,1.25,'Marble',10,r2=.12,cap_bottom=False)
+            cyl(g,xx,zz,hh+1.25,.22,.18,'Marble',10,r2=.12,cap_bottom=False)
 
 
 def rail(g,x,z,h,w,d,gaps=True):
-    for s in (-1,1):
-        count=max(3,int(w/2.4))
-        for i in range(count+1):
-            xx=x-w/2+w*i/count
-            if gaps and abs(xx-x)<w*.16:continue
-            box(g,xx,z+s*d/2,h,.32,.32,1.4,'Marble')
-            cyl(g,xx,z+s*d/2,h+1.4,.24,.23,'Marble',6,r2=.14)
-        for sign in (-1,1):
-            a=x+sign*w*.16 if gaps else x
-            b=x+sign*w/2
-            if not gaps and sign==-1:continue
-            length=abs(b-a)
-            box(g,(a+b)/2,z+s*d/2,h+.45,length,.15,.2,'Marble')
-            box(g,(a+b)/2,z+s*d/2,h+1.05,length,.18,.2,'Marble')
-    for s in (-1,1):
-        count=max(3,int(d/2.4))
-        for i in range(count+1):
-            zz=z-d/2+d*i/count
-            box(g,x+s*w/2,zz,h,.32,.32,1.4,'Marble')
-        box(g,x+s*w/2,z,h+.45,.16,d,.2,'Marble')
-        box(g,x+s*w/2,z,h+1.05,.18,d,.2,'Marble')
+    placed=set()
+    def post(xx,zz):
+        key=(round(xx,5),round(zz,5))
+        if key in placed:return
+        placed.add(key)
+        DETAIL_COUNTS['carved_stone_posts']+=1
+        # Moulded square plinth, slender shaft and lobed cloud-head capital.
+        box(g,xx,zz,h,.44,.44,.17,'Marble')
+        box(g,xx,zz,h+.17,.27,.27,1.13,'Marble')
+        box(g,xx,zz,h+1.30,.42,.42,.16,'Marble')
+        cyl(g,xx,zz,h+1.46,.25,.19,'Marble',12,r2=.19)
+        cyl(g,xx,zz,h+1.65,.19,.15,'Marble',12,r2=.07)
+        # Cloud scrolls protrude from the front, never coplanar with the shaft.
+        for side in (-1,1):
+            disk_facing(g,xx-.12,zz+side*.166,h+1.02,.105,.045,'Marble',10)
+            disk_facing(g,xx+.12,zz+side*.166,h+1.02,.105,.045,'Marble',10)
+    def segment(a,b):
+        length=math.hypot(b[0]-a[0],b[1]-a[1]);n=max(2,int(length/2.7))
+        for i in range(n+1):
+            t=i/n;post(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
+        alongx=abs(b[0]-a[0])>abs(b[1]-a[1])
+        for i in range(n):
+            t=(i+.5)/n;xx=a[0]+(b[0]-a[0])*t;zz=a[1]+(b[1]-a[1])*t
+            span=length/n-.29
+            if alongx:
+                box(g,xx,zz,h+.32,span,.17,.15,'Marble')
+                box(g,xx,zz,h+1.12,span,.23,.20,'Marble')
+                box(g,xx,zz,h+.49,span-.14,.10,.53,'Marble')
+                # Low relief oval/diamond carving catches local shadows.
+                for side in (-1,1):
+                    a1=(xx-span*.28,zz+side*.095,h+.73);b1=(xx,zz+side*.095,h+.96)
+                    beam_between(g,a1,b1,.055,.045,'Marble')
+                    beam_between(g,b1,(xx+span*.28,zz+side*.095,h+.73),.055,.045,'Marble')
+            else:
+                box(g,xx,zz,h+.32,.17,span,.15,'Marble')
+                box(g,xx,zz,h+1.12,.23,span,.20,'Marble')
+                box(g,xx,zz,h+.49,.10,span-.14,.53,'Marble')
+    for side in (-1,1):
+        zz=z+side*d/2
+        if gaps:
+            segment((x-w/2,zz),(x-w*.16,zz));segment((x+w*.16,zz),(x+w/2,zz))
+        else:segment((x-w/2,zz),(x+w/2,zz))
+        segment((x+side*w/2,z-d/2),(x+side*w/2,z+d/2))
 
 
 def platform(g,x,z,w,d,h,tiers=1,balustrade=False):
     each=h/tiers
+    # One connected stepped solid. Horizontal rings expose only the terrace
+    # annuli: no nested slabs, duplicate cap faces or stacked coplanar skins.
+    rings=[(0,w,d)]
     for i in range(tiers):
         ww=w-3*i; dd=d-3*i
-        box(g,x,z,each*i,ww,dd,each,'Marble')
-        box(g,x,z,each*(i+1)-.25,ww+.35,dd+.35,.35,'Marble')
-        if balustrade:rail(g,x,z,each*(i+1),ww,dd)
+        top=each*(i+1)
+        if i:rings.append((each*i,ww,dd))
+        rings.extend([(top-.20,ww,dd),(top-.20,ww+.35,dd+.35),(top,ww+.35,dd+.35)])
+        if balustrade:rail(g,x,z,top+.025,ww-.12,dd-.12)
+    verts=[]
+    for hh,ww,dd in rings:
+        verts.extend([(x-ww/2,z-dd/2,hh),(x+ww/2,z-dd/2,hh),(x+ww/2,z+dd/2,hh),(x-ww/2,z+dd/2,hh)])
+    faces=[(3,2,1,0)]
+    for i in range(len(rings)-1):
+        for j in range(4):faces.append((4*i+j,4*i+(j+1)%4,4*(i+1)+(j+1)%4,4*(i+1)+j))
+    faces.append(tuple(4*(len(rings)-1)+j for j in range(4)))
+    add(g,'Marble',verts,faces)
     if h>.5:
+        stair_depth=max(4,h*1.6)
         for s in (-1,1):
-            stairs(g,x,z+s*(d/2+3),0,min(w*.3,22),h,6,s)
+            near_offset=(d-3*(tiers-1))/2+(.175 if tiers>1 else 0)
+            far_offset=d/2+stair_depth
+            flight_depth=far_offset-near_offset
+            center=z+s*(near_offset+far_offset)/2
+            if tiers>1:
+                for dx in (-7,7):stairs(g,x+dx,center,0,8,h,flight_depth,s,omit_floor=True)
+                far=z+s*far_offset;near=z+s*near_offset
+                profile_solid(g,[(far,0),(far,.18),(near,h+.025),(near,0)],x,3.8,'Marble','z',True)
+            else:stairs(g,x,center,0,min(w*.3,22),h,flight_depth,s)
         # Dragon-carved central ramp with narrow elevated stone ribs.
         if tiers>1:
-            tube(g,[(x,z+d/2+6,.2),(x,z+d/2-.2,h)],.7,'Marble',6)
+            # The broad central imperial stone ramp has raised relief scrolls.
+            for dx in (-1.0,1.0):
+                tube(g,[(x+dx,z+far_offset-.08,.25),(x+dx,z+near_offset-.18,h+.09)],.14,'Marble',8)
 
 
-def hall(g,x,z,w,d,h=8,base=1.1,double=False,kind='hip',detail=1,platform_w=None,platform_d=None):
+def dougong(g,x,z,column_top,side,scale=1):
+    """Three interlocked bracket levels: dou blocks, horizontal gong, qiao,
+    angled ang and upper bearing blocks. Decorative interpretation, not a
+    measured timber joint survey."""
+    DETAIL_COUNTS['dougong_sets']+=1
+    def block(dx,dz,hh,w,d,H,m):
+        box(g,x+dx*scale,z+side*dz*scale,column_top+hh*scale,w*scale,d*scale,H*scale,m)
+    def gong(dx,dz,hh,L,D,axis,m):
+        # Carved upturned arm profile; the belly remains visibly inset.
+        coords=[(-.5,.18),(-.34,.10),(-.15,0),(.15,0),(.34,.10),(.5,.18),(.5,.37),(.31,.30),(-.31,.30),(-.5,.37)]
+        if axis=='x':
+            pts=[(x+(dx+a*L)*scale,column_top+(hh+b)*scale) for a,b in coords]
+            profile_solid(g,pts,z+side*dz*scale,D*scale,m)
+        else:
+            pts=[(z+side*(dz+a*L)*scale,column_top+(hh+b)*scale) for a,b in coords]
+            profile_solid(g,pts,x+dx*scale,D*scale,m,'z')
+    block(0,0,0,.79,.75,.28,'PaintedBlue')
+    gong(0,0,.27,1.75,.28,'x','PaintedGreen')
+    for dx in (-.57,.57):block(dx,0,.61,.38,.40,.23,'PaintedBlue')
+    gong(0,.15,.63,1.95,.32,'z','PaintedGreen')
+    gong(0,.41,.96,2.55,.30,'x','PaintedBlue')
+    for dx in (-.91,.91):block(dx,.41,1.31,.36,.40,.22,'PaintedGreen')
+    # Sloping ang cantilever ends outside the qiao, below the flying rafters.
+    pts=[(z+side*(-.40)*scale,column_top+.91*scale),
+         (z+side*1.58*scale,column_top+1.49*scale),
+         (z+side*1.58*scale,column_top+1.70*scale),
+         (z+side*(-.40)*scale,column_top+1.14*scale)]
+    profile_solid(g,pts,x,.28*scale,'PaintedGreen','z')
+    block(0,1.38,1.56,.48,.47,.20,'RidgeGold')
+
+
+def painted_beam_strip(g,x,z,h,w,height=.47,depth=.08):
+    # Explicit local UVs: one 2.4m motif across, one strip vertically. The
+    # panel is a separate thickness on the timber, not a coplanar decal.
+    verts=[(x-w/2,z-depth/2,h),(x+w/2,z-depth/2,h),
+           (x+w/2,z-depth/2,h+height),(x-w/2,z-depth/2,h+height),
+           (x-w/2,z+depth/2,h),(x+w/2,z+depth/2,h),
+           (x+w/2,z+depth/2,h+height),(x-w/2,z+depth/2,h+height)]
+    faces=[(0,1,2,3),(4,7,6,5),(0,4,5,1),(3,2,6,7),(0,3,7,4),(1,5,6,2)]
+    uv=[[(0,0),(w/2.4,0),(w/2.4,1),(0,1)],[(0,0),(0,1),(w/2.4,1),(w/2.4,0)]]
+    uv += [[(0,0),(1,0),(1,1),(0,1)] for _ in range(4)]
+    add(g,'PaintedFrieze',verts,faces,uv)
+
+
+def lattice_leaf(g,x,z,base,width,height,side,detail):
+    # Solid dark interior, separate rails, recessed skirt panel and pierced
+    # lattice silhouette. Member faces are displaced by >2cm from the backing.
+    DETAIL_COUNTS['lattice_leaves']+=1
+    front=z+side*.12
+    frame=.09 if detail>2 else .11
+    box(g,x,z,base+.05,width-2*frame-.06,.14,height-.10,'DarkWood')
+    for dx in (-width/2+frame/2,width/2-frame/2):
+        box(g,x+dx,front,base,frame,.16,height,'RedLacquer')
+    for hh in (base+.025,base+height*.33,base+height*.42,base+height-.135):
+        box(g,x,front,hh,width-2*frame-.04,.16,.11,'RedLacquer')
+    panel_h=height*.29
+    box(g,x,front,base+.15,width-.26,.12,panel_h,'RedLacquer')
+    # Raised skirt border and a small central relief diamond.
+    for dx in (-width*.34,width*.34):
+        box(g,x+dx,front+side*.105,base+.23,.032,.045,panel_h-.16,'RidgeGold')
+    if detail>2:
+        mid=base+.15+panel_h*.5
+        diamond_ring(g,x,front+side*.10,mid,width*.20,panel_h*.24,.035,.04,'RidgeGold')
+    low=base+height*.46;high=base+height-.19
+    lattice_z=front+side*.10
+    nx=3 if detail>2 else 2;ny=5 if detail>2 else 3
+    dx=(width-.23)/nx;dy=(high-low)/ny
+    for i in range(nx+1):
+        xx=x-(width-.23)/2+i*dx
+        box(g,xx,lattice_z,low+.0225,.045,.065,high-low-.045,'RedLacquer')
+    for j in range(ny+1):
+        hh=low+j*dy
+        box(g,x,lattice_z+side*.045,hh-.0225,width-.21,.065,.045,'RedLacquer')
+    if detail>2:
+        # Repeating diamond cells inside the rectilinear lattice field.
+        for i in range(nx):
+            for j in range(ny):
+                cx=x-(width-.23)/2+(i+.5)*dx;cy=low+(j+.5)*dy
+                diamond_ring(g,cx,lattice_z+side*.12,cy,dx*.37,dy*.37,.027,.035,'RedLacquer')
+        # Door nails and bronze ring/plate handles are small genuine solids.
+        for xx in (x-width*.22,x+width*.22):
+            for hh in (base+.28,base+panel_h-.04):disk_facing(g,xx,front+side*.11,hh,.042,.035,'Bronze',8)
+        disk_facing(g,x+width*.25,front+side*.13,base+height*.38,.075,.045,'Bronze',10)
+        ring=[]
+        for k in range(13):
+            a=k*math.tau/12
+            ring.append((x+width*.25+.065*math.cos(a),front+side*.19,base+height*.36+.065*math.sin(a)))
+        tube(g,ring,.014,'Bronze',5)
+
+
+def hall(g,x,z,w,d,h=8,base=1.1,double=False,kind='hip',detail=1,platform_w=None,platform_d=None,create_platform=True):
     global BUILDINGS
     BUILDINGS+=1
     pw=platform_w or w+5;pd=platform_d or d+5
-    if base>0:platform(g,x,z,pw,pd,base,1,False)
+    if base>0 and create_platform:platform(g,x,z,pw,pd,base,1,False)
     # Solid timber partition is set behind open porticoes.
-    box(g,x,z,base,w*.83,d*.68,h*.93,'Vermilion')
+    box(g,x,z,base+.70,w*.83,d*.68,h*.93-.70,'Vermilion')
     box(g,x,z,base,w*.87,d*.73,.7,'DarkWood')
-    count=max(3,int(w/5))
-    r=.43 if detail>1 else .29
+    count=11 if g=='taihedian' else max(3,int(w/5))
+    r=.49 if detail>2 else (.40 if detail>1 else .29)
+    bracket_height=1.76 if detail>1 else .45
+    column_h=h-bracket_height
     for s in (-1,1):
         for i in range(count+1):
             xx=x-w/2+w*i/count
-            cyl(g,xx,z+s*d*.44,base,r,h,'RedLacquer',8)
-            cyl(g,xx,z+s*d*.44,base,.55 if detail>1 else .39,.4,'Marble',8)
+            cyl(g,xx,z+s*d*.44,base+.32,r,column_h-.32,'RedLacquer',24 if detail>2 else (16 if detail>1 else 10),r2=r*.93)
+            cyl(g,xx,z+s*d*.44,base,.63 if detail>2 else (.52 if detail>1 else .39),.32,'Marble',16 if detail>1 else 10,r2=r*1.12)
+            if detail>1:dougong(g,xx,z+s*d*.44,base+column_h,s,1.0)
             # Door and lattice panels inside each bay.
             if i<count:
                 cx=xx+w/count/2
-                box(g,cx,z+s*d*.348,base+.6,w/count*.80,.13,h*.66,'DarkWood')
-                for k in range(1,5):
-                    box(g,cx-w/count*.40+k*w/count*.16,z+s*d*.35,base+.7,.07,.16,h*.62,'RedLacquer')
-                for k in (1,2,3):box(g,cx,z+s*d*.35,base+.8+k*h*.14,w/count*.78,.16,.07,'RedLacquer')
-        box(g,x,z+s*d*.44,base+h-.95,w+.5,.65,.9,'PaintedBlue')
-        box(g,x,z+s*d*.45,base+h-.10,w+.9,.75,.24,'RidgeGold')
-        box(g,x,z+s*d*.45,base+h-.77,w+.8,.78,.10,'PaintedGreen')
+                opening=w/count*.80
+                if detail>1:
+                    leaves=4 if detail>2 else 3
+                    for leaf in range(leaves):
+                        lw=opening/leaves-.045
+                        lx=cx-opening/2+(leaf+.5)*opening/leaves
+                        lattice_leaf(g,lx,z+s*(d*.34+.20),base+.28,lw,h*.66,s,detail)
+                else:
+                    box(g,cx,z+s*(d*.34+.15),base+.28,opening,.15,h*.64,'DarkWood')
+                    for k in range(1,5):
+                        box(g,cx-opening*.5+k*opening/5,z+s*(d*.34+.28),base+.35,.075,.10,h*.60,'RedLacquer')
+                    for k in (1,2,3):box(g,cx,z+s*(d*.34+.29),base+.6+k*h*.14,opening,.12,.08,'RedLacquer')
+        beam_h=base+column_h-.23
+        box(g,x,z+s*d*.44,beam_h,w+.5,.65,.55,'PaintedBlue')
+        box(g,x,z+s*d*.44,base+h-.18,w+1.0,.88,.25,'PaintedGreen')
         if detail>1:
-            for i in range(count*2+1):
+            painted_beam_strip(g,x,z+s*(d*.44+.39),beam_h+.05,w+.3,.40,.08)
+            for i in range(1,count*2):
+                if i%2==0:continue
                 xx=x-w/2+w*i/(count*2)
-                box(g,xx,z+s*d*.47,base+h-.35,.75,1.8,.30,'PaintedGreen')
-                box(g,xx,z+s*d*.49,base+h-.63,1.55,1.0,.28,'PaintedBlue')
+                dougong(g,xx,z+s*d*.44,base+column_h,s,.82)
     for s in (-1,1):
         for q in (-.25,0,.25):
-            cyl(g,x+s*w*.47,z+q*d,base,r,h,'RedLacquer',8)
-        box(g,x+s*w*.46,z,base+h-.9,.65,d,.8,'PaintedBlue')
+            cyl(g,x+s*w*.47,z+q*d,base+.30,r,column_h-.30,'RedLacquer',16 if detail>1 else 10,r2=r*.93)
+        box(g,x+s*w*.46,z,base+column_h-.23,.65,d,.55,'PaintedBlue')
     roof_h=max(3.0,min(w,d)*.24)
     roof(g,x,z,base+h,w+5.3,d+5.3,roof_h,kind,detail)
     if double:
         uh=h*.37
-        box(g,x,z,base+h+roof_h*.52,w*.72,d*.64,uh,'Vermilion')
-        box(g,x,z,base+h+roof_h*.52+uh-.55,w*.78,d*.68,.65,'PaintedBlue')
+        upper_base=base+h+roof_h*.52
+        box(g,x,z,upper_base,w*.72,d*.64,uh,'Vermilion')
+        box(g,x,z,upper_base+uh-.6,w*.78,d*.68,.52,'PaintedBlue')
+        if detail>1:
+            for side in (-1,1):
+                painted_beam_strip(g,x,z+side*(d*.34+.07),upper_base+uh-.55,w*.77,.40,.08)
+                for i in range(count+1):
+                    xx=x-w*.39+w*.78*i/count
+                    dougong(g,xx,z+side*d*.34,upper_base+uh-1.62,side,.84)
         roof(g,x,z,base+h+roof_h*.52+uh,w*.90,d*.89,roof_h*.88,kind,detail)
     # Front hanging plaque: painted blue with raised golden framing.
     if detail>1:
@@ -413,13 +688,13 @@ for x,z,w,d in ((0,487,762,3),(0,-487,762,3),(-383,0,3,967),(383,0,3,967),
 # Outer walls and walkable tops, leaving major gate openings.
 for z in (-480.5,480.5):
     for sx in (-1,1):
-        box('walls',sx*214,z,0,325,12,9.5,'Vermilion')
+        box('walls',sx*214,z,.95,325,12,8.55,'Vermilion')
         box('walls',sx*214,z,0,325,12,.95,'WallStone')
         box('walls',sx*214,z,9.5,325,12,.5,'Limestone')
         for i in range(41):box('walls',sx*214-162+i*8,z+(5 if z>0 else -5),10,3,1.2,1.3,'Vermilion')
 for x in (-376.5,376.5):
     for z,d in ((-268,424),(228,504)):
-        box('walls',x,z,0,12,d,9.5,'Vermilion')
+        box('walls',x,z,.95,12,d,8.55,'Vermilion')
         box('walls',x,z,0,12,d,.95,'WallStone')
         box('walls',x,z,9.5,12,d,.5,'Limestone')
         for i in range(int(d/8)):box('walls',x+(5 if x>0 else -5),z-d/2+i*8,10,1.2,3,1.3,'Vermilion')
@@ -491,11 +766,11 @@ for x in (-65,65):
 
 # Three Great Halls on a continuous triple marble terrace.
 platform('taihedian',0,165,97,66,8.1,3,True)
-hall('taihedian',0,165,63.96,37.17,10.1,8.1,True,'hip',2,89,58)
+hall('taihedian',0,165,63.96,37.17,10.1,8.1,True,'hip',3,89,58,False)
 platform('zhonghedian',0,95,48,42,7.5,3,True)
-hall('zhonghedian',0,95,22,22,6.1,7.5,False,'pyramid',2,42,36)
+hall('zhonghedian',0,95,22,22,6.1,7.5,False,'pyramid',2,42,36,False)
 platform('baohedian',0,30,76,48,7.2,3,True)
-hall('baohedian',0,30,49,25,8.1,7.2,True,'gable',2,69,42)
+hall('baohedian',0,30,49,25,8.1,7.2,True,'gable',2,69,42,False)
 for z in (118,58):box('outer-court',0,z,0,34,25,7.2,'Marble')
 # Ceremonial axial marble path, segmented to avoid overlap with the river.
 for z,d in ((438,42),(362,38),(245,98),(-13,40),(-90,32),(-160,28),(-218,20)):
@@ -587,47 +862,50 @@ for (g,m),(vs,fs,uvs) in batch.items():
     mesh=bpy.data.meshes.new('SM_'+g.replace('-','_')+'_'+m)
     mesh.from_pydata(vs,[],fs)
     mesh.update(calc_edges=True)
+    # Respect per-member UVs before BMesh normalization/triangulation. This is
+    # essential for the painted beam strips, tile courses and door ornaments.
+    uv=mesh.uv_layers.new(name='UVMap')
+    for index,poly in enumerate(mesh.polygons):
+        for j,li in enumerate(poly.loop_indices):
+            uv.data[li].uv=uvs[index][j]
     # Recalculate shell winding. Batches deliberately contain many separate
     # architectural members; disconnected islands are intentional construction.
     bm=bmesh.new();bm.from_mesh(mesh)
+    soffit_layer=bm.faces.layers.int.new('roof_underside')
+    for index,f in enumerate(bm.faces):f[soffit_layer]=int(index in SOFFIT_FACES.get((g,m),set()))
+    bad=[f for f in bm.faces if f.calc_area()<1e-8]
+    if bad:bmesh.ops.delete(bm,geom=bad,context='FACES')
+    loose=[v for v in bm.verts if not v.link_faces]
+    if loose:bmesh.ops.delete(bm,geom=loose,context='VERTS')
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    for f in bm.faces:
+        if f[soffit_layer] and f.normal.z>0:f.normal_flip()
+    bmesh.ops.triangulate(bm,faces=list(bm.faces))
     bm.to_mesh(mesh);bm.free()
     mesh.update()
-    uv=mesh.uv_layers.new(name='UVMap')
-    # Roof UVs are projection based after recalculation; texture scale is real-world.
-    for poly in mesh.polygons:
-        n=poly.normal
-        axis=max(range(3),key=lambda j:abs(n[j]));axes=[j for j in range(3) if j!=axis]
-        scale=8 if m in ('Courtyard','Marble','Limestone','WallStone','Vermilion','Ruins') else (2.5 if m in ('GlazedYellow','DarkRoof') else 3)
-        for li in poly.loop_indices:
-            co=mesh.vertices[mesh.loops[li].vertex_index].co
-            uv.data[li].uv=(co[axes[0]]/scale,co[axes[1]]/scale)
     ob=bpy.data.objects.new(mesh.name,mesh)
     col.objects.link(ob);ob.parent=PARENTS[g]
     mesh.materials.append(MATS[m])
     ob['landmark']=g
     ob['material_role']=m
-    # Closed members stay flat; curved roof facets are narrow enough to read well.
-    for poly in mesh.polygons:poly.use_smooth=False
+    # Smooth round tile/column surfaces while retaining hard 90 degree masonry
+    # and timber edges. Blender 2.83 exports the resulting split normals.
+    for poly in mesh.polygons:poly.use_smooth=True
+    mesh.use_auto_smooth=True
+    mesh.auto_smooth_angle=math.radians(35)
     mesh.calc_loop_triangles()
     tris=len(mesh.loop_triangles)
     stats['triangles']+=tris;stats['vertices']+=len(mesh.vertices);stats['objects']+=1
     if not all(math.isfinite(c) for v in mesh.vertices for c in v.co):stats['errors'].append(ob.name+': nonfinite vertex')
-    # Degenerate roof apex seam vertices are welded below by geometry export;
-    # the explicit geometry uses triangle fans at the pyramid tops.
-    deg=sum(1 for p in mesh.polygons if p.area<1e-8)
-    if deg:
-        bm=bmesh.new();bm.from_mesh(mesh)
-        bad=[f for f in bm.faces if f.calc_area()<1e-8]
-        bmesh.ops.delete(bm,geom=bad,context='FACES')
-        bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.000001)
-        bm.to_mesh(mesh);bm.free();mesh.update()
 
 stats['dimensions_m']={'palace_east_west':753,'palace_north_south':961,'wall_height':10,'moat_width':52}
 stats['warnings']=['Presentation reconstruction: minor buildings and local coordinates are approximate.',
  'Independent architectural shells and open river/bridge surface meshes are intentional, not watertight print geometry.',
  'Built with installed Blender 2.83.19; the upstream skill targets Blender 5.2+, so APIs were adapted.']
 stats['elapsed_seconds']=round(time.time()-START,2)
+stats['detail_counts']=DETAIL_COUNTS
+stats['shading']={'auto_smooth_angle_degrees':35,'position_quantization_bits':20,'texcoord_quantization_bits':16,'normal_quantization_bits':12}
+stats['features']={'continuous_diamond_rings':True,'wood_roof_soffits':True,'rafter_sides':12,'nonoverlapping_stair_profile':True,'single_continuous_terraces':True}
 
 # Camera and lights are saved for continued work but excluded from glTF.
 camd=bpy.data.cameras.new('ReviewCamera');cam=bpy.data.objects.new('ReviewCamera',camd)
@@ -649,6 +927,10 @@ scene.render.filepath=os.path.join(OUTPUT,'palace-review.png')
 scene['provenance']='Palace Museum official overall dimensions and principal building sequence; procedurally interpreted minor architecture.'
 scene['source_url']='https://www.dpm.org.cn/explore/buildings.html?building_type=990841'
 scene['reconstruction_level']='presentation, not surveyed digital twin'
+scene['lattice_caps_patch_v2']=True
+from palace_materials import VERSION as MATERIAL_VERSION
+scene['texture_authoring']=MATERIAL_VERSION
+stats['texture_authoring']=MATERIAL_VERSION
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUTPUT,'forbidden-city.blend'))
 glbpath=os.path.join(ASSETS,'forbidden-city.glb')
 bpy.ops.export_scene.gltf(filepath=glbpath,export_format='GLB',export_texcoords=True,
@@ -657,9 +939,9 @@ bpy.ops.export_scene.gltf(filepath=glbpath,export_format='GLB',export_texcoords=
                          export_animations=False,export_apply=True,
                          export_draco_mesh_compression_enable=True,
                          export_draco_mesh_compression_level=6,
-                         export_draco_position_quantization=14,
-                         export_draco_normal_quantization=10,
-                         export_draco_texcoord_quantization=12)
+                         export_draco_position_quantization=20,
+                         export_draco_normal_quantization=12,
+                         export_draco_texcoord_quantization=16)
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from repair_legacy_draco import repair
 repair(glbpath)
@@ -672,7 +954,7 @@ stats['glb_images']=len(doc.get('images',[]))
 stats['glb_primitives']=sum(len(m['primitives']) for m in doc.get('meshes',[]))
 stats['glb_triangles']=sum(doc['accessors'][p['indices']]['count']//3 for m in doc.get('meshes',[]) for p in m['primitives'])
 stats['extensions_required']=doc.get('extensionsRequired',[])
-stats['budget']={'triangles':1100000,'draw_batches':400}
+stats['budget']={'triangles':2800000,'draw_batches':400}
 stats['pass']=not stats['errors'] and stats['glb_triangles']<=stats['budget']['triangles'] and stats['glb_primitives']<400
 with open(os.path.join(OUTPUT,'model-statistics.json'),'w',encoding='utf-8') as f:json.dump(stats,f,ensure_ascii=False,indent=2)
 with open(os.path.join(ASSETS,'landmarks.json'),'w',encoding='utf-8') as f:json.dump(LANDMARKS,f,ensure_ascii=False,indent=2)
