@@ -1,20 +1,20 @@
 {
-  "completed_at": "2026-11-30T02:45:24.191480+00:00",
+  "completed_at": "2026-12-01T16:14:50.260258+00:00",
   "trigger": "Automation_9ccf5b150eac8191a04eee37c908d561",
-  "result": "updated",
-  "added": 0,
-  "updated": 2,
-  "catalogue_count": 162,
-  "summary": "更新地铸 Terraforma v2（底图切换与失败回退）和紫禁城三维故宫 v2（精细模型、四处近景与光影开关）。真实 HTTPS 入口、资源和实际下载验证通过，稳定编号不变。",
+  "result": "added",
+  "added": 1,
+  "updated": 0,
+  "catalogue_count": 163,
+  "summary": "新增岩心钻探实训室 · XY-4 v1，稳定编号 m163。真实 HTTPS 入口、全部发布资源及桌面/手机/软件渲染交互验证通过；实拍影像和照片裁片不公开，相关入口沿用原站访问权限。",
   "discovery": {
     "role": "owner",
     "pages": [
       50,
       50,
-      21
+      22
     ],
-    "sites": 121,
-    "unique_sites": 121,
+    "sites": 122,
+    "unique_sites": 122,
     "pagination_complete": true,
     "catalogue_version": 22,
     "catalogue_changed": false,
@@ -48,76 +48,54 @@
   },
   "modules": [
     {
-      "id": "m162",
-      "title": "地铸 Terraforma · 地景模型工作台",
-      "action": "update",
-      "project": "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc",
-      "source_version": 2,
-      "source_version_id": "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc~appgver_5629311be69c81918ef4b70d9e9d6961",
-      "source_commit": "3686411995a7f7a945ab22c47de2280f0c5fb7e8",
+      "id": "m163",
+      "title": "岩心钻探实训室 · XY-4",
+      "action": "new",
+      "project": "appgprj_6b0ee34aad048191b29b5c01ab1a4549",
+      "source_version": 1,
+      "source_version_id": "appgprj_6b0ee34aad048191b29b5c01ab1a4549~appgver_448832ee72888191aedb45d7e4af3078",
+      "source_commit": "5baf3f6f74ebcd0ddd79dae0ecb64f00cb33194b",
       "source_deployment": {
-        "id": "appgdep_6b0cc87f93548191a5ed1afa06e14425",
-        "project_id": "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc",
-        "version_id": "appgprj_6b0cbb8d7c6081918c0a5e279751f3cc~appgver_5629311be69c81918ef4b70d9e9d6961",
+        "id": "appgdep_6b0eeb9c7e808191ba4d7dac0c8a34a8",
+        "project_id": "appgprj_6b0ee34aad048191b29b5c01ab1a4549",
+        "version_id": "appgprj_6b0ee34aad048191b29b5c01ab1a4549~appgver_448832ee72888191aedb45d7e4af3078",
         "status": "succeeded",
         "type": "publish",
-        "updated_at": "2026-11-30T00:51:23.435235+00:00",
-        "url": "https://terraforma-relief-lab.yunjinzh.chatgpt.site",
+        "updated_at": "2026-12-01T15:45:40.575071+00:00",
+        "url": "https://xy4-core-drilling-workshop.yunjinzh.chatgpt.site",
         "failure_message": null
       },
-      "original_url": "https://terraforma-relief-lab.yunjinzh.chatgpt.site",
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m162/index.html",
-      "deployment_commit": "366b51d6319e4eac8616d77a68d8a56185b0d7fd"
-    },
-    {
-      "id": "m159",
-      "title": "紫禁城 · 三维故宫",
-      "action": "update",
-      "project": "appgprj_6b0c3031ac6c8191aa12257df2be8935",
-      "source_version": 2,
-      "source_version_id": "appgprj_6b0c3031ac6c8191aa12257df2be8935~appgver_87582289dd808191be54a79396a8d0a5",
-      "source_commit": "779da1e293ede1ad09f5ed03f69dc4d4846c8999",
-      "source_deployment": {
-        "id": "appgdep_6b0ccddcbe1c8191b2bde11832fcc986",
-        "project_id": "appgprj_6b0c3031ac6c8191aa12257df2be8935",
-        "version_id": "appgprj_6b0c3031ac6c8191aa12257df2be8935~appgver_87582289dd808191be54a79396a8d0a5",
-        "status": "succeeded",
-        "type": "publish",
-        "updated_at": "2026-11-30T01:14:20.518705+00:00",
-        "url": "https://gugong-imperial-palace-3d.yunjinzh.chatgpt.site",
-        "failure_message": null
-      },
-      "original_url": "https://gugong-imperial-palace-3d.yunjinzh.chatgpt.site",
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m159/index.html",
-      "deployment_commit": "366b51d6319e4eac8616d77a68d8a56185b0d7fd"
+      "original_url": "https://xy4-core-drilling-workshop.yunjinzh.chatgpt.site",
+      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m163/index.html",
+      "deployment_commit": "ce74ad8d04b47e8ffce3e1cd3884cc356ee851d2"
     }
   ],
-  "deployment_commit": "366b51d6319e4eac8616d77a68d8a56185b0d7fd",
+  "deployment_commit": "ce74ad8d04b47e8ffce3e1cd3884cc356ee851d2",
   "entry_url": "https://yunjinzh.github.io/yunjin-tools/",
   "deployment": {
-    "id": 46340532128,
+    "id": 46686692283,
     "name": "Deploy tools to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_sha": "366b51d6319e4eac8616d77a68d8a56185b0d7fd",
-    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46340532128",
-    "created_at": "2026-11-30T02:23:04Z",
-    "updated_at": "2026-11-30T02:25:39Z",
+    "head_sha": "ce74ad8d04b47e8ffce3e1cd3884cc356ee851d2",
+    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46686692283",
+    "created_at": "2026-12-01T16:04:10Z",
+    "updated_at": "2026-12-01T16:06:53Z",
     "event": "push",
     "run_attempt": 1
   },
   "build": {
     "performed": true,
-    "catalogue": 162,
+    "catalogue": 163,
     "kinds": {
-      "web": 125,
+      "web": 126,
       "server": 16,
       "missing": 19,
       "extension": 1,
       "desktop": 1
     },
-    "files": 4262,
-    "bytes": 853833140,
+    "files": 4282,
+    "bytes": 855282696,
     "limit_bytes": 996147200
   },
   "validation": {
@@ -127,316 +105,136 @@
     },
     "asset_validation": {
       "passed": true,
-      "records": 3381,
+      "records": 3384,
       "hashes": true
     },
     "source_integrity": {
-      "m162": {
-        "source_commit": "3686411995a7f7a945ab22c47de2280f0c5fb7e8",
-        "exact_files": 35,
+      "m163": {
+        "source_commit": "5baf3f6f74ebcd0ddd79dae0ecb64f00cb33194b",
+        "exact_files": 22,
         "source_clean": true,
+        "excluded_uploaded_files": [
+          "dist/assets/photo1.jpg",
+          "dist/assets/photo2.jpg",
+          "dist/assets/photo3.jpg",
+          "dist/assets/photo4.jpg",
+          "dist/assets/photo5.jpg",
+          "dist/assets/photo6.jpg",
+          "dist/assets/photo7.jpg",
+          "dist/assets/survey.mp4",
+          "dist/assets/video-poster.jpg",
+          "dist/assets/env-cabinet.jpg",
+          "dist/assets/plate.jpg",
+          "dist/assets/dial-a.jpg",
+          "dist/assets/dial-b.jpg",
+          "dist/assets/shift.jpg",
+          "dist/assets/env-treebelt.jpg",
+          "dist/assets/env-weatherwall.jpg",
+          "dist/assets/env-floor.jpg",
+          "dist/assets/env-lime.jpg"
+        ],
         "omitted_platform_config": [
           ".openai/hosting.json"
-        ]
-      },
-      "m159": {
-        "source_commit": "779da1e293ede1ad09f5ed03f69dc4d4846c8999",
-        "exact_files": 41,
-        "source_clean": true,
-        "omitted_platform_config": [
-          ".openai/hosting.json"
-        ]
+        ],
+        "excluded_hashes_absent": true
       }
-    },
-    "palace_source_rebuild": {
-      "passed": true,
-      "command": "npm ci --ignore-scripts --no-audit --no-fund && npm run build",
-      "saved_dist_app_js_byte_identical": true
     },
     "browser": {
       "local": {
-        "m162": {
-          "base": "http://127.0.0.1:4173/yunjin-tools/",
-          "local_resource_substitution": true,
-          "outcomes": [
-            {
-              "name": "desktop",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "WebGL preview, native orbit/zoom/keyboard/reset/wireframe; actual 3MF and STL have identical closed oriented geometry, 62400 triangles and 160mm size",
-                "Worker/WASM rebuild, 300mm size, 10mm base, gain, material, print-bed warning, slice layer/height, cancel restores previous model",
-                "Built-in Fuji terrain generation, source attribution, guide, independent 3MF/STL geometry and unit validation"
-              ],
-              "actual_downloads_checked": 5
-            },
-            {
-              "name": "map-selection",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Vector basemap/embedded fallback, invalid and valid coordinates, rectangle generation, intersecting-polygon rejection, undo, triangle selection; actual exports remain closed and 160mm"
-              ],
-              "actual_downloads_checked": 2
-            },
-            {
-              "name": "basemaps",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Native selector loads embedded NYC vectors/sample map, both actual external providers, and Natural Earth overview; explicit offline requests retain geographic fallback/status and retry UI without substituting remote tiles"
-              ],
-              "providers": [
-                {
-                  "name": "OpenFreeMap",
-                  "onlineTiles": 15,
-                  "localTiles": 0,
-                  "status": "OpenFreeMap"
-                },
-                {
-                  "name": "VersaTiles",
-                  "onlineTiles": 15,
-                  "localTiles": 0,
-                  "status": "VersaTiles"
-                }
-              ],
-              "actual_downloads_checked": 0,
-              "intentional_disconnect": {
-                "failed_requests": 36,
-                "hosts": [
-                  "tiles.openfreemap.org",
-                  "tiles.versatiles.org"
-                ]
-              }
-            },
-            {
-              "name": "mobile",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "390px touch layout, wireframe, Fuji sample, material, actual 3MF download, slice dialog and map/model tabs"
-              ],
-              "actual_downloads_checked": 1
-            },
-            {
-              "name": "network-failure",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Disconnected browser requests a new Beijing area; explicit failure preserves the previous downloadable STL byte-for-byte; no external data substituted"
-              ],
-              "actual_downloads_checked": 2,
-              "intentional_disconnect": {
-                "failed_requests": 9,
-                "hosts": [
-                  "api.openstreetmap.org",
-                  "elevation-tiles-prod.s3.amazonaws.com",
-                  "maps.mail.ru",
-                  "overpass-api.de",
-                  "s3.amazonaws.com"
-                ]
-              }
-            },
-            {
-              "name": "software-fallback",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Chromium WebGL disabled at launch; software preview, keyboard/line mode and actual closed-mesh 3MF export"
-              ],
-              "actual_downloads_checked": 1
-            }
-          ]
-        },
-        "m159": {
-          "base": "http://127.0.0.1:4173/yunjin-tools/",
-          "localAssetSubstitution": true,
-          "ok": true,
-          "results": [
-            {
-              "name": "gugong",
-              "ok": true,
-              "errors": [],
-              "failures": []
-            },
-            {
-              "name": "gugong-mobile",
-              "ok": true,
-              "errors": [],
-              "failures": []
-            }
-          ],
-          "downloads": [
-            {
-              "label": "gugong-detail-v2",
-              "name": "forbidden-city.glb",
-              "bytes": 44401156,
-              "sha256": "65b95c3cb8229619e8a2488ecd34712422941886bb3c7730ad87fcb68156f8ee",
-              "kind": "glb"
-            },
-            {
-              "label": "gugong-capture",
-              "name": "故宫-全景-1796005088752.png",
-              "bytes": 487622,
-              "sha256": "a5cdda1b784d34e8eb7befa879c59eddab803ea84113cd702feb4c3e9f901fe1",
-              "kind": "png"
-            }
-          ]
-        }
+        "base": "http://127.0.0.1:4173/yunjin-tools/",
+        "localAssets": true,
+        "outcomes": [
+          {
+            "name": "desktop",
+            "ok": true,
+            "checks": [
+              "Model rendered with six assemblies and more than 30 selectable parts",
+              "Part selection, single-part isolation, explosion, clipping, labels and motion animation",
+              "Workshop stations, keyboard walking and tower visibility",
+              "Photo archive opens the original Site without migration back to Pages",
+              "Incorrect-answer feedback, all six questions, score and persisted best record",
+              "No uploaded photographs, video or photo-crop requests; no page errors or failed resources"
+            ],
+            "errors": [],
+            "failures": [],
+            "originalLink": "https://xy4-core-drilling-workshop.yunjinzh.chatgpt.site/",
+            "resource_count": 23
+          },
+          {
+            "name": "mobile",
+            "ok": true,
+            "checks": [
+              "Model rendered with six assemblies and more than 30 selectable parts",
+              "Photo archive opens the original Site without migration back to Pages",
+              "390px layout, assembly controls and walking pad",
+              "No uploaded photographs, video or photo-crop requests; no page errors or failed resources"
+            ],
+            "errors": [],
+            "failures": [],
+            "originalLink": "https://xy4-core-drilling-workshop.yunjinzh.chatgpt.site/",
+            "resource_count": 23
+          },
+          {
+            "name": "software",
+            "ok": true,
+            "checks": [
+              "Model rendered with six assemblies and more than 30 selectable parts",
+              "WebGL-disabled software renderer supports explosion, part selection and workshop",
+              "No uploaded photographs, video or photo-crop requests; no page errors or failed resources"
+            ],
+            "errors": [],
+            "failures": [],
+            "resource_count": 23
+          }
+        ]
       },
       "public": {
-        "m162": {
-          "base": "https://yunjinzh.github.io/yunjin-tools/",
-          "local_resource_substitution": false,
-          "outcomes": [
-            {
-              "name": "desktop",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "WebGL preview, native orbit/zoom/keyboard/reset/wireframe; actual 3MF and STL have identical closed oriented geometry, 62400 triangles and 160mm size",
-                "Worker/WASM rebuild, 300mm size, 10mm base, gain, material, print-bed warning, slice layer/height, cancel restores previous model",
-                "Built-in Fuji terrain generation, source attribution, guide, independent 3MF/STL geometry and unit validation"
-              ],
-              "actual_downloads_checked": 5
-            },
-            {
-              "name": "map-selection",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Vector basemap/embedded fallback, invalid and valid coordinates, rectangle generation, intersecting-polygon rejection, undo, triangle selection; actual exports remain closed and 160mm"
-              ],
-              "actual_downloads_checked": 2
-            },
-            {
-              "name": "basemaps",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Native selector loads embedded NYC vectors/sample map, both actual external providers, and Natural Earth overview; explicit offline requests retain geographic fallback/status and retry UI without substituting remote tiles"
-              ],
-              "providers": [
-                {
-                  "name": "OpenFreeMap",
-                  "onlineTiles": 15,
-                  "localTiles": 0,
-                  "status": "OpenFreeMap"
-                },
-                {
-                  "name": "VersaTiles",
-                  "onlineTiles": 15,
-                  "localTiles": 0,
-                  "status": "VersaTiles"
-                }
-              ],
-              "actual_downloads_checked": 0,
-              "intentional_disconnect": {
-                "failed_requests": 36,
-                "hosts": [
-                  "tiles.openfreemap.org",
-                  "tiles.versatiles.org"
-                ]
-              }
-            },
-            {
-              "name": "mobile",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "390px touch layout, wireframe, Fuji sample, material, actual 3MF download, slice dialog and map/model tabs"
-              ],
-              "actual_downloads_checked": 1
-            },
-            {
-              "name": "network-failure",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Disconnected browser requests a new Beijing area; explicit failure preserves the previous downloadable STL byte-for-byte; no external data substituted"
-              ],
-              "actual_downloads_checked": 2,
-              "intentional_disconnect": {
-                "failed_requests": 9,
-                "hosts": [
-                  "api.openstreetmap.org",
-                  "elevation-tiles-prod.s3.amazonaws.com",
-                  "maps.mail.ru",
-                  "overpass-api.de",
-                  "s3.amazonaws.com"
-                ]
-              }
-            },
-            {
-              "name": "software-fallback",
-              "ok": true,
-              "errors": [],
-              "failures": [],
-              "mapServiceFailures": [],
-              "checks": [
-                "Chromium WebGL disabled at launch; software preview, keyboard/line mode and actual closed-mesh 3MF export"
-              ],
-              "actual_downloads_checked": 1
-            }
-          ]
-        },
-        "m159": {
-          "base": "https://yunjinzh.github.io/yunjin-tools/",
-          "localAssetSubstitution": false,
-          "ok": true,
-          "results": [
-            {
-              "name": "gugong",
-              "ok": true,
-              "errors": [],
-              "failures": []
-            },
-            {
-              "name": "gugong-mobile",
-              "ok": true,
-              "errors": [],
-              "failures": []
-            }
-          ],
-          "downloads": [
-            {
-              "label": "gugong-detail-v2",
-              "name": "forbidden-city.glb",
-              "bytes": 44401156,
-              "sha256": "65b95c3cb8229619e8a2488ecd34712422941886bb3c7730ad87fcb68156f8ee",
-              "kind": "glb"
-            },
-            {
-              "label": "gugong-capture",
-              "name": "故宫-全景-1796006391879.png",
-              "bytes": 487572,
-              "sha256": "3267aa85ad2146612c4b2d35f84dfc37a3cb769cf0a107207ffb753c7920fe25",
-              "kind": "png"
-            }
-          ]
-        }
+        "base": "https://yunjinzh.github.io/yunjin-tools/",
+        "localAssets": false,
+        "outcomes": [
+          {
+            "name": "desktop",
+            "ok": true,
+            "checks": [
+              "Model rendered with six assemblies and more than 30 selectable parts",
+              "Part selection, single-part isolation, explosion, clipping, labels and motion animation",
+              "Workshop stations, keyboard walking and tower visibility",
+              "Photo archive opens the original Site without migration back to Pages",
+              "Incorrect-answer feedback, all six questions, score and persisted best record",
+              "No uploaded photographs, video or photo-crop requests; no page errors or failed resources"
+            ],
+            "errors": [],
+            "failures": [],
+            "originalLink": "https://xy4-core-drilling-workshop.yunjinzh.chatgpt.site/",
+            "resource_count": 23
+          },
+          {
+            "name": "mobile",
+            "ok": true,
+            "checks": [
+              "Model rendered with six assemblies and more than 30 selectable parts",
+              "Photo archive opens the original Site without migration back to Pages",
+              "390px layout, assembly controls and walking pad",
+              "No uploaded photographs, video or photo-crop requests; no page errors or failed resources"
+            ],
+            "errors": [],
+            "failures": [],
+            "originalLink": "https://xy4-core-drilling-workshop.yunjinzh.chatgpt.site/",
+            "resource_count": 23
+          },
+          {
+            "name": "software",
+            "ok": true,
+            "checks": [
+              "Model rendered with six assemblies and more than 30 selectable parts",
+              "WebGL-disabled software renderer supports explosion, part selection and workshop",
+              "No uploaded photographs, video or photo-crop requests; no page errors or failed resources"
+            ],
+            "errors": [],
+            "failures": [],
+            "resource_count": 23
+          }
+        ]
       }
     },
     "smoke": {
@@ -445,25 +243,14 @@
         "localAssets": true,
         "outcomes": [
           {
-            "id": "m159",
-            "name": "紫禁城 · 三维故宫",
+            "id": "m163",
+            "name": "岩心钻探实训室 · XY-4",
             "http": 200,
             "errors": [],
             "failures": [],
-            "title": "紫禁城 · 三维建筑漫游",
-            "textLength": 589,
-            "canvas": 2,
-            "ok": true
-          },
-          {
-            "id": "m162",
-            "name": "地铸 Terraforma · 地景模型工作台",
-            "http": 200,
-            "errors": [],
-            "failures": [],
-            "title": "地铸 Terraforma｜地景模型工作台",
-            "textLength": 441,
-            "canvas": 2,
+            "title": "XY-4 岩心钻机 · 钻探实训室",
+            "textLength": 314,
+            "canvas": 1,
             "ok": true
           }
         ]
@@ -473,25 +260,14 @@
         "localAssets": false,
         "outcomes": [
           {
-            "id": "m159",
-            "name": "紫禁城 · 三维故宫",
+            "id": "m163",
+            "name": "岩心钻探实训室 · XY-4",
             "http": 200,
             "errors": [],
             "failures": [],
-            "title": "紫禁城 · 三维建筑漫游",
-            "textLength": 589,
-            "canvas": 2,
-            "ok": true
-          },
-          {
-            "id": "m162",
-            "name": "地铸 Terraforma · 地景模型工作台",
-            "http": 200,
-            "errors": [],
-            "failures": [],
-            "title": "地铸 Terraforma｜地景模型工作台",
-            "textLength": 441,
-            "canvas": 2,
+            "title": "XY-4 岩心钻机 · 钻探实训室",
+            "textLength": 314,
+            "canvas": 1,
             "ok": true
           }
         ]
@@ -501,7 +277,7 @@
       "local": {
         "ok": true,
         "checks": [
-          "Portal: 162 entries, search, empty state, category and availability filters, 390px viewport",
+          "Portal: 163 entries, search, empty state, category and availability filters, 390px viewport",
           "Module storage isolation: get, set and clear",
           "PDF reader: built-in sample action completes without a visible import/load error"
         ]
@@ -509,258 +285,47 @@
       "public": {
         "ok": true,
         "checks": [
-          "Portal: 162 entries, search, empty state, category and availability filters, 390px viewport",
+          "Portal: 163 entries, search, empty state, category and availability filters, 390px viewport",
           "Module storage isolation: get, set and clear",
           "PDF reader: built-in sample action completes without a visible import/load error"
         ]
       }
     },
     "https": {
-      "deployment_commit": "366b51d6319e4eac8616d77a68d8a56185b0d7fd",
+      "deployment_commit": "ce74ad8d04b47e8ffce3e1cd3884cc356ee851d2",
       "local_resource_substitution": false,
-      "checked": 74,
-      "images_decoded": 4,
-      "bytes": 50553930,
+      "checked": 48,
+      "images_decoded": 16,
+      "bytes": 2412030,
       "ok": true,
       "failures": []
     },
-    "actual_downloads": {
-      "m162": [
-        {
-          "file": "nyc-initial.3mf",
-          "bytes": 1019759,
-          "sha256": "a584c310c7317040ce6f227171b8490efd072a1b0aceacee4cbc7dbb2b60c094",
-          "triangles": 62400,
-          "vertices": 31202,
-          "dimensions_mm": [
-            160,
-            160,
-            61.59919738769531
-          ],
-          "volume_mm3": 260494.7131128217,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": "#E3E4D7FF",
-          "geometry_sha256": "422d2d5b66e9486d2c3aafa6a9b34fd49f93c57d4a42f432ba9c6a37b69947e0",
-          "suggestedFilename": "纽约-曼哈顿下城_160mm.3mf"
+    "verification_adjustments": [
+      {
+        "scope": "Browser test readiness after reload",
+        "initial_result": "Desktop reload wait timed out because it required more than two frames; earlier teaching actions and displayed 5/6 score passed, with no page or resource errors.",
+        "diagnosis": {
+          "ready": true,
+          "surfaceLoading": false,
+          "renderError": false,
+          "frameNo": 2,
+          "triangles": 271606,
+          "parts": 43
         },
-        {
-          "file": "nyc-initial.stl",
-          "bytes": 3120084,
-          "sha256": "40fa089c071f414b8ecf0f956b03ad084e2a5fbf15b82a89cb39a31806ef576f",
-          "triangles": 62400,
-          "vertices": 31202,
-          "dimensions_mm": [
-            160,
-            160,
-            61.59919738769531
-          ],
-          "volume_mm3": 260494.7131128217,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": null,
-          "geometry_sha256": "422d2d5b66e9486d2c3aafa6a9b34fd49f93c57d4a42f432ba9c6a37b69947e0",
-          "suggestedFilename": "纽约-曼哈顿下城_160mm.stl"
-        },
-        {
-          "file": "nyc-300mm.3mf",
-          "bytes": 705890,
-          "sha256": "da5a42427cb823647c25e66fa9d89c2f21a81576533934ff4d82c89d7854eee3",
-          "triangles": 42866,
-          "vertices": 21435,
-          "dimensions_mm": [
-            300,
-            300,
-            66.07379913330078
-          ],
-          "volume_mm3": 1631811.7712738167,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": "#CD9580FF",
-          "geometry_sha256": "48e59a2c3ae6e48be9b8956b52c0bcc91510c6b6c885ff01b0acd636074898de",
-          "suggestedFilename": "纽约-曼哈顿下城_300mm.3mf"
-        },
-        {
-          "file": "fuji.3mf",
-          "bytes": 220208,
-          "sha256": "e0833b20e7c7981c4708a8f83bc67dc5e7070c177b581010bb3a86e2dc60fb3a",
-          "triangles": 16544,
-          "vertices": 8274,
-          "dimensions_mm": [
-            160,
-            160,
-            44.312808990478516
-          ],
-          "volume_mm3": 409781.3138962778,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": "#E3E4D7FF",
-          "geometry_sha256": "26ab682c57880468188b112b11e6797f5c3e8657a974f854a15845765f9cf75e",
-          "suggestedFilename": "日本-富士山_160mm.3mf"
-        },
-        {
-          "file": "fuji.stl",
-          "bytes": 827284,
-          "sha256": "b3cc6710a4cad5ad572c0783f227fd7a802f8bedfe0156b478d629057bff72c7",
-          "triangles": 16544,
-          "vertices": 8274,
-          "dimensions_mm": [
-            160,
-            160,
-            44.312808990478516
-          ],
-          "volume_mm3": 409781.3138962778,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": null,
-          "geometry_sha256": "26ab682c57880468188b112b11e6797f5c3e8657a974f854a15845765f9cf75e",
-          "suggestedFilename": "日本-富士山_160mm.stl"
-        },
-        {
-          "file": "rectangle.3mf",
-          "bytes": 272525,
-          "sha256": "d5581b5fecd04bd3e9e8b45d628238c3095487bf117d79680714781c82266403",
-          "triangles": 16718,
-          "vertices": 8361,
-          "dimensions_mm": [
-            160,
-            147.66204833984375,
-            101.77555084228516
-          ],
-          "volume_mm3": 538206.0265499669,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": "#E3E4D7FF",
-          "geometry_sha256": "665f0aa2e8c2311f9a0ee6f30fc1d13ff70b619f896be8cdf117382048cd32fb",
-          "suggestedFilename": "40.7085--74.0103_160mm.3mf"
-        },
-        {
-          "file": "polygon.stl",
-          "bytes": 103084,
-          "sha256": "df41f7e03a32d064652e2d3c9085945afcf0e99fa5d7d5070db70ab9a7fb1e3c",
-          "triangles": 2060,
-          "vertices": 1032,
-          "dimensions_mm": [
-            160,
-            146.63661193847656,
-            167.43783569335938
-          ],
-          "volume_mm3": 882951.1733062053,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": null,
-          "geometry_sha256": "176d1d4525f176c6f42585788beb611aef280ac6f3ba6215da5c4a3eb77e4a72",
-          "suggestedFilename": "40.7085--74.0103_160mm.stl"
-        },
-        {
-          "file": "mobile-fuji.3mf",
-          "bytes": 220203,
-          "sha256": "3cd59377105894b12445023e030162c93daa0c845e3ab7b297596f9bdfffe835",
-          "triangles": 16544,
-          "vertices": 8274,
-          "dimensions_mm": [
-            160,
-            160,
-            44.312808990478516
-          ],
-          "volume_mm3": 409781.3138962778,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": "#88ACB1FF",
-          "geometry_sha256": "26ab682c57880468188b112b11e6797f5c3e8657a974f854a15845765f9cf75e",
-          "suggestedFilename": "日本-富士山_160mm.3mf"
-        },
-        {
-          "file": "before-network-failure.stl",
-          "bytes": 3120084,
-          "sha256": "40fa089c071f414b8ecf0f956b03ad084e2a5fbf15b82a89cb39a31806ef576f",
-          "triangles": 62400,
-          "vertices": 31202,
-          "dimensions_mm": [
-            160,
-            160,
-            61.59919738769531
-          ],
-          "volume_mm3": 260494.7131128217,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": null,
-          "geometry_sha256": "422d2d5b66e9486d2c3aafa6a9b34fd49f93c57d4a42f432ba9c6a37b69947e0",
-          "suggestedFilename": "纽约-曼哈顿下城_160mm.stl"
-        },
-        {
-          "file": "after-network-failure.stl",
-          "bytes": 3120084,
-          "sha256": "40fa089c071f414b8ecf0f956b03ad084e2a5fbf15b82a89cb39a31806ef576f",
-          "triangles": 62400,
-          "vertices": 31202,
-          "dimensions_mm": [
-            160,
-            160,
-            61.59919738769531
-          ],
-          "volume_mm3": 260494.7131128217,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": null,
-          "geometry_sha256": "422d2d5b66e9486d2c3aafa6a9b34fd49f93c57d4a42f432ba9c6a37b69947e0",
-          "suggestedFilename": "纽约-曼哈顿下城_160mm.stl"
-        },
-        {
-          "file": "software-fallback.3mf",
-          "bytes": 1019759,
-          "sha256": "5cc26a2652bd68bdaed48d4cd1ff181543b9e25541151c51674d64b89b66f9c8",
-          "triangles": 62400,
-          "vertices": 31202,
-          "dimensions_mm": [
-            160,
-            160,
-            61.59919738769531
-          ],
-          "volume_mm3": 260494.7131128217,
-          "closed_oriented": true,
-          "units": "millimeter",
-          "color": "#E3E4D7FF",
-          "geometry_sha256": "422d2d5b66e9486d2c3aafa6a9b34fd49f93c57d4a42f432ba9c6a37b69947e0",
-          "suggestedFilename": "纽约-曼哈顿下城_160mm.3mf"
-        }
-      ],
-      "m159": {
-        "ok": true,
-        "glb_bytes": 44401156,
-        "glb_sha256": "65b95c3cb8229619e8a2488ecd34712422941886bb3c7730ad87fcb68156f8ee",
-        "triangles": 2691904,
-        "primitives": 186,
-        "materials": 20,
-        "embedded_images_decoded": 60,
-        "screenshots": [
-          {
-            "file": "gugong-capture.png",
-            "bytes": 487572,
-            "sha256": "3267aa85ad2146612c4b2d35f84dfc37a3cb769cf0a107207ffb753c7920fe25",
-            "size": [
-              998,
-              724
-            ],
-            "pixel_variance_sum": 10823.56160923157
-          }
-        ]
+        "resolution": "The viewer renders only on demand. Wait for completed resources and at least one rendered frame, then rerun the full desktop flow including persisted-score verification against public HTTPS. Application files unchanged.",
+        "retry_passed": true
       }
-    },
-    "terraforma_local_public_geometry_match": true
+    ]
   },
   "adaptations": [
-    "Terraforma 沿用动态资源路径映射和 Float32 裁切边界修复，原网格闭合检查和失败回退保留。",
-    "故宫使用按哈希去重的三个原模型分片，由 Pages 同源提供；完整 GLB 下载按原清单 SHA-256 核验。"
+    "scripts/prepare_xy4.py 将实拍档案和叠合入口改为打开原站，使用原有控制柜几何示意分支，并为仪表和环境生成简化示意材质；不含原照片像素。",
+    "在源文件复制及资源去重前排除 18 个上传影像/照片裁片路径；其余原始代码、材质和 Three.js 许可保留，原 Sites 源仓库及访问范围未修改。"
   ],
   "limitations": [
-    "故宫 README 提到的 Blender 场景、可编辑源贴图、几何 QA JSON、验收截图及完整工程 ZIP 不在保存提交中；只归档取得的源码、建模脚本与静态产物，不声称包含缺失文件或重新执行上游 Blender 验收。",
-    "故宫为展示级程序化重建，不是官方扫描或测绘数据，不是封闭打印模型；漫游没有碰撞，光照不是天文模拟。",
-    "故宫在 SwiftShader 初次检查发生超时；单独复查使用有界较长等待及系统减少动画偏好，桌面先验证默认精细光影，再用原生流畅光影开关完成导航；不代表真实手机或 GPU 性能。",
-    "Terraforma 的纽约和富士山样区与选区导出已验证；任意外部地区仍依赖地名、建筑、高程服务，在线底图服务的实时可用性不作保证。",
-    "断网检查实际关闭浏览器网络，验证明确回退状态及旧 STL 字节不变；没有用本地数据替代线上文件或外部瓦片。",
-    "模型网格闭合、单位和尺寸检查不代表真实切片、打印或测绘验收。",
-    "既有 19 项待补来源维持原状态，目录仍为 v22；未读取未开放的 GPT 聊天或附件。"
+    "原始保存提交只有静态 dist 和平台配置，没有独立开发构建工程；源代码仍保留对被排除照片的引用。恢复生成资源并运行适配脚本后可重建公开版本，源快照不等同于含原始影像的完整原站包。",
+    "现场照片、视频、原表盘和标牌照片及叠合校核仅在原站使用；公开表盘与部分环境材质为简化示意，不代表真实仪表读数。",
+    "验证覆盖六个总成目录、主要拆解/剖切/运动操作、漫游观察位与行走、六题答错反馈和评分保存、390px 视口、禁用 WebGL 的软件渲染；不代表实际钻机操作培训、厂家尺寸参数或真实手机 GPU 性能验收。",
+    "既有 19 项待补来源及故宫辅助交付缺口保持原状态；未读取未开放的 GPT 聊天或附件。"
   ],
   "uncompleted": [
     {
@@ -780,6 +345,6 @@
   "pending_verification": {},
   "notification": {
     "notify": true,
-    "reason": "Two updated tools verified on public HTTPS."
+    "reason": "One new tool verified on public HTTPS."
   }
 }

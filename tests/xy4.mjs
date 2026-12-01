@@ -36,7 +36,8 @@ async function run(name, options, check, software = false) {
   page.on('requestfailed', r => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') result.failures.push({ url: r.url(), error: r.failure()?.errorText }); });
   try {
     assert.equal((await page.goto(new URL('apps/m163/index.html', base).href, { waitUntil: 'load', timeout: 60000 })).status(), 200);
-    await page.waitForFunction(() => ready && !surfaceLoading && frameNo > 2 && !renderError, null, { timeout: 90000 });
+    // The viewer renders on demand; cached assets can settle after one or two frames.
+    await page.waitForFunction(() => ready && !surfaceLoading && frameNo > 0 && !renderError, null, { timeout: 90000 });
     assert.equal(await page.evaluate(() => !!renderer.software), software);
     assert.ok(await page.evaluate(() => Object.keys(parts).length > 30));
     await expect(page.locator('.moduleRow')).toHaveCount(6);
@@ -125,7 +126,7 @@ await run('desktop', {}, async (page, result) => {
   await expect(page.locator('.score')).toHaveText('5 / 6');
   await expect(page.locator('#side')).toContainText('本机最佳记录 5 / 6');
   await page.reload({ waitUntil: 'load' });
-  await page.waitForFunction(() => ready && !surfaceLoading && frameNo > 2);
+  await page.waitForFunction(() => ready && !surfaceLoading && frameNo > 0 && !renderError);
   assert.equal(await page.evaluate(() => localStorage.getItem('xy4.best.1')), '5');
   result.checks.push('Incorrect-answer feedback, all six questions, score and persisted best record');
 });
