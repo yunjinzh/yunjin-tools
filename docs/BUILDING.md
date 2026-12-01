@@ -181,3 +181,11 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 保存版内置纽约与富士山样区，支持矩形或多边形选区、制造参数、分层轮廓预览及 3MF/STL 导出。第二版新增 OpenFreeMap、VersaTiles、内置纽约矢量底图与 Natural Earth 全球概览，支持切换、失败回退与重试；其他区域的地名、建筑与高程仍依赖外部服务，来源和降级情况由原界面说明。发布副本沿用动态资源路径和 Float32 裁切边界修复；可用 `python scripts/prepare_terraforma.py --source sources/m162/dist --output /tmp/terraforma-web` 重建。详见[同步说明](../sources/m162/MIGRATION-NOTES.md)。
 
 运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/terraforma.mjs` 检查两处内置样区、模型重算与取消、选区约束、制造参数、切片预览、两种真实在线底图及内置回退、390px 布局、软件渲染和断网失败时保留旧模型。实际下载的 3MF/STL 另由 Python 独立解析，检查尺寸、单位、三角形、边闭合、方向、体积及两种格式的几何一致性。设置 `APP_URL=https://yunjinzh.github.io/yunjin-tools/` 后验证真实线上文件，不替换远程资源。本检查不代表任意外部地点的数据可用性、地理测量精度、真实手机性能或实际切片打印结果。
+
+## 岩心钻探实训室 · XY-4（m163）
+
+第 1 版来自提交 `5baf3f6f74ebcd0ddd79dae0ecb64f00cb33194b`，原始静态代码与许可保存在 [sources/m163/dist](../sources/m163/dist/)。保存提交没有独立开发构建工程。六个钻机总成支持拆解、部件选择、剖切、标注与运动示意，另有车间漫游和六题识件练习，练习记录保存在当前浏览器。
+
+用户上传的现场照片、视频及其照片裁片共 18 个路径持续排除；原始代码保留，公开版的实拍档案及叠合校核入口打开原站。部分环境和仪表采用简化示意材质，不代表现场读数。先运行 `python scripts/restore_assets.py m163`，再执行 `python scripts/prepare_xy4.py --source sources/m163/dist --output /tmp/xy4-web` 可重建公开适配；详见[同步说明](../sources/m163/MIGRATION-NOTES.md)。
+
+运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/xy4.mjs` 检查桌面教学操作、五个漫游观察位、答错反馈与评分保存、原站跳转、390px 手机布局及 WebGL 禁用时的软件渲染。`APP_URL` 可指定真实 Pages 入口，`OUTPUT_DIR` 指定临时报告目录；线上检查不替换资源。模型比例和内部构造为教学近似，不用于实机参数或装配尺寸核验，也未验收真实手机 GPU 性能。

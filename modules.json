@@ -2432,5 +2432,21 @@
     "migration": "web",
     "web": "web/m162",
     "entry": "index.html"
+  },
+  {
+    "id": "m163",
+    "name": "岩心钻探实训室 · XY-4",
+    "description": "钻机三维结构教学：总成拆解、运动示意、车间漫游与识件练习。现场影像在原站查看。",
+    "category": "教学与实训",
+    "original_url": "https://xy4-core-drilling-workshop.yunjinzh.chatgpt.site",
+    "original_status": "Sites 保存并发布 v1；静态三维教学工具，实拍资料沿用原站访问权限。",
+    "source": "sources/m163",
+    "source_project": "appgprj_6b0ee34aad048191b29b5c01ab1a4549",
+    "source_version": 1,
+    "source_commit": "5baf3f6f74ebcd0ddd79dae0ecb64f00cb33194b",
+    "kind": "web",
+    "migration": "web",
+    "web": "web/m163",
+    "entry": "index.html"
   }
 ]

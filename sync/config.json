@@ -12,9 +12,57 @@
   "excluded_projects": {},
   "source_file_exclusions": {
     "appgprj_6b0c3339d250819192f46783a4c323cb": {
-      "source": ["assets/floorplan-reference.png", "dist/assets/floorplan-reference.png"],
-      "web": ["assets/floorplan-reference.png"],
+      "source": [
+        "assets/floorplan-reference.png",
+        "dist/assets/floorplan-reference.png"
+      ],
+      "web": [
+        "assets/floorplan-reference.png"
+      ],
       "reason": "Original user-uploaded floor plan; keep at the source Site under its existing access policy."
+    },
+    "appgprj_6b0ee34aad048191b29b5c01ab1a4549": {
+      "source": [
+        "dist/assets/photo1.jpg",
+        "dist/assets/photo2.jpg",
+        "dist/assets/photo3.jpg",
+        "dist/assets/photo4.jpg",
+        "dist/assets/photo5.jpg",
+        "dist/assets/photo6.jpg",
+        "dist/assets/photo7.jpg",
+        "dist/assets/survey.mp4",
+        "dist/assets/video-poster.jpg",
+        "dist/assets/env-cabinet.jpg",
+        "dist/assets/plate.jpg",
+        "dist/assets/dial-a.jpg",
+        "dist/assets/dial-b.jpg",
+        "dist/assets/shift.jpg",
+        "dist/assets/env-treebelt.jpg",
+        "dist/assets/env-weatherwall.jpg",
+        "dist/assets/env-floor.jpg",
+        "dist/assets/env-lime.jpg"
+      ],
+      "web": [
+        "assets/photo1.jpg",
+        "assets/photo2.jpg",
+        "assets/photo3.jpg",
+        "assets/photo4.jpg",
+        "assets/photo5.jpg",
+        "assets/photo6.jpg",
+        "assets/photo7.jpg",
+        "assets/survey.mp4",
+        "assets/video-poster.jpg",
+        "assets/env-cabinet.jpg",
+        "assets/plate.jpg",
+        "assets/dial-a.jpg",
+        "assets/dial-b.jpg",
+        "assets/shift.jpg",
+        "assets/env-treebelt.jpg",
+        "assets/env-weatherwall.jpg",
+        "assets/env-floor.jpg",
+        "assets/env-lime.jpg"
+      ],
+      "reason": "Original user-uploaded workshop photos/video and cropped photo textures; keep at the source Site under its existing access policy."
     }
   },
   "publish_to": "main",

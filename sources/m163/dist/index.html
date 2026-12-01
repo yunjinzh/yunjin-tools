@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#243930"><title>XY-4 岩心钻机 · 钻探实训室</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="mast"><div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 27 20 5l12 22M12 27l8-14 8 14M7 29h26M10 33h20M20 9v21" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 20 8 3-7 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span>钻探实训室</span></div>
+<nav class="modes" aria-label="学习模式"><button data-mode="study" class="active">结构研习</button><button data-mode="room">车间漫游</button><button data-mode="quiz">识件练习</button></nav>
+<button id="archiveBtn" class="head-action"></button><button id="fullBtn" class="head-icon" title="全屏显示" aria-label="全屏显示"></button></header>
+<main><div id="viewport" class="viewport"><canvas id="canvas" tabindex="0" aria-label="可旋转、拆解、漫游的钻机三维场景"></canvas>
+<div class="stage-caption"><div class="eyeline"><i></i><span id="capKicker">立轴式岩心钻机</span></div><h1 id="capTitle">XY-4</h1><div class="cap-sub" id="capSub">整机装配视图</div></div>
+<div id="viewMenu" class="view-menu"><button id="viewBtn" aria-expanded="false"></button><div id="views" hidden></div></div>
+<svg id="leaders" aria-hidden="true"></svg><div id="marks"></div><div id="partLabel" hidden></div>
+<div id="loadingInfo" role="status">正在载入现场材质…</div><div id="webglError"><strong>三维画布未能启动</strong><p>请在开启硬件加速的 Chrome 或 Edge 中打开。现场照片和视频可在实拍档案内查看。</p><button data-action="archive">查看实拍档案</button></div>
+<div class="stage-tools" id="stageTools"></div>
+<div id="walkPad" hidden><button data-step="forward" aria-label="前进">▲</button><div><button data-step="left" aria-label="左移">◀</button><button data-step="back" aria-label="后退">▼</button><button data-step="right" aria-label="右移">▶</button></div></div>
+<div id="statusMsg" role="status" aria-live="polite"></div>
+</div><aside class="inspector" aria-label="学习面板"><div id="side" class="side"></div></aside></main>
+<footer><span id="footerHint"></span><span class="foot-right"><i></i><span id="footMode">结构研习</span></span></footer>
+<dialog id="archive"><div class="archive-head"><div><div class="eyeline"><i></i>实物对照</div><h2>现场影像档案</h2></div><button class="plain-icon" data-action="closeArchive" aria-label="关闭"></button></div><div class="archive-body"><div id="mediaViewer"></div><div id="filmstrip"></div></div><div id="mediaFooter"></div></dialog>
+<dialog id="compare"><div class="archive-head"><div><div class="eyeline"><i></i>实物对照</div><h2 id="compareTitle">同向观察</h2></div><button class="plain-icon" data-action="closeCompare" aria-label="关闭"></button></div><div class="compareGrid"><figure><img id="cmpPhoto" alt="现场实拍"><figcaption>现场实拍</figcaption></figure><figure><img id="cmpModel" alt="当前方向的三维模型"><figcaption>重建模型 · 近似机位</figcaption></figure></div><div id="overlayControls" hidden><div class="overlayPair"><img id="overlayPhoto" alt="原始实拍照片"><img id="overlayModel" alt="特征点拟合机位的三维主机"></div><div class="rangebox"><label for="overlayRange">模型叠加浓度<output id="overlayOut">64%</output></label><input type="range" id="overlayRange" min="0" max="100" value="64"><p class="notes">按电机吊环、双表、铭牌、底梁孔等 12 处特征拟合机位。拖动对照轮廓，遮挡部位按影像比例推定。</p></div></div></dialog>
+<script src="media.js"></script><script src="three.js"></script><script src="application.js"></script></body></html>
