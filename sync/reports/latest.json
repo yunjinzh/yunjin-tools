@@ -1,22 +1,22 @@
 {
-  "completed_at": "2026-12-02T00:15:05.743746+00:00",
+  "completed_at": "2026-12-02T03:04:00.430382+00:00",
   "trigger": {
     "automation_id": "Automation_9ccf5b150eac8191a04eee37c908d561",
     "title": "工具自动同步"
   },
   "result": "added",
   "added": [
-    "m164"
+    "m165"
   ],
   "updated": [],
-  "catalogue_count": 164,
-  "summary": "新增岩序 · 数字孪生教学空间 v1；Pages 部署与真实 HTTPS 验证通过。",
+  "catalogue_count": 165,
+  "summary": "新增盘古 SDL-A1/100 · 钻机交互学习手册 v1；Pages 部署与真实 HTTPS 验证通过。",
   "discovery": {
-    "owned_sites": 123,
+    "owned_sites": 124,
     "page_sizes": [
       50,
       50,
-      23
+      24
     ],
     "pagination_complete": true,
     "drafts_skipped": 5,
@@ -26,49 +26,49 @@
   },
   "modules": [
     {
-      "id": "m164",
-      "name": "岩序 · 数字孪生教学空间",
-      "source_project": "appgprj_6b0f5257aa548191a38270eec6e1cbf8",
+      "id": "m165",
+      "name": "盘古 SDL-A1/100 · 钻机交互学习手册",
+      "source_project": "appgprj_6b0f7cdda5648191820aaf14401b84da",
       "source_version": 1,
-      "source_commit": "c2c665617901c0583d7b0a23033f523366d93b5e",
-      "saved_version_id": "appgprj_6b0f5257aa548191a38270eec6e1cbf8~appgver_4d1899abde8081918bd042b7c563ac74",
+      "source_commit": "c17aa5c53842702ca422d49e856873faffe53aad",
+      "saved_version_id": "appgprj_6b0f7cdda5648191820aaf14401b84da~appgver_9d0802a383dc8191b0fa1fb3fa250048",
       "source_deployment": {
-        "id": "appgdep_6b0f596eaf5c819198071ba048d0dc6a",
+        "id": "appgdep_6b0f82560cb08191a475424b493fe0a5",
         "status": "succeeded",
-        "version_id": "appgprj_6b0f5257aa548191a38270eec6e1cbf8~appgver_4d1899abde8081918bd042b7c563ac74",
-        "url": "https://strata-twin-classroom.yunjinzh.chatgpt.site",
+        "version_id": "appgprj_6b0f7cdda5648191820aaf14401b84da~appgver_9d0802a383dc8191b0fa1fb3fa250048",
+        "url": "https://pangu-drill-atlas.yunjinzh.chatgpt.site",
         "type": "publish",
-        "updated_at": "2026-12-01T23:34:14.160741+00:00",
+        "updated_at": "2026-12-02T02:28:52.015593+00:00",
         "failure_message": null
       },
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/index.html"
+      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/index.html"
     }
   ],
-  "deployment_commit": "ef057bbef8e6f519331bcf94deea0d14102288c8",
+  "deployment_commit": "5f3b896ba47d0a4c8e50dfab05a9833e719642b9",
   "entry_url": "https://yunjinzh.github.io/yunjin-tools/",
   "deployment": {
-    "id": 46776326407,
+    "id": 46799143118,
     "name": "Deploy tools to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_sha": "ef057bbef8e6f519331bcf94deea0d14102288c8",
-    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46776326407",
-    "created_at": "2026-12-02T00:09:06Z",
-    "updated_at": "2026-12-02T00:11:36Z",
+    "head_sha": "5f3b896ba47d0a4c8e50dfab05a9833e719642b9",
+    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46799143118",
+    "created_at": "2026-12-02T02:59:00Z",
+    "updated_at": "2026-12-02T03:01:47Z",
     "event": "push",
     "run_attempt": 1
   },
   "build": {
-    "catalogue": 164,
+    "catalogue": 165,
     "kinds": {
-      "web": 127,
+      "web": 128,
       "server": 16,
       "missing": 19,
       "extension": 1,
       "desktop": 1
     },
-    "files": 4320,
-    "bytes": 861550951
+    "files": 4340,
+    "bytes": 863953378
   },
   "validation": {
     "sync_regression": {
@@ -77,30 +77,22 @@
     },
     "resource_validation": {
       "passed": true,
-      "asset_records": 3400,
+      "asset_records": 3406,
       "hashes_checked": true
     },
     "source_integrity_and_rebuild": {
-      "original_commit": "c2c665617901c0583d7b0a23033f523366d93b5e",
-      "source_exact_files": 52,
+      "source_commit": "c17aa5c53842702ca422d49e856873faffe53aad",
+      "source_exact_files": 25,
+      "source_checkout_clean": true,
       "excluded_paths": [
         ".openai/hosting.json",
-        "dist/arch/reference.webp",
-        "dist/arch/room.mp4",
-        "dist/arch/roomstill.jpg",
-        "dist/cores/oxide-fracture.jpg",
-        "dist/cores/oxide.jpg",
-        "dist/cores/pale-fracture.jpg",
-        "dist/cores/pale.jpg",
-        "dist/cores/slate-fracture.jpg",
-        "dist/cores/slate.jpg",
-        "dist/cores/tray-metal.jpg",
-        "dist/specimen.js"
+        "dist/photos/ref1.jpg",
+        "dist/photos/ref2.jpg",
+        "dist/photos/ref3.jpg"
       ],
-      "sanitized_source": "sources/m164/dist/specimen.sanitized.js",
       "excluded_media_hashes_absent": true,
-      "source_checkout_clean": true,
-      "rebuilt_web_exact_files": 53
+      "embedded_decals_verified": 10,
+      "rebuilt_web_exact_files": 25
     },
     "local_browser": {
       "base": "http://127.0.0.1:4173/yunjin-tools/",
@@ -110,34 +102,11 @@
           "kind": "desktop",
           "ok": true,
           "checks": [
-            "six panorama stations loaded",
-            "continuous walk moved camera using keyboard",
-            "three specimen viewers and lighting",
-            "terrain section, borehole and overhead view",
-            "four dynamic cases with time and intensity controls",
-            "lesson feedback and all three correct answers",
-            {
-              "test": "board upload, persistence, export, restore and import",
-              "download_bytes": 14076,
-              "sha256": "e588b29e1eec7c14f24a12563c0dc94cf203f414fa7f68d04b76b8084eafdc8c"
-            },
-            "reference button opens actual original Site URL"
-          ],
-          "errors": [],
-          "failures": [],
-          "excludedRequests": []
-        },
-        {
-          "kind": "software",
-          "ok": true,
-          "checks": [
-            "six panorama stations loaded",
-            "continuous walk moved camera using keyboard",
-            "three specimen viewers and lighting",
-            "terrain section, borehole and overhead view",
-            "four dynamic cases with time and intensity controls",
-            "lesson feedback and all three correct answers",
-            "reference button opens actual original Site URL"
+            "real model rendering, camera rotation, view selection and zoom",
+            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
+            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
+            "six-question quiz, incorrect/correct feedback, score and reload persistence",
+            "all six rendered plates load, enlargement works and photo link opens original Site"
           ],
           "errors": [],
           "failures": [],
@@ -147,34 +116,45 @@
           "kind": "mobile",
           "ok": true,
           "checks": [
-            "six panorama stations loaded",
-            "continuous walk moved camera using touch",
-            "three specimen viewers and lighting",
-            "terrain section, borehole and overhead view",
-            "four dynamic cases with time and intensity controls",
-            "lesson feedback and all three correct answers",
-            "reference button opens actual original Site URL"
+            "real model rendering, camera rotation, view selection and zoom",
+            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
+            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
+            "six-question quiz, incorrect/correct feedback, score and reload persistence",
+            "all six rendered plates load, enlargement works and photo link opens original Site"
+          ],
+          "errors": [],
+          "failures": [],
+          "excludedRequests": []
+        },
+        {
+          "kind": "software",
+          "ok": true,
+          "checks": [
+            "real model rendering, camera rotation, view selection and zoom",
+            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
+            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
+            "six-question quiz, incorrect/correct feedback, score and reload persistence",
+            "all six rendered plates load, enlargement works and photo link opens original Site"
           ],
           "errors": [],
           "failures": [],
           "excludedRequests": []
         }
-      ],
-      "initial_mobile_test_issue": "Initial test used the desktop Home button, hidden at narrow widths. Corrected test to use the visible first station; application behavior unchanged."
+      ]
     },
     "local_smoke": {
       "base": "http://127.0.0.1:4173/yunjin-tools/",
       "localAssets": true,
       "outcomes": [
         {
-          "id": "m164",
-          "name": "岩序 · 数字孪生教学空间",
+          "id": "m165",
+          "name": "盘古 SDL-A1/100 · 钻机交互学习手册",
           "http": 200,
           "errors": [],
           "failures": [],
-          "title": "岩序 · 数字孪生教学空间",
-          "textLength": 163,
-          "canvas": 3,
+          "title": "盘古 SDL-A1/100 · 三维设备学习手册",
+          "textLength": 432,
+          "canvas": 1,
           "ok": true
         }
       ]
@@ -182,7 +162,7 @@
     "local_catalogue_flows": {
       "ok": true,
       "checks": [
-        "Portal: 164 entries, search, empty state, category and availability filters, 390px viewport",
+        "Portal: 165 entries, search, empty state, category and availability filters, 390px viewport",
         "Module storage isolation: get, set and clear",
         "PDF reader: built-in sample action completes without a visible import/load error"
       ]
@@ -195,18 +175,11 @@
           "kind": "desktop",
           "ok": true,
           "checks": [
-            "six panorama stations loaded",
-            "continuous walk moved camera using keyboard",
-            "three specimen viewers and lighting",
-            "terrain section, borehole and overhead view",
-            "four dynamic cases with time and intensity controls",
-            "lesson feedback and all three correct answers",
-            {
-              "test": "board upload, persistence, export, restore and import",
-              "download_bytes": 14076,
-              "sha256": "e588b29e1eec7c14f24a12563c0dc94cf203f414fa7f68d04b76b8084eafdc8c"
-            },
-            "reference button opens actual original Site URL"
+            "real model rendering, camera rotation, view selection and zoom",
+            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
+            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
+            "six-question quiz, incorrect/correct feedback, score and reload persistence",
+            "all six rendered plates load, enlargement works and photo link opens original Site"
           ],
           "errors": [],
           "failures": [],
@@ -216,13 +189,11 @@
           "kind": "mobile",
           "ok": true,
           "checks": [
-            "six panorama stations loaded",
-            "continuous walk moved camera using touch",
-            "three specimen viewers and lighting",
-            "terrain section, borehole and overhead view",
-            "four dynamic cases with time and intensity controls",
-            "lesson feedback and all three correct answers",
-            "reference button opens actual original Site URL"
+            "real model rendering, camera rotation, view selection and zoom",
+            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
+            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
+            "six-question quiz, incorrect/correct feedback, score and reload persistence",
+            "all six rendered plates load, enlargement works and photo link opens original Site"
           ],
           "errors": [],
           "failures": [],
@@ -232,13 +203,11 @@
           "kind": "software",
           "ok": true,
           "checks": [
-            "six panorama stations loaded",
-            "continuous walk moved camera using keyboard",
-            "three specimen viewers and lighting",
-            "terrain section, borehole and overhead view",
-            "four dynamic cases with time and intensity controls",
-            "lesson feedback and all three correct answers",
-            "reference button opens actual original Site URL"
+            "real model rendering, camera rotation, view selection and zoom",
+            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
+            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
+            "six-question quiz, incorrect/correct feedback, score and reload persistence",
+            "all six rendered plates load, enlargement works and photo link opens original Site"
           ],
           "errors": [],
           "failures": [],
@@ -251,14 +220,14 @@
       "localAssets": false,
       "outcomes": [
         {
-          "id": "m164",
-          "name": "岩序 · 数字孪生教学空间",
+          "id": "m165",
+          "name": "盘古 SDL-A1/100 · 钻机交互学习手册",
           "http": 200,
           "errors": [],
           "failures": [],
-          "title": "岩序 · 数字孪生教学空间",
-          "textLength": 163,
-          "canvas": 3,
+          "title": "盘古 SDL-A1/100 · 三维设备学习手册",
+          "textLength": 432,
+          "canvas": 1,
           "ok": true
         }
       ]
@@ -266,375 +235,201 @@
     "public_catalogue_flows": {
       "ok": true,
       "checks": [
-        "Portal: 164 entries, search, empty state, category and availability filters, 390px viewport",
+        "Portal: 165 entries, search, empty state, category and availability filters, 390px viewport",
         "Module storage isolation: get, set and clear",
         "PDF reader: built-in sample action completes without a visible import/load error"
       ]
     },
     "real_https_resources": {
-      "deployment_sha": "ef057bbef8e6f519331bcf94deea0d14102288c8",
+      "deployment_sha": "5f3b896ba47d0a4c8e50dfab05a9833e719642b9",
       "real_https": true,
       "local_substitution": false,
-      "verified_files": 57,
-      "verified_bytes": 13461617,
-      "decoded_images": 42,
+      "verified_files": 29,
+      "verified_bytes": 3510636,
+      "decoded_images": 16,
       "files": [
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/THREE-LICENSE.txt",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/app.js",
           "status": 200,
-          "bytes": 1081,
-          "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+          "bytes": 32768,
+          "sha256": "7984b8a29f1eb0439c96f5dec6ed8e2a1a3b0bfb72d73be9d984eb9cc4d945e4",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/app.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/cabWarning.png",
           "status": 200,
-          "bytes": 49598,
-          "sha256": "e9c89e7d3e22323767dffadad3f4e1e4b28483807f1406f0b20628b4b29cc8ec",
+          "bytes": 2669,
+          "sha256": "96417b9c54ba22e0db215e6b1691035759f79856bd31b2733c15b2bdb27521fb",
+          "image_decoded": {
+            "width": 96,
+            "height": 96
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/caution.png",
+          "status": 200,
+          "bytes": 5345,
+          "sha256": "98b88f50e0b9f907b8fa158d0762bd8cf4f8f4abb525ee0d45a94c81355d7c56",
+          "image_decoded": {
+            "width": 284,
+            "height": 600
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/digital.png",
+          "status": 200,
+          "bytes": 11272,
+          "sha256": "55772a98393bf3fcdf8f6c3a44806ce9de84c9d764f8b8592b9166d59fb6167e",
+          "image_decoded": {
+            "width": 142,
+            "height": 91
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/head-oil-ports.png",
+          "status": 200,
+          "bytes": 2114,
+          "sha256": "32dfa06059d5255723a7c5fe6fb9f4c5e58348bebc493e27648188098e94216a",
+          "image_decoded": {
+            "width": 160,
+            "height": 48
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/helmet.png",
+          "status": 200,
+          "bytes": 9452,
+          "sha256": "86e4059234ede23a9726cbf63df5e601a522e704dfcd0fc87e1e38d51b11ca50",
+          "image_decoded": {
+            "width": 320,
+            "height": 320
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/rig-code.png",
+          "status": 200,
+          "bytes": 17029,
+          "sha256": "d90450d45fd0591590bac1744df2cc22ea8ce151e15d2f95805c963d85f3806f",
+          "image_decoded": {
+            "width": 168,
+            "height": 1154
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/rongtan-brand.png",
+          "status": 200,
+          "bytes": 37336,
+          "sha256": "bf78bd8d6787668de4ff909828f03720b649096500bccb566e1985312cb2b2d7",
+          "image_decoded": {
+            "width": 222,
+            "height": 1170
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/rongtan.png",
+          "status": 200,
+          "bytes": 13007,
+          "sha256": "cfc87d8e3f599431e8404b4ba57323795023d0bd2cd4d7f7298b2eb301013134",
+          "image_decoded": {
+            "width": 145,
+            "height": 105
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/spt.png",
+          "status": 200,
+          "bytes": 42175,
+          "sha256": "b148077a53f1f380a36b5814e76ff4ce559461ee1437d0524e00cec6509bb6f3",
+          "image_decoded": {
+            "width": 250,
+            "height": 675
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/type.png",
+          "status": 200,
+          "bytes": 7406,
+          "sha256": "61bb2f327a8c05193ab48ddd1c7cf2dec8778b604d708d08ed9ab5b23222cbb1",
+          "image_decoded": {
+            "width": 170,
+            "height": 30
+          }
+        },
+        {
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/catalog.json",
+          "status": 200,
+          "bytes": 29146,
+          "sha256": "d18c0cf35888be95ba623d7f44b2f4664a503a5ce668e4bd10468e1d14544439",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/cap0.jpg",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/index.html",
           "status": 200,
-          "bytes": 12664,
-          "sha256": "298f2bd3367f16552ce6669e92299e2798aa15e194aa54bc2bde5e15f662f962",
-          "image_decoded": {
-            "width": 560,
-            "height": 110
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/cap1.jpg",
-          "status": 200,
-          "bytes": 11733,
-          "sha256": "18d57d7105a29c4c2c9bdeeb672a4ba73930bbf2966150ce9e9f28685ee8603b",
-          "image_decoded": {
-            "width": 560,
-            "height": 110
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/cap2.jpg",
-          "status": 200,
-          "bytes": 12455,
-          "sha256": "6d0d4cb4fdce403d1c760094f9f5ede8fca4182b7b94e487b4d823c7a8c38577",
-          "image_decoded": {
-            "width": 560,
-            "height": 110
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/cap3.jpg",
-          "status": 200,
-          "bytes": 14424,
-          "sha256": "0e26f7c5df973d33a10ad42dfddff06128fbf1ad27dba47e273479132b77c552",
-          "image_decoded": {
-            "width": 560,
-            "height": 110
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/cap4.jpg",
-          "status": 200,
-          "bytes": 13621,
-          "sha256": "7def1c2ca357afe9d03c092a60589c8ce678dae8eaba47abe23cf921f9718fad",
-          "image_decoded": {
-            "width": 560,
-            "height": 110
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/ceiling.jpg",
-          "status": 200,
-          "bytes": 33998,
-          "sha256": "599d61b831e9f9a3cd6e6f2df48b88043311e9014f0d3b326f1f6d2934ea110a",
-          "image_decoded": {
-            "width": 512,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/coreband.jpg",
-          "status": 200,
-          "bytes": 34444,
-          "sha256": "314497ff3cb623f85f0587b7bd7d0f01cb53efddb225fd0485f3371225635c12",
-          "image_decoded": {
-            "width": 1000,
-            "height": 170
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/extsign.jpg",
-          "status": 200,
-          "bytes": 22203,
-          "sha256": "b9959eb6e92fdb68f9a917933b6ba2fc169b26d1b28f9ae5e86caa58e437f1af",
-          "image_decoded": {
-            "width": 920,
-            "height": 140
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/header.jpg",
-          "status": 200,
-          "bytes": 44701,
-          "sha256": "0595e1fb34882147f2dc1dd2c77062aefb7c6ae2eefa68d50112d053ae2741c8",
-          "image_decoded": {
-            "width": 1000,
-            "height": 170
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/linen.jpg",
-          "status": 200,
-          "bytes": 49405,
-          "sha256": "5ca5f41c84feef5302157c46d23138bd1606eec0f4a00d8fb995189c24619756",
-          "image_decoded": {
-            "width": 512,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/oak.jpg",
-          "status": 200,
-          "bytes": 38991,
-          "sha256": "f9129ceb7d9f087376ca070ff50110c7ac7b21ff0bef4743d64f60dff94756a5",
-          "image_decoded": {
-            "width": 512,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/paper.jpg",
-          "status": 200,
-          "bytes": 45163,
-          "sha256": "fbed5c011a382421ee8b6520b8857a63aa4359f46ae37965e4ef1f8930c6911c",
-          "image_decoded": {
-            "width": 400,
-            "height": 520
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/paper2.jpg",
-          "status": 200,
-          "bytes": 45205,
-          "sha256": "1c4e9e18ee26bb79a505eaa7929be13d813187663e8dd098f589e517075309d2",
-          "image_decoded": {
-            "width": 400,
-            "height": 520
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/plaster.jpg",
-          "status": 200,
-          "bytes": 22364,
-          "sha256": "9115662b8df6a36178d6c789170937cd6659a22badbb5cc6e887daa5cf820c9f",
-          "image_decoded": {
-            "width": 512,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/arch/walnut.jpg",
-          "status": 200,
-          "bytes": 30795,
-          "sha256": "fb9af352cea736c5d8f8fe74755a50f7fd1ccf7bcbbdc075feea8030c7be3624",
-          "image_decoded": {
-            "width": 512,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/engine.js",
-          "status": 200,
-          "bytes": 474640,
-          "sha256": "cc6d130d996c32a966bf5b8c0d9811444adbf054150dd5c69d61b974fe2118a7",
+          "bytes": 2984,
+          "sha256": "f9d45ebde425a09e5ffc3b1501e312fec98d8ba2afe37e046097b2200f5c3930",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/index.html",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/inflate.js",
           "status": 200,
-          "bytes": 4593,
-          "sha256": "b0d87786e345f9593a3d75aad04b3e9dbb030b113e88a64ccce60a1540bab0db",
+          "bytes": 4361,
+          "sha256": "f757c6147def4036fbcef379cf389126d0956d0ee018692fb0f0e0416ad0f70d",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/media-player.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/migration-config.js",
           "status": 200,
-          "bytes": 17727,
-          "sha256": "aa37e9305f8256fd4f34fd2163566dd7427980a2057c0feab197cd52c31ac1c5",
+          "bytes": 1440,
+          "sha256": "234215e688cac8696ba904504f812477a012e750a21f10d5208f3269c0b50193",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/migration-config.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/moves.json",
           "status": 200,
-          "bytes": 3345,
-          "sha256": "fbb211159a8883a27ef62a91fbfb3248121395513e6b05a1e8cbc8eeafe6644c",
+          "bytes": 1330,
+          "sha256": "ecb6ebd0a894c4784798b7e4ad5fd46e2ff851f7740c3d5698da7918c44adb53",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/scene.json",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/references.json",
           "status": 200,
-          "bytes": 4217995,
-          "sha256": "518051aedc4e254b9f62f9862da30f054d195b1c8a09998aab4b6c4028e447b9",
+          "bytes": 5968,
+          "sha256": "b44cc895483d05d67472eff8bbbaa2714375b3a6436cd73ad9e63e1ce41f6aba",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/software.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/rig.bin.gz",
           "status": 200,
-          "bytes": 16563,
-          "sha256": "8df655bc67031a8f5e3d4a69268396ae61eddbc7a60937578816464fbfc99bdc",
+          "bytes": 1636490,
+          "sha256": "cc2824904ced569c557e79dd9e2f988e29c049113cb8c89ab627ead55ccff498",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/specimen.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/style.css",
           "status": 200,
-          "bytes": 368524,
-          "sha256": "8c839b8114c34111e49b150c2e3e05b87740083ec505b415490c1a460e34170e",
+          "bytes": 12389,
+          "sha256": "670a1e12c5df868be7f680c8b651c169b422e7c4c9de2e5f7e71090394517001",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/style.css",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/viewer.js",
           "status": 200,
-          "bytes": 14793,
-          "sha256": "e8c41f75ed4e7ff0b7161204e836dfd4db7df742ad7ca0ff876256d9265aff0d",
+          "bytes": 527090,
+          "sha256": "3ce99de05949252114ffa290c5840df1bfe1f335a2ba01c2c8d653245244729c",
           "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/terrain/cut0.jpg",
-          "status": 200,
-          "bytes": 60596,
-          "sha256": "8ef62ddd89d75c88b14cafcf30487fb42c79876ae6d50b985544f850520f3070",
-          "image_decoded": {
-            "width": 1536,
-            "height": 400
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/terrain/cut1.jpg",
-          "status": 200,
-          "bytes": 60934,
-          "sha256": "90847fb0683b48cd700fb2a3e07b1cbb675429039ff93a52537774626cc5d999",
-          "image_decoded": {
-            "width": 1536,
-            "height": 400
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/terrain/cut2.jpg",
-          "status": 200,
-          "bytes": 60487,
-          "sha256": "9826c9739e037c0fa6ecb3526cd088f4bf71167c9e251a6d2be3eadc80a6a17c",
-          "image_decoded": {
-            "width": 1536,
-            "height": 400
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/terrain/cut3.jpg",
-          "status": 200,
-          "bytes": 60770,
-          "sha256": "3627a13cb031eecb82f1a505f5af68d3555f29ec9da5f0957e6dc82c45bec555",
-          "image_decoded": {
-            "width": 1536,
-            "height": 400
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/terrain/cut4.jpg",
-          "status": 200,
-          "bytes": 59353,
-          "sha256": "2a9a8ae1ee15ae8d314e4cace7b956e6c8a1da34e209d9446f09aaeb857ab493",
-          "image_decoded": {
-            "width": 1536,
-            "height": 400
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/terrain/study.js",
-          "status": 200,
-          "bytes": 122449,
-          "sha256": "d36c75f9b4357d9e86b4e6e9a49b7c72e9bb8cba1a46b5f3be93dadb470950e1",
-          "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/viewer.js",
-          "status": 200,
-          "bytes": 11168,
-          "sha256": "967975a3c3a262db2cbc56e479f6cab8042ae4d90eb83de508d16d5609975d5c",
-          "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/views/archive-depth.png",
-          "status": 200,
-          "bytes": 55384,
-          "sha256": "d64c2b0c6beac3dbc839cb7a9e6160df08322f63188ddb25b4cb1817f1eaafbf",
-          "image_decoded": {
-            "width": 1024,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/views/entry-depth.png",
-          "status": 200,
-          "bytes": 43395,
-          "sha256": "a7d5a428e9cb32e7a1d0744a639829a082d5063a0244f032f40e889724eab0f4",
-          "image_decoded": {
-            "width": 1024,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/views/gallery-depth.png",
-          "status": 200,
-          "bytes": 31701,
-          "sha256": "69b317d89961f4c3f918e4ef6c0d0b6672724f6b7400e8d0a65d887ff6a50f97",
-          "image_decoded": {
-            "width": 1024,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/views/seminar-depth.png",
-          "status": 200,
-          "bytes": 27557,
-          "sha256": "e2e500513781c6ac6c36e37ff1a423ee9638db820260b8d7634609f54d66b9b2",
-          "image_decoded": {
-            "width": 1024,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/views/table-depth.png",
-          "status": 200,
-          "bytes": 40723,
-          "sha256": "03615e4d4ad96abeff9b59fcac022f78c8a047070c8314993b6888f92a988a96",
-          "image_decoded": {
-            "width": 1024,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m164/views/theatre-depth.png",
-          "status": 200,
-          "bytes": 32064,
-          "sha256": "609b41fb204a51c864296faff3ad1a0329aed61776134c214a3f377ff147151c",
-          "image_decoded": {
-            "width": 1024,
-            "height": 512
-          }
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/index.html",
           "status": 200,
           "bytes": 3854,
-          "sha256": "9dd40bfca848b3b5d969b0de79fbb16810fa14e9f80951de71650cff4bc92279",
+          "sha256": "b24ff0ec1f7c5eae7978a03c8bfe60168cc196f2292ac20c1914743ce3cf3af6",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/modules.json",
           "status": 200,
-          "bytes": 107863,
-          "sha256": "71edb8582c8c3d2bbeff58128c25054d4da9c7747aa2d873c594e7cbc7f17a5c",
+          "bytes": 108519,
+          "sha256": "4b284ae12f5e130509b8d0d715a8be308e721d4c07d20330323047eba6dc530b",
           "image_decoded": null
         },
         {
@@ -645,209 +440,83 @@
           "image_decoded": null
         },
         {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/22070158c8853436de8b235448b60dcf7ccc1cf6db1bb75f7265ec7a87b27a50.jpg",
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/47b313deadcc506c0220ad9717abc0a52f42ad06d60d0b94628e9244e16774f3.jpg",
           "status": 200,
-          "bytes": 907417,
-          "sha256": "22070158c8853436de8b235448b60dcf7ccc1cf6db1bb75f7265ec7a87b27a50",
+          "bytes": 197363,
+          "sha256": "47b313deadcc506c0220ad9717abc0a52f42ad06d60d0b94628e9244e16774f3",
           "image_decoded": {
-            "width": 3360,
-            "height": 1680
+            "width": 1344,
+            "height": 1008
           }
         },
         {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/25f9afc9109350cc90cd40ee4cf910fe4adf5e2149754b34d1c43996c52db2ac.jpg",
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/6c51ee8503affb767c6f90936b645a5fdd56a0d088450d067f75fd5e239df0a3.jpg",
           "status": 200,
-          "bytes": 213364,
-          "sha256": "25f9afc9109350cc90cd40ee4cf910fe4adf5e2149754b34d1c43996c52db2ac",
+          "bytes": 95748,
+          "sha256": "6c51ee8503affb767c6f90936b645a5fdd56a0d088450d067f75fd5e239df0a3",
           "image_decoded": {
-            "width": 1520,
-            "height": 1100
+            "width": 1344,
+            "height": 1008
           }
         },
         {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/3559c6ab43c180d3a11ef9fed1a421692a473887921f806c4a1c00030c24c67b.jpg",
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/bd627fa4caa0a4c771e76189962db7aa94b15c3e3fedfdd7c755571e2f97105a.jpg",
           "status": 200,
-          "bytes": 121564,
-          "sha256": "3559c6ab43c180d3a11ef9fed1a421692a473887921f806c4a1c00030c24c67b",
+          "bytes": 195949,
+          "sha256": "bd627fa4caa0a4c771e76189962db7aa94b15c3e3fedfdd7c755571e2f97105a",
           "image_decoded": {
-            "width": 1440,
-            "height": 600
+            "width": 1140,
+            "height": 1425
           }
         },
         {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/533d47505aa4d7892e5f8308df4071438bd0fec604e9e9fddc89199fa8d1a074.jpg",
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/d9e66faca99538357248e724d0ecd17c5be700e6224097080649dfc61e47d94d.jpg",
           "status": 200,
-          "bytes": 872850,
-          "sha256": "533d47505aa4d7892e5f8308df4071438bd0fec604e9e9fddc89199fa8d1a074",
+          "bytes": 123218,
+          "sha256": "d9e66faca99538357248e724d0ecd17c5be700e6224097080649dfc61e47d94d",
           "image_decoded": {
-            "width": 3360,
-            "height": 1680
+            "width": 1344,
+            "height": 1008
           }
         },
         {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/559268c8a9e2c95711d196f09a4d9eeee90edb53a9535d05c388e9c788aa3620.jpg",
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/ec7e3a3bead649c011f4dc0447f54a476cd934547ca950a749a434050cfd2b1b.jpg",
           "status": 200,
-          "bytes": 146375,
-          "sha256": "559268c8a9e2c95711d196f09a4d9eeee90edb53a9535d05c388e9c788aa3620",
+          "bytes": 153213,
+          "sha256": "ec7e3a3bead649c011f4dc0447f54a476cd934547ca950a749a434050cfd2b1b",
           "image_decoded": {
-            "width": 900,
-            "height": 1200
+            "width": 1024,
+            "height": 1280
           }
         },
         {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/5617bb0aed1e3795d279196cb6205ce1ac28947d0f051d77432dabecf52da1dc.jpg",
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/f6f4265c9b127edf8f0cad693e3241131a3dbace762b9d200cf7ac9f78400bfa.jpg",
           "status": 200,
-          "bytes": 82427,
-          "sha256": "5617bb0aed1e3795d279196cb6205ce1ac28947d0f051d77432dabecf52da1dc",
+          "bytes": 225794,
+          "sha256": "f6f4265c9b127edf8f0cad693e3241131a3dbace762b9d200cf7ac9f78400bfa",
           "image_decoded": {
-            "width": 512,
-            "height": 512
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/5caa237ca49a420019721d16fd6b07f15c68871dd66875562f57ca8af6250bc2.jpg",
-          "status": 200,
-          "bytes": 422800,
-          "sha256": "5caa237ca49a420019721d16fd6b07f15c68871dd66875562f57ca8af6250bc2",
-          "image_decoded": {
-            "width": 1920,
-            "height": 1080
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/74ac3b01d408b23ebb6f6b164a066bc77fd29ee80bc8ab33d3cc687a7a51513a.jpg",
-          "status": 200,
-          "bytes": 889370,
-          "sha256": "74ac3b01d408b23ebb6f6b164a066bc77fd29ee80bc8ab33d3cc687a7a51513a",
-          "image_decoded": {
-            "width": 3360,
-            "height": 1680
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/751fc077140095b35e499caaef9bfbbe23f2c0feb4c050c2a413844c7db97877.jpg",
-          "status": 200,
-          "bytes": 884518,
-          "sha256": "751fc077140095b35e499caaef9bfbbe23f2c0feb4c050c2a413844c7db97877",
-          "image_decoded": {
-            "width": 3360,
-            "height": 1680
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/7a54b7c770b14d9e14d7fd9bd14fa69bbe325f5a750203f5deebec8924b29d81.jpg",
-          "status": 200,
-          "bytes": 149786,
-          "sha256": "7a54b7c770b14d9e14d7fd9bd14fa69bbe325f5a750203f5deebec8924b29d81",
-          "image_decoded": {
-            "width": 900,
-            "height": 1200
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/a327a8232bf94c8410951f29e00c2a6edcd2e77b9ea1e35e940b098247a89642.jpg",
-          "status": 200,
-          "bytes": 138471,
-          "sha256": "a327a8232bf94c8410951f29e00c2a6edcd2e77b9ea1e35e940b098247a89642",
-          "image_decoded": {
-            "width": 900,
-            "height": 1200
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/a63eba26a4dae7806cf1757e908369475a994e091f131dda79341cf50c16b67e.jpg",
-          "status": 200,
-          "bytes": 129214,
-          "sha256": "a63eba26a4dae7806cf1757e908369475a994e091f131dda79341cf50c16b67e",
-          "image_decoded": {
-            "width": 900,
-            "height": 1200
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/ce068cd5fddd273d6a640361fccbbf235ca643109b8844d1712626969b56a351.jpg",
-          "status": 200,
-          "bytes": 70608,
-          "sha256": "ce068cd5fddd273d6a640361fccbbf235ca643109b8844d1712626969b56a351",
-          "image_decoded": {
-            "width": 550,
-            "height": 700
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/e40ac752f5a2770880e330699de58868e79d6335b461da2e674be7ae54ac6f9f.jpg",
-          "status": 200,
-          "bytes": 264122,
-          "sha256": "e40ac752f5a2770880e330699de58868e79d6335b461da2e674be7ae54ac6f9f",
-          "image_decoded": {
-            "width": 1536,
-            "height": 704
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/e75dca6ec5ffed0518c1b2b2817ef272408d62973558cea8d8bf06439f548f85.jpg",
-          "status": 200,
-          "bytes": 856983,
-          "sha256": "e75dca6ec5ffed0518c1b2b2817ef272408d62973558cea8d8bf06439f548f85",
-          "image_decoded": {
-            "width": 3360,
-            "height": 1680
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/e9823e47ee8122fcf7f6797a93839b11f60dadb46661215dcdf22289af38d47a.jpg",
-          "status": 200,
-          "bytes": 927218,
-          "sha256": "e9823e47ee8122fcf7f6797a93839b11f60dadb46661215dcdf22289af38d47a",
-          "image_decoded": {
-            "width": 3360,
-            "height": 1680
+            "width": 1344,
+            "height": 1008
           }
         }
       ]
     },
-    "new_installation_packages": 0
+    "resolved_prepublication_findings": [
+      "Initial test searched a synonym absent from the source catalogue; corrected the test to use its actual output-shaft label.",
+      "Browser testing found that the shared runtime remapped an original-Site anchor to the module itself. Replaced the photo entry with a direct window.open button; repeated browser checks passed."
+    ]
   },
-  "adaptations": {
-    "source_file_exclusions": {
-      "source": [
-        "dist/arch/reference.webp",
-        "dist/arch/room.mp4",
-        "dist/arch/roomstill.jpg",
-        "dist/cores/pale.jpg",
-        "dist/cores/pale-fracture.jpg",
-        "dist/cores/slate.jpg",
-        "dist/cores/slate-fracture.jpg",
-        "dist/cores/oxide.jpg",
-        "dist/cores/oxide-fracture.jpg",
-        "dist/cores/tray-metal.jpg",
-        "dist/specimen.js"
-      ],
-      "web": [
-        "arch/reference.webp",
-        "arch/room.mp4",
-        "arch/roomstill.jpg",
-        "cores/pale.jpg",
-        "cores/pale-fracture.jpg",
-        "cores/slate.jpg",
-        "cores/slate-fracture.jpg",
-        "cores/oxide.jpg",
-        "cores/oxide-fracture.jpg",
-        "cores/tray-metal.jpg"
-      ],
-      "reason": "Original uploaded classroom video, core photograph, cropped photo textures, and the original specimen script containing six embedded photograph textures. A sanitized specimen script preserves meshes and renderer code separately."
-    },
-    "embedded_photograph_textures_removed": 6,
-    "sanitized_source_file": "sources/m164/dist/specimen.sanitized.js",
-    "public_materials": "Illustrative grain and simplified scene colors; original meshes preserved.",
-    "reference_action": "Opens the unchanged original Site URL.",
-    "asset_loading": "Resolve shared asset URLs and allow anonymous CORS image reads for canvas."
-  },
+  "adaptations": [
+    "Excluded three uploaded field photographs before source/web copy and deduplication; original Site remains the photo entry.",
+    "Preserved 25 allowed original files byte-for-byte; all 10 embedded model decals match the separate schematic assets.",
+    "Resolved dynamic plate/image paths, enabled anonymous image loading, and clarified the guide for the hosted version.",
+    "Original Sites source repository and access settings were not changed."
+  ],
   "limitations": [
-    "The saved source provides static runtime files, not a separate editable development/build project.",
-    "Models, colors and simulations are instructional approximations, not surveyed dimensions or rock identification.",
-    "Browser checks use headless Chromium with emulated 390px touch and software rendering; physical phone GPUs were not tested.",
-    "Original uploaded media, original embedded photo bytes and original browser data are excluded."
+    "The saved source contains static runtime files, not a separate editable development/build project.",
+    "Model geometry, internal assemblies and animation distances are instructional approximations; equipment specifications and operating procedures were not validated.",
+    "Headless Chromium checks include an emulated 390px touch viewport and software rendering, not physical phone GPUs.",
+    "Uploaded field photos and original browser records are excluded."
   ],
   "uncompleted": {
     "new_blockers": [],
@@ -950,6 +619,9 @@
   "notification": {
     "notify": true,
     "reason": "New tool synchronized and verified online",
+    "modules": [
+      "m165"
+    ],
     "channel": "automation result only"
   }
 }
