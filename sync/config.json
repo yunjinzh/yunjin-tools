@@ -63,6 +63,34 @@
         "assets/env-lime.jpg"
       ],
       "reason": "Original user-uploaded workshop photos/video and cropped photo textures; keep at the source Site under its existing access policy."
+    },
+    "appgprj_6b0f5257aa548191a38270eec6e1cbf8": {
+      "source": [
+        "dist/arch/reference.webp",
+        "dist/arch/room.mp4",
+        "dist/arch/roomstill.jpg",
+        "dist/cores/pale.jpg",
+        "dist/cores/pale-fracture.jpg",
+        "dist/cores/slate.jpg",
+        "dist/cores/slate-fracture.jpg",
+        "dist/cores/oxide.jpg",
+        "dist/cores/oxide-fracture.jpg",
+        "dist/cores/tray-metal.jpg",
+        "dist/specimen.js"
+      ],
+      "web": [
+        "arch/reference.webp",
+        "arch/room.mp4",
+        "arch/roomstill.jpg",
+        "cores/pale.jpg",
+        "cores/pale-fracture.jpg",
+        "cores/slate.jpg",
+        "cores/slate-fracture.jpg",
+        "cores/oxide.jpg",
+        "cores/oxide-fracture.jpg",
+        "cores/tray-metal.jpg"
+      ],
+      "reason": "Original uploaded classroom video, core photograph, cropped photo textures, and the original specimen script containing six embedded photograph textures. A sanitized specimen script preserves meshes and renderer code separately."
     }
   },
   "publish_to": "main",

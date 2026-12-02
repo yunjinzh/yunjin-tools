@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#efeee7" />
+    <title>岩序 · 数字孪生教学空间</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="emblem" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i></span
+        ><b>岩序</b><span class="brandsep"></span
+        ><span class="brandtype">数字孪生教学空间</span>
+      </div>
+      <nav>
+        <button class="navsel" data-action="home">空间漫游</button
+        ><button data-action="catalog">展品目录</button
+        ><button data-action="reference">现场对照</button>
+      </nav>
+      <div class="hdrend">
+        <button class="linebutton" data-action="map">
+          <i data-icon="map"></i><span>平面导览</span></button
+        ><button
+          class="iconbtn"
+          aria-label="全屏显示"
+          data-action="full"
+          title="全屏显示"
+        >
+          <i data-icon="full"></i>
+        </button>
+      </div>
+    </header>
+    <main
+      id="stage"
+      tabindex="0"
+      aria-label="可交互三维教室。拖动环顾，滚轮调节视野。"
+    >
+      <div id="hero"></div>
+      <canvas id="pano"></canvas><canvas id="live"></canvas
+      ><canvas id="overlay"></canvas>
+      <div id="pins"></div>
+      <div class="stationcard">
+        <div class="eyebrow">
+          <span class="dot"></span><span id="modeLabel">全景观察</span>
+        </div>
+        <h1 id="stationName">入口全景</h1>
+        <p id="stationInfo">沿窗看岩心，向前进入教学区。</p>
+      </div>
+      <div class="tools">
+        <button data-action="mode" id="modeBtn" title="在教室内连续行走">
+          <i data-icon="walk"></i><span>自由行走</span></button
+        ><button
+          data-action="pins"
+          id="tagBtn"
+          aria-pressed="true"
+          title="显示或隐藏展品热点"
+        >
+          <i data-icon="target"></i><span>热点</span></button
+        ><button
+          data-action="reset"
+          title="复位当前视角"
+          aria-label="复位当前视角"
+        >
+          <i data-icon="reset"></i>
+        </button>
+      </div>
+      <div id="toast" role="status"></div>
+      <div id="walkPad">
+        <button data-move="w" aria-label="向前行走">▲</button>
+        <div>
+          <button data-move="a" aria-label="向左行走">◀</button
+          ><button data-move="s" aria-label="向后行走">▼</button
+          ><button data-move="d" aria-label="向右行走">▶</button>
+        </div>
+      </div>
+      <div id="hint">
+        <i data-icon="drag"></i><span>拖动环顾 · 滚轮缩放 · 点击展品</span>
+      </div>
+    </main>
+    <footer>
+      <div class="foot-title">
+        <small>空间导览</small><strong id="count">01 <em>/ 06</em></strong>
+      </div>
+      <div id="stations" aria-label="空间观察点"></div>
+      <button id="tour" data-action="tour" class="tour">
+        <i data-icon="play"></i><span>自动导览</span>
+      </button>
+    </footer>
+    <div id="backdrop" hidden>
+      <section
+        id="dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dtitle"
+      >
+        <div class="dialogtop">
+          <div>
+            <div class="eyebrow" id="dkicker"></div>
+            <h2 id="dtitle"></h2>
+          </div>
+          <button id="close" class="iconbtn" aria-label="关闭窗口">
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <div id="content"></div>
+      </section>
+    </div>
+    <input
+      type="file"
+      id="classfile"
+      accept=".json,application/json"
+      hidden
+    /><input
+      type="file"
+      id="boardfile"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    />
+    <script src="engine.js"></script>
+    <script src="media-player.js"></script>
+    <script src="specimen.js"></script>
+    <script src="terrain/study.js"></script>
+    <script src="software.js"></script>
+    <script src="viewer.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

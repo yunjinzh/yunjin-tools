@@ -189,3 +189,11 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 用户上传的现场照片、视频及其照片裁片共 18 个路径持续排除；原始代码保留，公开版的实拍档案及叠合校核入口打开原站。部分环境和仪表采用简化示意材质，不代表现场读数。先运行 `python scripts/restore_assets.py m163`，再执行 `python scripts/prepare_xy4.py --source sources/m163/dist --output /tmp/xy4-web` 可重建公开适配；详见[同步说明](../sources/m163/MIGRATION-NOTES.md)。
 
 运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/xy4.mjs` 检查桌面教学操作、五个漫游观察位、答错反馈与评分保存、原站跳转、390px 手机布局及 WebGL 禁用时的软件渲染。`APP_URL` 可指定真实 Pages 入口，`OUTPUT_DIR` 指定临时报告目录；线上检查不替换资源。模型比例和内部构造为教学近似，不用于实机参数或装配尺寸核验，也未验收真实手机 GPU 性能。
+
+## 岩序 · 数字孪生教学空间（m164）
+
+第 1 版来自提交 `c2c665617901c0583d7b0a23033f523366d93b5e`，提供六处全景、连续行走、岩心近观、地质剖切、四个动态案例、课堂任务和本机教师换展。保存版只有静态运行文件，无独立开发构建工程；Three.js 许可保留。
+
+10 个上传素材文件及脚本中嵌入的六张照片纹理不进入公开仓库；原照操作链接原站，近观采用示意材质。`sources/m164/dist/specimen.sanitized.js` 为保留模型及渲染代码的脱敏副本，其他允许归档的文件保持原样。运行 `python scripts/restore_assets.py m164` 后，执行 `python scripts/prepare_strata_classroom.py --source sources/m164/dist --output /tmp/strata-classroom-web` 可重建静态适配。详见[同步说明](../sources/m164/MIGRATION-NOTES.md)。
+
+运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/strata-classroom.mjs` 检查主要教学操作、本机换展保存与实际作品包下载、390px 视口及 WebGL 禁用后的软件渲染。`APP_URL` 指定实际 Pages 根入口，`OUTPUT_DIR` 指定临时结果目录；线上不替换资源。模型与案例数据用于教学示意，未验证真实手机 GPU 性能。

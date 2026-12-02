@@ -2448,5 +2448,21 @@
     "migration": "web",
     "web": "web/m163",
     "entry": "index.html"
+  },
+  {
+    "id": "m164",
+    "name": "岩序 · 数字孪生教学空间",
+    "description": "由实拍教室改造的三维教学空间，包含岩心陈列、学生作品示范和动态应用大屏。",
+    "category": "教学与实训",
+    "original_url": "https://strata-twin-classroom.yunjinzh.chatgpt.site",
+    "original_status": "原站已保存发布版本；按同步检查范围验证",
+    "source": "sources/m164",
+    "source_project": "appgprj_6b0f5257aa548191a38270eec6e1cbf8",
+    "source_version": 1,
+    "source_commit": "c2c665617901c0583d7b0a23033f523366d93b5e",
+    "kind": "web",
+    "migration": "web",
+    "web": "web/m164",
+    "entry": "index.html"
   }
 ]
