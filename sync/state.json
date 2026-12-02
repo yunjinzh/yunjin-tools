@@ -387,12 +387,7 @@
       "version": 2
     }
   },
-  "pending_verification": {
-    "appgprj_6b101012c0e4819182c4034f8a0b9736": {
-      "module": "m166",
-      "version": 2
-    }
-  },
+  "pending_verification": {},
   "verified": {
     "appgprj_6afbcd27f570819193859b4c241e9f8c": {
       "module": "m143",
@@ -557,10 +552,10 @@
     },
     "appgprj_6b101012c0e4819182c4034f8a0b9736": {
       "module": "m166",
-      "version": 1,
-      "deployment_commit": "6862b68dcfec51929e7b9929867cd71c6c910cb7",
+      "version": 2,
+      "deployment_commit": "7a3c629b52fa23bd6fb3fdddb4d173b5e43ed0c8",
       "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/index.html",
-      "verified_at": "2026-12-02T13:07:14.137920+00:00"
+      "verified_at": "2026-12-02T14:28:02.956157+00:00"
     }
   },
   "repository_baseline_commit": "4012307ff43942fc97e8bfbd45b415431591f2cc",

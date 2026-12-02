@@ -1,16 +1,16 @@
 {
-  "completed_at": "2026-12-02T13:07:14.177748+00:00",
+  "completed_at": "2026-12-02T14:28:02.986909+00:00",
   "trigger": {
     "automation_id": "Automation_9ccf5b150eac8191a04eee37c908d561",
     "title": "工具自动同步"
   },
-  "result": "added",
-  "added": [
+  "result": "updated",
+  "added": [],
+  "updated": [
     "m166"
   ],
-  "updated": [],
   "catalogue_count": 166,
-  "summary": "新增跳蛋糕 · Cake Hop v1；Pages 部署与真实 HTTPS 验证通过。",
+  "summary": "跳蛋糕 · Cake Hop 已更新至 v2「蛋糕山大冒险」；Pages 部署与真实 HTTPS 验证通过。",
   "discovery": {
     "owned_sites": 125,
     "page_sizes": [
@@ -29,30 +29,30 @@
       "id": "m166",
       "name": "跳蛋糕 · Cake Hop",
       "source_project": "appgprj_6b101012c0e4819182c4034f8a0b9736",
-      "source_version": 1,
-      "source_commit": "468421f2e497a5041ef327ccd685f381c2bcace7",
-      "saved_version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_ddcfae4a2c048191a19a6081b56a6e9b",
+      "source_version": 2,
+      "source_commit": "855f85ae3b510144f7e858a56b0dfb9db7f04f8f",
+      "saved_version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_dcc412c70d5c8191b1569d46cb563981",
       "source_deployment": {
-        "id": "appgdep_6b10143d417c819184eb1e4e0cc79184",
+        "id": "appgdep_6b101a5d03c0819191b0a3e44dbe024b",
         "status": "succeeded",
-        "version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_ddcfae4a2c048191a19a6081b56a6e9b",
-        "updated_at": "2026-12-02T12:51:15.684934+00:00"
+        "version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_dcc412c70d5c8191b1569d46cb563981",
+        "updated_at": "2026-12-02T13:17:21.739541+00:00"
       },
       "original_url": "https://cake-hop-sugar-isles.yunjinzh.chatgpt.site",
       "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/index.html"
     }
   ],
-  "deployment_commit": "6862b68dcfec51929e7b9929867cd71c6c910cb7",
+  "deployment_commit": "7a3c629b52fa23bd6fb3fdddb4d173b5e43ed0c8",
   "entry_url": "https://yunjinzh.github.io/yunjin-tools/",
   "deployment": {
-    "id": 46887146471,
+    "id": 46901962646,
     "name": "Deploy tools to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_sha": "6862b68dcfec51929e7b9929867cd71c6c910cb7",
-    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46887146471",
-    "created_at": "2026-12-02T13:01:48Z",
-    "updated_at": "2026-12-02T13:05:16Z",
+    "head_sha": "7a3c629b52fa23bd6fb3fdddb4d173b5e43ed0c8",
+    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46901962646",
+    "created_at": "2026-12-02T14:23:11Z",
+    "updated_at": "2026-12-02T14:25:40Z",
     "event": "push",
     "run_attempt": 1
   },
@@ -66,7 +66,7 @@
       "desktop": 1
     },
     "files": 4345,
-    "bytes": 864013843
+    "bytes": 864029808
   },
   "validation": {
     "sync_regression": {
@@ -75,33 +75,38 @@
     },
     "resource_validation": {
       "passed": true,
-      "asset_records": 3407,
+      "asset_records": 3408,
       "hashes_checked": true
     },
     "source_integrity": {
-      "source_commit": "468421f2e497a5041ef327ccd685f381c2bcace7",
-      "original_files": 5,
-      "source_and_web_byte_checks": 10,
+      "source_commit": "855f85ae3b510144f7e858a56b0dfb9db7f04f8f",
+      "original_files": 6,
+      "source_and_web_byte_checks": 12,
       "game_logic_changed": false,
       "platform_config_excluded": true,
+      "storage_contract": {
+        "v1_save_reader_unchanged": true,
+        "storage_key": "cakeHopSugarIslesV1",
+        "module_namespace": "yunjin:m166:"
+      },
       "files": [
         {
           "snapshot": "sources/m166",
           "file": "dist/art.js",
-          "bytes": 10704,
-          "sha256": "92f907d08500bf145b2a75b6d47c5d2b929ffa1366aee84dca27205fc2c03122"
+          "bytes": 12234,
+          "sha256": "e4cae34790ea0885ce841efe14a27c26ccb3adfee6445b0214648b1bc8a230d2"
         },
         {
           "snapshot": "sources/m166",
           "file": "dist/game.js",
-          "bytes": 30409,
-          "sha256": "dc8297ca3f3d365bc61e118c61221c358636f47adc267b07009a99b51020b3fe"
+          "bytes": 40157,
+          "sha256": "6422479d643abc687cba849c2f852dc8d2774fccc757b0c39bdf370be8c3434c"
         },
         {
           "snapshot": "sources/m166",
           "file": "dist/index.html",
-          "bytes": 4260,
-          "sha256": "a7d02ba6adc2ea24ba1c88edce1bc60a1c72a8f49b522ea0c6120226b0e76d42"
+          "bytes": 5054,
+          "sha256": "d1a590d390b353af3e878f530ed3520dc2dd5b201881da19a034389448450645"
         },
         {
           "snapshot": "sources/m166",
@@ -111,27 +116,33 @@
         },
         {
           "snapshot": "sources/m166",
+          "file": "dist/mountain.webp",
+          "bytes": 272214,
+          "sha256": "740c3ab58f6c43f1383c8064b2e2e6618e6c351edd9537fbabc3c060d7c9fa43"
+        },
+        {
+          "snapshot": "sources/m166",
           "file": "dist/style.css",
-          "bytes": 13825,
-          "sha256": "3bf2706858661d05bc93b0e17ff3c07410f1a561d2b18aa454801c166a6a30c3"
+          "bytes": 17525,
+          "sha256": "84402336a2377a2b1942f353c9d71e8b92930dd96c575f2154da00c9fea55951"
         },
         {
           "snapshot": "web/m166",
           "file": "art.js",
-          "bytes": 10704,
-          "sha256": "92f907d08500bf145b2a75b6d47c5d2b929ffa1366aee84dca27205fc2c03122"
+          "bytes": 12234,
+          "sha256": "e4cae34790ea0885ce841efe14a27c26ccb3adfee6445b0214648b1bc8a230d2"
         },
         {
           "snapshot": "web/m166",
           "file": "game.js",
-          "bytes": 30409,
-          "sha256": "dc8297ca3f3d365bc61e118c61221c358636f47adc267b07009a99b51020b3fe"
+          "bytes": 40157,
+          "sha256": "6422479d643abc687cba849c2f852dc8d2774fccc757b0c39bdf370be8c3434c"
         },
         {
           "snapshot": "web/m166",
           "file": "index.html",
-          "bytes": 4260,
-          "sha256": "a7d02ba6adc2ea24ba1c88edce1bc60a1c72a8f49b522ea0c6120226b0e76d42"
+          "bytes": 5054,
+          "sha256": "d1a590d390b353af3e878f530ed3520dc2dd5b201881da19a034389448450645"
         },
         {
           "snapshot": "web/m166",
@@ -141,33 +152,41 @@
         },
         {
           "snapshot": "web/m166",
+          "file": "mountain.webp",
+          "bytes": 272214,
+          "sha256": "740c3ab58f6c43f1383c8064b2e2e6618e6c351edd9537fbabc3c060d7c9fa43"
+        },
+        {
+          "snapshot": "web/m166",
           "file": "style.css",
-          "bytes": 13825,
-          "sha256": "3bf2706858661d05bc93b0e17ff3c07410f1a561d2b18aa454801c166a6a30c3"
+          "bytes": 17525,
+          "sha256": "84402336a2377a2b1942f353c9d71e8b92930dd96c575f2154da00c9fea55951"
         }
       ]
     },
     "local_browser": {
       "base": "http://127.0.0.1:4173/yunjin-tools/",
       "localAssets": true,
-      "stateMutation": false,
+      "gameplayStateMutation": false,
+      "compatibilityUsesSyntheticSave": true,
       "results": [
         {
           "name": "desktop",
           "ok": true,
           "checks": [
-            "Help, audio preference, free character choice and insufficient-balance protection",
+            "Climbing help and four supply guides, audio preference, free character choice and insufficient-balance protection",
+            "Button/keyboard route choice, spring advances three assisted layers, mid-boost pause/resume, shield rescue, five-layer magnet collects both branches, rocket advances five layers and reaches next camp",
             {
-              "free_mode": "50 actual jumps; keyboard/mouse, pause/resume, switch cancellation and milestone rewards",
+              "free_mode": "Climb past 50 layers using real input and source power-ups; per-layer milestone rewards and switch cancellation",
               "milestone": {
                 "score": 50,
-                "runGold": 113,
+                "runGold": 146,
                 "runShard": 3,
-                "coins": 113,
+                "coins": 146,
                 "shards": 3
               }
             },
-            "Failure preserves rewards/best score; retry; eight-jump stage win, double reward and next-stage unlock",
+            "Failure preserves rewards/best score; retry; stage stops at exactly eight layers despite the rocket pickup, double reward and next-stage unlock",
             {
               "purchases_and_daily": "Coin and shard purchases, equipped appearance, daily reward claim, duplicate-claim prevention and reload persistence",
               "dailyTask": {
@@ -187,7 +206,17 @@
           "name": "mobile",
           "ok": true,
           "checks": [
-            "390px layout, actual touch charge/release and landing, pause/resume, character change and help"
+            "390px layout, touch route selection, actual touch charge/release and spring ascent, pause/resume, character change and help"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "v1-save-compatibility",
+          "ok": true,
+          "syntheticFixture": true,
+          "checks": [
+            "V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V2 load and save"
           ],
           "errors": [],
           "failures": []
@@ -204,9 +233,9 @@
           "http": 200,
           "errors": [],
           "failures": [],
-          "title": "跳蛋糕 · Cake Hop",
-          "textLength": 230,
-          "canvas": 15,
+          "title": "跳蛋糕 · 蛋糕山大冒险",
+          "textLength": 315,
+          "canvas": 20,
           "ok": true
         }
       ]
@@ -222,24 +251,26 @@
     "public_browser": {
       "base": "https://yunjinzh.github.io/yunjin-tools/",
       "localAssets": false,
-      "stateMutation": false,
+      "gameplayStateMutation": false,
+      "compatibilityUsesSyntheticSave": true,
       "results": [
         {
           "name": "desktop",
           "ok": true,
           "checks": [
-            "Help, audio preference, free character choice and insufficient-balance protection",
+            "Climbing help and four supply guides, audio preference, free character choice and insufficient-balance protection",
+            "Button/keyboard route choice, spring advances three assisted layers, mid-boost pause/resume, shield rescue, five-layer magnet collects both branches, rocket advances five layers and reaches next camp",
             {
-              "free_mode": "50 actual jumps; keyboard/mouse, pause/resume, switch cancellation and milestone rewards",
+              "free_mode": "Climb past 50 layers using real input and source power-ups; per-layer milestone rewards and switch cancellation",
               "milestone": {
                 "score": 50,
-                "runGold": 113,
+                "runGold": 178,
                 "runShard": 3,
-                "coins": 113,
+                "coins": 178,
                 "shards": 3
               }
             },
-            "Failure preserves rewards/best score; retry; eight-jump stage win, double reward and next-stage unlock",
+            "Failure preserves rewards/best score; retry; stage stops at exactly eight layers despite the rocket pickup, double reward and next-stage unlock",
             {
               "purchases_and_daily": "Coin and shard purchases, equipped appearance, daily reward claim, duplicate-claim prevention and reload persistence",
               "dailyTask": {
@@ -259,7 +290,17 @@
           "name": "mobile",
           "ok": true,
           "checks": [
-            "390px layout, actual touch charge/release and landing, pause/resume, character change and help"
+            "390px layout, touch route selection, actual touch charge/release and spring ascent, pause/resume, character change and help"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "v1-save-compatibility",
+          "ok": true,
+          "syntheticFixture": true,
+          "checks": [
+            "V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V2 load and save"
           ],
           "errors": [],
           "failures": []
@@ -276,9 +317,9 @@
           "http": 200,
           "errors": [],
           "failures": [],
-          "title": "跳蛋糕 · Cake Hop",
-          "textLength": 230,
-          "canvas": 15,
+          "title": "跳蛋糕 · 蛋糕山大冒险",
+          "textLength": 315,
+          "canvas": 20,
           "ok": true
         }
       ]
@@ -292,46 +333,46 @@
       ]
     },
     "real_https_resources": {
-      "deployment_sha": "6862b68dcfec51929e7b9929867cd71c6c910cb7",
+      "deployment_sha": "7a3c629b52fa23bd6fb3fdddb4d173b5e43ed0c8",
       "real_https": true,
       "local_substitution": false,
-      "verified_files": 9,
-      "verified_bytes": 294967,
-      "decoded_images": 1,
+      "verified_files": 10,
+      "verified_bytes": 583146,
+      "decoded_images": 2,
       "files": [
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/art.js",
           "status": 200,
-          "bytes": 10704,
-          "sha256": "92f907d08500bf145b2a75b6d47c5d2b929ffa1366aee84dca27205fc2c03122",
+          "bytes": 12234,
+          "sha256": "e4cae34790ea0885ce841efe14a27c26ccb3adfee6445b0214648b1bc8a230d2",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/game.js",
           "status": 200,
-          "bytes": 30535,
-          "sha256": "fdb39c3956621f4a7cb101d292c02b84c5d983b7b281fdaacde44fdcff217d6c",
+          "bytes": 40281,
+          "sha256": "118c1ddf1edb69e84fcdf78eb890623d2858cbb3c5e13f52b76ab65dd092b5a3",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/index.html",
           "status": 200,
-          "bytes": 4447,
-          "sha256": "cad104736afc34b31592ea622a05ebd62fcb2e2d06362a0e441c15be1a77a3eb",
+          "bytes": 5241,
+          "sha256": "58d28517def4e281b98310183532fd72fb9bd5d78c532baf1b3a83f5e49299ee",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/migration-config.js",
           "status": 200,
-          "bytes": 355,
-          "sha256": "d2417eb26c3d91a7d63ddc8405739aa182ce9df159ae0e50962f68ac9ae0dc2f",
+          "bytes": 511,
+          "sha256": "5727e14134b3f532f9828e7306209bd652079d2d1564330301e9db816d2bdd98",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/style.css",
           "status": 200,
-          "bytes": 13825,
-          "sha256": "3bf2706858661d05bc93b0e17ff3c07410f1a561d2b18aa454801c166a6a30c3",
+          "bytes": 17525,
+          "sha256": "84402336a2377a2b1942f353c9d71e8b92930dd96c575f2154da00c9fea55951",
           "image_decoded": null
         },
         {
@@ -344,8 +385,8 @@
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/modules.json",
           "status": 200,
-          "bytes": 109118,
-          "sha256": "12674838acf68b1e571988496db885a35d5053752e8d7ad96737f9f0bc390756",
+          "bytes": 109157,
+          "sha256": "be933b151805a88ad6f7a90809409e62b385efc0101c9e999e3941ca2274213d",
           "image_decoded": null
         },
         {
@@ -354,6 +395,16 @@
           "bytes": 5207,
           "sha256": "19c4c5ea3f45222ab8544998dffe6c188922756a41eab13b3c4bd259768665a0",
           "image_decoded": null
+        },
+        {
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/740c3ab58f6c43f1383c8064b2e2e6618e6c351edd9537fbabc3c060d7c9fa43.webp",
+          "status": 200,
+          "bytes": 272214,
+          "sha256": "740c3ab58f6c43f1383c8064b2e2e6618e6c351edd9537fbabc3c060d7c9fa43",
+          "image_decoded": {
+            "width": 1440,
+            "height": 960
+          }
         },
         {
           "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/a624c1e806257956068d94f2262c6ddd4d5c708919511d2cda28e0f8c97e0856.webp",
@@ -371,13 +422,11 @@
       "applicable": false,
       "reason": "No installer, Release asset or downloadable package introduced."
     },
-    "resolved_prepublication_findings": [
-      "Scoped the test resume selector to the open dialog because the page also has a same-named pause/resume control. No product change was required."
-    ]
+    "resolved_prepublication_findings": []
   },
   "adaptations": [
-    "Archived all five original runtime files byte-for-byte; the background image uses the existing content-hash asset store.",
-    "No game logic changes; the shared build supplies path adaptation and per-module browser storage.",
+    "Archived all six original runtime files byte-for-byte, retaining both old and new background images in the existing content-hash asset store.",
+    "No local game logic changes; the shared build supplies path adaptation and per-module browser storage. Stable m166 and the unchanged V1 save reader preserve existing progress.",
     "Excluded original platform configuration. No original Sites pushes or access changes."
   ],
   "limitations": [
@@ -486,7 +535,7 @@
   "pending_verification": {},
   "notification": {
     "notify": true,
-    "reason": "New tool synchronized and verified online",
+    "reason": "Updated tool synchronized and verified online",
     "modules": [
       "m166"
     ],
