@@ -1,5 +1,5 @@
 {
-  "completed_at": "2026-12-02T14:28:02.986909+00:00",
+  "completed_at": "2026-12-02T23:24:08.103122+00:00",
   "trigger": {
     "automation_id": "Automation_9ccf5b150eac8191a04eee37c908d561",
     "title": "工具自动同步"
@@ -10,7 +10,7 @@
     "m166"
   ],
   "catalogue_count": 166,
-  "summary": "跳蛋糕 · Cake Hop 已更新至 v2「蛋糕山大冒险」；Pages 部署与真实 HTTPS 验证通过。",
+  "summary": "跳蛋糕 · Cake Hop 已更新至 v3，改进蓄力反馈、操作布局与多标签页存档合并；Pages 部署与真实 HTTPS 验证通过。",
   "discovery": {
     "owned_sites": 125,
     "page_sizes": [
@@ -29,30 +29,33 @@
       "id": "m166",
       "name": "跳蛋糕 · Cake Hop",
       "source_project": "appgprj_6b101012c0e4819182c4034f8a0b9736",
-      "source_version": 2,
-      "source_commit": "855f85ae3b510144f7e858a56b0dfb9db7f04f8f",
-      "saved_version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_dcc412c70d5c8191b1569d46cb563981",
+      "source_version": 3,
+      "source_commit": "2b289fd02dacc0075e1255319ac5260c09c4ac77",
+      "saved_version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_dc0cc7b96b308191b885291ee8d0715c",
       "source_deployment": {
-        "id": "appgdep_6b101a5d03c0819191b0a3e44dbe024b",
+        "id": "appgdep_6b10a2a17c8c8191b14b00fe3d1bd704",
+        "project_id": "appgprj_6b101012c0e4819182c4034f8a0b9736",
+        "version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_dc0cc7b96b308191b885291ee8d0715c",
         "status": "succeeded",
-        "version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_dcc412c70d5c8191b1569d46cb563981",
-        "updated_at": "2026-12-02T13:17:21.739541+00:00"
+        "url": "https://cake-hop-sugar-isles.yunjinzh.chatgpt.site",
+        "updated_at": "2026-12-02T22:58:53.385476+00:00",
+        "failure_message": null
       },
       "original_url": "https://cake-hop-sugar-isles.yunjinzh.chatgpt.site",
       "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/index.html"
     }
   ],
-  "deployment_commit": "7a3c629b52fa23bd6fb3fdddb4d173b5e43ed0c8",
+  "deployment_commit": "b2d4582c9999afd2b7540c4f97737abec562b7cd",
   "entry_url": "https://yunjinzh.github.io/yunjin-tools/",
   "deployment": {
-    "id": 46901962646,
+    "id": 46993544071,
     "name": "Deploy tools to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_sha": "7a3c629b52fa23bd6fb3fdddb4d173b5e43ed0c8",
-    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46901962646",
-    "created_at": "2026-12-02T14:23:11Z",
-    "updated_at": "2026-12-02T14:25:40Z",
+    "head_sha": "b2d4582c9999afd2b7540c4f97737abec562b7cd",
+    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46993544071",
+    "created_at": "2026-12-02T23:19:31Z",
+    "updated_at": "2026-12-02T23:21:58Z",
     "event": "push",
     "run_attempt": 1
   },
@@ -66,7 +69,7 @@
       "desktop": 1
     },
     "files": 4345,
-    "bytes": 864029808
+    "bytes": 864051831
   },
   "validation": {
     "sync_regression": {
@@ -79,90 +82,84 @@
       "hashes_checked": true
     },
     "source_integrity": {
-      "source_commit": "855f85ae3b510144f7e858a56b0dfb9db7f04f8f",
-      "original_files": 6,
-      "source_and_web_byte_checks": 12,
-      "game_logic_changed": false,
-      "platform_config_excluded": true,
-      "storage_contract": {
-        "v1_save_reader_unchanged": true,
-        "storage_key": "cakeHopSugarIslesV1",
-        "module_namespace": "yunjin:m166:"
-      },
+      "ok": true,
+      "source_runtime_files": 6,
+      "deploy_runtime_files": 6,
       "files": [
         {
-          "snapshot": "sources/m166",
+          "kind": "source",
           "file": "dist/art.js",
           "bytes": 12234,
           "sha256": "e4cae34790ea0885ce841efe14a27c26ccb3adfee6445b0214648b1bc8a230d2"
         },
         {
-          "snapshot": "sources/m166",
+          "kind": "source",
           "file": "dist/game.js",
-          "bytes": 40157,
-          "sha256": "6422479d643abc687cba849c2f852dc8d2774fccc757b0c39bdf370be8c3434c"
+          "bytes": 52086,
+          "sha256": "7c0cc411790db903bb4bad1b120f33692221628647a4f4c6f7ea513ffe4f296f"
         },
         {
-          "snapshot": "sources/m166",
+          "kind": "source",
           "file": "dist/index.html",
-          "bytes": 5054,
-          "sha256": "d1a590d390b353af3e878f530ed3520dc2dd5b201881da19a034389448450645"
+          "bytes": 5361,
+          "sha256": "27ade87b362b23f2b3eb9c4e4a7cf4dd3c5fe9655b671635bd3d73b98a944cbf"
         },
         {
-          "snapshot": "sources/m166",
+          "kind": "source",
           "file": "dist/island.webp",
           "bytes": 116922,
           "sha256": "a624c1e806257956068d94f2262c6ddd4d5c708919511d2cda28e0f8c97e0856"
         },
         {
-          "snapshot": "sources/m166",
+          "kind": "source",
           "file": "dist/mountain.webp",
           "bytes": 272214,
           "sha256": "740c3ab58f6c43f1383c8064b2e2e6618e6c351edd9537fbabc3c060d7c9fa43"
         },
         {
-          "snapshot": "sources/m166",
+          "kind": "source",
           "file": "dist/style.css",
-          "bytes": 17525,
-          "sha256": "84402336a2377a2b1942f353c9d71e8b92930dd96c575f2154da00c9fea55951"
+          "bytes": 27209,
+          "sha256": "ea7dd0d46039d5d52b05fa78440eccb5001208ac352b51b6b1d3a9cb66594ab2"
         },
         {
-          "snapshot": "web/m166",
+          "kind": "web",
           "file": "art.js",
           "bytes": 12234,
           "sha256": "e4cae34790ea0885ce841efe14a27c26ccb3adfee6445b0214648b1bc8a230d2"
         },
         {
-          "snapshot": "web/m166",
+          "kind": "web",
           "file": "game.js",
-          "bytes": 40157,
-          "sha256": "6422479d643abc687cba849c2f852dc8d2774fccc757b0c39bdf370be8c3434c"
+          "bytes": 52159,
+          "sha256": "c77f3f4f098d756249997ac319756e5415ec589f67bc59d53b157628e5f0eb32"
         },
         {
-          "snapshot": "web/m166",
+          "kind": "web",
           "file": "index.html",
-          "bytes": 5054,
-          "sha256": "d1a590d390b353af3e878f530ed3520dc2dd5b201881da19a034389448450645"
+          "bytes": 5361,
+          "sha256": "27ade87b362b23f2b3eb9c4e4a7cf4dd3c5fe9655b671635bd3d73b98a944cbf"
         },
         {
-          "snapshot": "web/m166",
+          "kind": "web",
           "file": "island.webp",
           "bytes": 116922,
           "sha256": "a624c1e806257956068d94f2262c6ddd4d5c708919511d2cda28e0f8c97e0856"
         },
         {
-          "snapshot": "web/m166",
+          "kind": "web",
           "file": "mountain.webp",
           "bytes": 272214,
           "sha256": "740c3ab58f6c43f1383c8064b2e2e6618e6c351edd9537fbabc3c060d7c9fa43"
         },
         {
-          "snapshot": "web/m166",
+          "kind": "web",
           "file": "style.css",
-          "bytes": 17525,
-          "sha256": "84402336a2377a2b1942f353c9d71e8b92930dd96c575f2154da00c9fea55951"
+          "bytes": 27209,
+          "sha256": "ea7dd0d46039d5d52b05fa78440eccb5001208ac352b51b6b1d3a9cb66594ab2"
         }
-      ]
+      ],
+      "adaptation": "Only the storage-event key check is adapted for the m166 namespace; source bytes remain unchanged."
     },
     "local_browser": {
       "base": "http://127.0.0.1:4173/yunjin-tools/",
@@ -180,9 +177,9 @@
               "free_mode": "Climb past 50 layers using real input and source power-ups; per-layer milestone rewards and switch cancellation",
               "milestone": {
                 "score": 50,
-                "runGold": 146,
+                "runGold": 169,
                 "runShard": 3,
-                "coins": 146,
+                "coins": 169,
                 "shards": 3
               }
             },
@@ -190,13 +187,13 @@
             {
               "purchases_and_daily": "Coin and shard purchases, equipped appearance, daily reward claim, duplicate-claim prevention and reload persistence",
               "dailyTask": {
-                "type": "center",
-                "name": "奶油靶心",
-                "detail": "在同一局中获得 6 次中心落点。普通落点也可以继续。",
-                "goal": 6,
-                "date": "2026-12-02"
+                "type": "streak",
+                "name": "一口气跳完",
+                "detail": "连续跳过 20 个蛋糕，中途不能掉落。",
+                "goal": 20,
+                "date": "2026-12-03"
               },
-              "hops": 6
+              "hops": 12
             }
           ],
           "errors": [],
@@ -216,7 +213,95 @@
           "ok": true,
           "syntheticFixture": true,
           "checks": [
-            "V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V2 load and save"
+            "V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V3 load and save"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "v3-controls",
+          "ok": true,
+          "checks": [
+            "Short tap cancels jump; charge falls back into safe range with accessible feedback; pause/restart cancellation; nested guide back navigation; focused button keyboard activation; fullscreen round trip"
+          ],
+          "layouts": [
+            {
+              "viewport": {
+                "width": 320,
+                "height": 640
+              },
+              "overflow": false,
+              "action": {
+                "width": 106,
+                "height": 52
+              },
+              "route": {
+                "width": 0,
+                "height": 0
+              },
+              "scene": 338
+            },
+            {
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "overflow": false,
+              "action": {
+                "width": 127.265625,
+                "height": 52
+              },
+              "route": {
+                "width": 0,
+                "height": 0
+              },
+              "scene": 480
+            },
+            {
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "overflow": false,
+              "action": {
+                "width": 172.546875,
+                "height": 46
+              },
+              "route": {
+                "width": 0,
+                "height": 0
+              },
+              "scene": 275
+            }
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "multitab-web-locks",
+          "ok": true,
+          "syntheticFixture": true,
+          "checks": [
+            "Live preference and wallet events across tabs; simultaneous purchase charges once; insufficient funds rejected; appearance updates; old reward claimed once; preferences preserve wallet and unlocks; reload persistence"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "multitab-indexeddb-fallback",
+          "ok": true,
+          "syntheticFixture": true,
+          "checks": [
+            "Live preference and wallet events across tabs; simultaneous purchase charges once; insufficient funds rejected; appearance updates; old reward claimed once; preferences preserve wallet and unlocks; reload persistence"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "blocked-storage",
+          "ok": true,
+          "checks": [
+            "Storage denial warns once and keeps in-session rewards while allowing play; reload starts with defaults"
           ],
           "errors": [],
           "failures": []
@@ -234,7 +319,7 @@
           "errors": [],
           "failures": [],
           "title": "跳蛋糕 · 蛋糕山大冒险",
-          "textLength": 315,
+          "textLength": 300,
           "canvas": 20,
           "ok": true
         }
@@ -263,10 +348,10 @@
             {
               "free_mode": "Climb past 50 layers using real input and source power-ups; per-layer milestone rewards and switch cancellation",
               "milestone": {
-                "score": 50,
-                "runGold": 178,
+                "score": 51,
+                "runGold": 139,
                 "runShard": 3,
-                "coins": 178,
+                "coins": 139,
                 "shards": 3
               }
             },
@@ -274,13 +359,13 @@
             {
               "purchases_and_daily": "Coin and shard purchases, equipped appearance, daily reward claim, duplicate-claim prevention and reload persistence",
               "dailyTask": {
-                "type": "center",
-                "name": "奶油靶心",
-                "detail": "在同一局中获得 6 次中心落点。普通落点也可以继续。",
-                "goal": 6,
-                "date": "2026-12-02"
+                "type": "streak",
+                "name": "一口气跳完",
+                "detail": "连续跳过 20 个蛋糕，中途不能掉落。",
+                "goal": 20,
+                "date": "2026-12-03"
               },
-              "hops": 6
+              "hops": 12
             }
           ],
           "errors": [],
@@ -300,7 +385,95 @@
           "ok": true,
           "syntheticFixture": true,
           "checks": [
-            "V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V2 load and save"
+            "V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V3 load and save"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "v3-controls",
+          "ok": true,
+          "checks": [
+            "Short tap cancels jump; charge falls back into safe range with accessible feedback; pause/restart cancellation; nested guide back navigation; focused button keyboard activation; fullscreen round trip"
+          ],
+          "layouts": [
+            {
+              "viewport": {
+                "width": 320,
+                "height": 640
+              },
+              "overflow": false,
+              "action": {
+                "width": 106,
+                "height": 52
+              },
+              "route": {
+                "width": 0,
+                "height": 0
+              },
+              "scene": 338
+            },
+            {
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "overflow": false,
+              "action": {
+                "width": 127.265625,
+                "height": 52
+              },
+              "route": {
+                "width": 0,
+                "height": 0
+              },
+              "scene": 480
+            },
+            {
+              "viewport": {
+                "width": 844,
+                "height": 390
+              },
+              "overflow": false,
+              "action": {
+                "width": 172.546875,
+                "height": 46
+              },
+              "route": {
+                "width": 0,
+                "height": 0
+              },
+              "scene": 275
+            }
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "multitab-web-locks",
+          "ok": true,
+          "syntheticFixture": true,
+          "checks": [
+            "Live preference and wallet events across tabs; simultaneous purchase charges once; insufficient funds rejected; appearance updates; old reward claimed once; preferences preserve wallet and unlocks; reload persistence"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "multitab-indexeddb-fallback",
+          "ok": true,
+          "syntheticFixture": true,
+          "checks": [
+            "Live preference and wallet events across tabs; simultaneous purchase charges once; insufficient funds rejected; appearance updates; old reward claimed once; preferences preserve wallet and unlocks; reload persistence"
+          ],
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "blocked-storage",
+          "ok": true,
+          "checks": [
+            "Storage denial warns once and keeps in-session rewards while allowing play; reload starts with defaults"
           ],
           "errors": [],
           "failures": []
@@ -318,7 +491,7 @@
           "errors": [],
           "failures": [],
           "title": "跳蛋糕 · 蛋糕山大冒险",
-          "textLength": 315,
+          "textLength": 300,
           "canvas": 20,
           "ok": true
         }
@@ -333,11 +506,11 @@
       ]
     },
     "real_https_resources": {
-      "deployment_sha": "7a3c629b52fa23bd6fb3fdddb4d173b5e43ed0c8",
+      "deployment_sha": "b2d4582c9999afd2b7540c4f97737abec562b7cd",
       "real_https": true,
       "local_substitution": false,
       "verified_files": 10,
-      "verified_bytes": 583146,
+      "verified_bytes": 605169,
       "decoded_images": 2,
       "files": [
         {
@@ -350,15 +523,15 @@
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/game.js",
           "status": 200,
-          "bytes": 40281,
-          "sha256": "118c1ddf1edb69e84fcdf78eb890623d2858cbb3c5e13f52b76ab65dd092b5a3",
+          "bytes": 52283,
+          "sha256": "f033e0e4f53bd635f99c5d2fe887be526b4c968f9682c50c27b75a382d8698a9",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/index.html",
           "status": 200,
-          "bytes": 5241,
-          "sha256": "58d28517def4e281b98310183532fd72fb9bd5d78c532baf1b3a83f5e49299ee",
+          "bytes": 5548,
+          "sha256": "e2b91ec16e9f1fae21237f13e549b33083fd351bcc0ea3cd0d070ca7f44b1028",
           "image_decoded": null
         },
         {
@@ -371,8 +544,8 @@
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/style.css",
           "status": 200,
-          "bytes": 17525,
-          "sha256": "84402336a2377a2b1942f353c9d71e8b92930dd96c575f2154da00c9fea55951",
+          "bytes": 27209,
+          "sha256": "ea7dd0d46039d5d52b05fa78440eccb5001208ac352b51b6b1d3a9cb66594ab2",
           "image_decoded": null
         },
         {
@@ -385,8 +558,8 @@
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/modules.json",
           "status": 200,
-          "bytes": 109157,
-          "sha256": "be933b151805a88ad6f7a90809409e62b385efc0101c9e999e3941ca2274213d",
+          "bytes": 109187,
+          "sha256": "f2a77b72510e8ad18198e155558267f69eb1ec6767cd53b4868c9f16c9e65203",
           "image_decoded": null
         },
         {
@@ -422,16 +595,26 @@
       "applicable": false,
       "reason": "No installer, Release asset or downloadable package introduced."
     },
-    "resolved_prepublication_findings": []
+    "resolved_prepublication_findings": [
+      {
+        "issue": "The shared Pages namespace prevents the upstream storage-event listener from observing another tab’s writes.",
+        "before": {
+          "stored": false,
+          "otherTabView": true,
+          "expected": false
+        },
+        "fix": "Adapted only the event-key comparison in the deployment copy; verified live cross-tab updates, single-charge purchases and single-claim rewards with Web Locks and IndexedDB fallback."
+      }
+    ]
   },
   "adaptations": [
-    "Archived all six original runtime files byte-for-byte, retaining both old and new background images in the existing content-hash asset store.",
-    "No local game logic changes; the shared build supplies path adaptation and per-module browser storage. Stable m166 and the unchanged V1 save reader preserve existing progress.",
+    "Archived all six original runtime files byte-for-byte, retaining both background images in the existing content-hash asset store.",
+    "Adapted only the storage-event key comparison for the shared m166 namespace; the shared build supplies path adaptation and browser storage isolation. Stable m166 and the unchanged V1 save reader preserve existing progress.",
     "Excluded original platform configuration. No original Sites pushes or access changes."
   ],
   "limitations": [
     "The saved commit contains static runtime files without a separate development/build project.",
-    "The 390px touch check uses emulated Chromium, not physical devices.",
+    "The 320px, 390px and landscape checks use emulated Chromium, not physical devices.",
     "Daily tasks follow the device date; this run checks the current task, not every calendar date or every later stage.",
     "Original browser save data was not imported."
   ],
