@@ -1,22 +1,22 @@
 {
-  "completed_at": "2026-12-02T03:04:00.430382+00:00",
+  "completed_at": "2026-12-02T13:07:14.177748+00:00",
   "trigger": {
     "automation_id": "Automation_9ccf5b150eac8191a04eee37c908d561",
     "title": "工具自动同步"
   },
   "result": "added",
   "added": [
-    "m165"
+    "m166"
   ],
   "updated": [],
-  "catalogue_count": 165,
-  "summary": "新增盘古 SDL-A1/100 · 钻机交互学习手册 v1；Pages 部署与真实 HTTPS 验证通过。",
+  "catalogue_count": 166,
+  "summary": "新增跳蛋糕 · Cake Hop v1；Pages 部署与真实 HTTPS 验证通过。",
   "discovery": {
-    "owned_sites": 124,
+    "owned_sites": 125,
     "page_sizes": [
       50,
       50,
-      24
+      25
     ],
     "pagination_complete": true,
     "drafts_skipped": 5,
@@ -26,49 +26,47 @@
   },
   "modules": [
     {
-      "id": "m165",
-      "name": "盘古 SDL-A1/100 · 钻机交互学习手册",
-      "source_project": "appgprj_6b0f7cdda5648191820aaf14401b84da",
+      "id": "m166",
+      "name": "跳蛋糕 · Cake Hop",
+      "source_project": "appgprj_6b101012c0e4819182c4034f8a0b9736",
       "source_version": 1,
-      "source_commit": "c17aa5c53842702ca422d49e856873faffe53aad",
-      "saved_version_id": "appgprj_6b0f7cdda5648191820aaf14401b84da~appgver_9d0802a383dc8191b0fa1fb3fa250048",
+      "source_commit": "468421f2e497a5041ef327ccd685f381c2bcace7",
+      "saved_version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_ddcfae4a2c048191a19a6081b56a6e9b",
       "source_deployment": {
-        "id": "appgdep_6b0f82560cb08191a475424b493fe0a5",
+        "id": "appgdep_6b10143d417c819184eb1e4e0cc79184",
         "status": "succeeded",
-        "version_id": "appgprj_6b0f7cdda5648191820aaf14401b84da~appgver_9d0802a383dc8191b0fa1fb3fa250048",
-        "url": "https://pangu-drill-atlas.yunjinzh.chatgpt.site",
-        "type": "publish",
-        "updated_at": "2026-12-02T02:28:52.015593+00:00",
-        "failure_message": null
+        "version_id": "appgprj_6b101012c0e4819182c4034f8a0b9736~appgver_ddcfae4a2c048191a19a6081b56a6e9b",
+        "updated_at": "2026-12-02T12:51:15.684934+00:00"
       },
-      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/index.html"
+      "original_url": "https://cake-hop-sugar-isles.yunjinzh.chatgpt.site",
+      "entry_url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/index.html"
     }
   ],
-  "deployment_commit": "5f3b896ba47d0a4c8e50dfab05a9833e719642b9",
+  "deployment_commit": "6862b68dcfec51929e7b9929867cd71c6c910cb7",
   "entry_url": "https://yunjinzh.github.io/yunjin-tools/",
   "deployment": {
-    "id": 46799143118,
+    "id": 46887146471,
     "name": "Deploy tools to GitHub Pages",
     "status": "completed",
     "conclusion": "success",
-    "head_sha": "5f3b896ba47d0a4c8e50dfab05a9833e719642b9",
-    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46799143118",
-    "created_at": "2026-12-02T02:59:00Z",
-    "updated_at": "2026-12-02T03:01:47Z",
+    "head_sha": "6862b68dcfec51929e7b9929867cd71c6c910cb7",
+    "html_url": "https://github.com/yunjinzh/yunjin-tools/actions/runs/46887146471",
+    "created_at": "2026-12-02T13:01:48Z",
+    "updated_at": "2026-12-02T13:05:16Z",
     "event": "push",
     "run_attempt": 1
   },
   "build": {
-    "catalogue": 165,
+    "catalogue": 166,
     "kinds": {
-      "web": 128,
+      "web": 129,
       "server": 16,
       "missing": 19,
       "extension": 1,
       "desktop": 1
     },
-    "files": 4340,
-    "bytes": 863953378
+    "files": 4345,
+    "bytes": 864013843
   },
   "validation": {
     "sync_regression": {
@@ -77,68 +75,122 @@
     },
     "resource_validation": {
       "passed": true,
-      "asset_records": 3406,
+      "asset_records": 3407,
       "hashes_checked": true
     },
-    "source_integrity_and_rebuild": {
-      "source_commit": "c17aa5c53842702ca422d49e856873faffe53aad",
-      "source_exact_files": 25,
-      "source_checkout_clean": true,
-      "excluded_paths": [
-        ".openai/hosting.json",
-        "dist/photos/ref1.jpg",
-        "dist/photos/ref2.jpg",
-        "dist/photos/ref3.jpg"
-      ],
-      "excluded_media_hashes_absent": true,
-      "embedded_decals_verified": 10,
-      "rebuilt_web_exact_files": 25
+    "source_integrity": {
+      "source_commit": "468421f2e497a5041ef327ccd685f381c2bcace7",
+      "original_files": 5,
+      "source_and_web_byte_checks": 10,
+      "game_logic_changed": false,
+      "platform_config_excluded": true,
+      "files": [
+        {
+          "snapshot": "sources/m166",
+          "file": "dist/art.js",
+          "bytes": 10704,
+          "sha256": "92f907d08500bf145b2a75b6d47c5d2b929ffa1366aee84dca27205fc2c03122"
+        },
+        {
+          "snapshot": "sources/m166",
+          "file": "dist/game.js",
+          "bytes": 30409,
+          "sha256": "dc8297ca3f3d365bc61e118c61221c358636f47adc267b07009a99b51020b3fe"
+        },
+        {
+          "snapshot": "sources/m166",
+          "file": "dist/index.html",
+          "bytes": 4260,
+          "sha256": "a7d02ba6adc2ea24ba1c88edce1bc60a1c72a8f49b522ea0c6120226b0e76d42"
+        },
+        {
+          "snapshot": "sources/m166",
+          "file": "dist/island.webp",
+          "bytes": 116922,
+          "sha256": "a624c1e806257956068d94f2262c6ddd4d5c708919511d2cda28e0f8c97e0856"
+        },
+        {
+          "snapshot": "sources/m166",
+          "file": "dist/style.css",
+          "bytes": 13825,
+          "sha256": "3bf2706858661d05bc93b0e17ff3c07410f1a561d2b18aa454801c166a6a30c3"
+        },
+        {
+          "snapshot": "web/m166",
+          "file": "art.js",
+          "bytes": 10704,
+          "sha256": "92f907d08500bf145b2a75b6d47c5d2b929ffa1366aee84dca27205fc2c03122"
+        },
+        {
+          "snapshot": "web/m166",
+          "file": "game.js",
+          "bytes": 30409,
+          "sha256": "dc8297ca3f3d365bc61e118c61221c358636f47adc267b07009a99b51020b3fe"
+        },
+        {
+          "snapshot": "web/m166",
+          "file": "index.html",
+          "bytes": 4260,
+          "sha256": "a7d02ba6adc2ea24ba1c88edce1bc60a1c72a8f49b522ea0c6120226b0e76d42"
+        },
+        {
+          "snapshot": "web/m166",
+          "file": "island.webp",
+          "bytes": 116922,
+          "sha256": "a624c1e806257956068d94f2262c6ddd4d5c708919511d2cda28e0f8c97e0856"
+        },
+        {
+          "snapshot": "web/m166",
+          "file": "style.css",
+          "bytes": 13825,
+          "sha256": "3bf2706858661d05bc93b0e17ff3c07410f1a561d2b18aa454801c166a6a30c3"
+        }
+      ]
     },
     "local_browser": {
       "base": "http://127.0.0.1:4173/yunjin-tools/",
       "localAssets": true,
+      "stateMutation": false,
       "results": [
         {
-          "kind": "desktop",
+          "name": "desktop",
           "ok": true,
           "checks": [
-            "real model rendering, camera rotation, view selection and zoom",
-            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
-            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
-            "six-question quiz, incorrect/correct feedback, score and reload persistence",
-            "all six rendered plates load, enlargement works and photo link opens original Site"
+            "Help, audio preference, free character choice and insufficient-balance protection",
+            {
+              "free_mode": "50 actual jumps; keyboard/mouse, pause/resume, switch cancellation and milestone rewards",
+              "milestone": {
+                "score": 50,
+                "runGold": 113,
+                "runShard": 3,
+                "coins": 113,
+                "shards": 3
+              }
+            },
+            "Failure preserves rewards/best score; retry; eight-jump stage win, double reward and next-stage unlock",
+            {
+              "purchases_and_daily": "Coin and shard purchases, equipped appearance, daily reward claim, duplicate-claim prevention and reload persistence",
+              "dailyTask": {
+                "type": "center",
+                "name": "奶油靶心",
+                "detail": "在同一局中获得 6 次中心落点。普通落点也可以继续。",
+                "goal": 6,
+                "date": "2026-12-02"
+              },
+              "hops": 6
+            }
           ],
           "errors": [],
-          "failures": [],
-          "excludedRequests": []
+          "failures": []
         },
         {
-          "kind": "mobile",
+          "name": "mobile",
           "ok": true,
           "checks": [
-            "real model rendering, camera rotation, view selection and zoom",
-            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
-            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
-            "six-question quiz, incorrect/correct feedback, score and reload persistence",
-            "all six rendered plates load, enlargement works and photo link opens original Site"
+            "390px layout, actual touch charge/release and landing, pause/resume, character change and help"
           ],
           "errors": [],
-          "failures": [],
-          "excludedRequests": []
-        },
-        {
-          "kind": "software",
-          "ok": true,
-          "checks": [
-            "real model rendering, camera rotation, view selection and zoom",
-            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
-            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
-            "six-question quiz, incorrect/correct feedback, score and reload persistence",
-            "all six rendered plates load, enlargement works and photo link opens original Site"
-          ],
-          "errors": [],
-          "failures": [],
-          "excludedRequests": []
+          "failures": []
         }
       ]
     },
@@ -147,14 +199,14 @@
       "localAssets": true,
       "outcomes": [
         {
-          "id": "m165",
-          "name": "盘古 SDL-A1/100 · 钻机交互学习手册",
+          "id": "m166",
+          "name": "跳蛋糕 · Cake Hop",
           "http": 200,
           "errors": [],
           "failures": [],
-          "title": "盘古 SDL-A1/100 · 三维设备学习手册",
-          "textLength": 432,
-          "canvas": 1,
+          "title": "跳蛋糕 · Cake Hop",
+          "textLength": 230,
+          "canvas": 15,
           "ok": true
         }
       ]
@@ -162,7 +214,7 @@
     "local_catalogue_flows": {
       "ok": true,
       "checks": [
-        "Portal: 165 entries, search, empty state, category and availability filters, 390px viewport",
+        "Portal: 166 entries, search, empty state, category and availability filters, 390px viewport",
         "Module storage isolation: get, set and clear",
         "PDF reader: built-in sample action completes without a visible import/load error"
       ]
@@ -170,48 +222,47 @@
     "public_browser": {
       "base": "https://yunjinzh.github.io/yunjin-tools/",
       "localAssets": false,
+      "stateMutation": false,
       "results": [
         {
-          "kind": "desktop",
+          "name": "desktop",
           "ok": true,
           "checks": [
-            "real model rendering, camera rotation, view selection and zoom",
-            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
-            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
-            "six-question quiz, incorrect/correct feedback, score and reload persistence",
-            "all six rendered plates load, enlargement works and photo link opens original Site"
+            "Help, audio preference, free character choice and insufficient-balance protection",
+            {
+              "free_mode": "50 actual jumps; keyboard/mouse, pause/resume, switch cancellation and milestone rewards",
+              "milestone": {
+                "score": 50,
+                "runGold": 113,
+                "runShard": 3,
+                "coins": 113,
+                "shards": 3
+              }
+            },
+            "Failure preserves rewards/best score; retry; eight-jump stage win, double reward and next-stage unlock",
+            {
+              "purchases_and_daily": "Coin and shard purchases, equipped appearance, daily reward claim, duplicate-claim prevention and reload persistence",
+              "dailyTask": {
+                "type": "center",
+                "name": "奶油靶心",
+                "detail": "在同一局中获得 6 次中心落点。普通落点也可以继续。",
+                "goal": 6,
+                "date": "2026-12-02"
+              },
+              "hops": 6
+            }
           ],
           "errors": [],
-          "failures": [],
-          "excludedRequests": []
+          "failures": []
         },
         {
-          "kind": "mobile",
+          "name": "mobile",
           "ok": true,
           "checks": [
-            "real model rendering, camera rotation, view selection and zoom",
-            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
-            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
-            "six-question quiz, incorrect/correct feedback, score and reload persistence",
-            "all six rendered plates load, enlargement works and photo link opens original Site"
+            "390px layout, actual touch charge/release and landing, pause/resume, character change and help"
           ],
           "errors": [],
-          "failures": [],
-          "excludedRequests": []
-        },
-        {
-          "kind": "software",
-          "ok": true,
-          "checks": [
-            "real model rendering, camera rotation, view selection and zoom",
-            "part search, assembly/part visibility, explosion, three-axis section controls and NQ kit",
-            "all four motion lessons change component poses; NQ window/follow, playback speed and pause",
-            "six-question quiz, incorrect/correct feedback, score and reload persistence",
-            "all six rendered plates load, enlargement works and photo link opens original Site"
-          ],
-          "errors": [],
-          "failures": [],
-          "excludedRequests": []
+          "failures": []
         }
       ]
     },
@@ -220,14 +271,14 @@
       "localAssets": false,
       "outcomes": [
         {
-          "id": "m165",
-          "name": "盘古 SDL-A1/100 · 钻机交互学习手册",
+          "id": "m166",
+          "name": "跳蛋糕 · Cake Hop",
           "http": 200,
           "errors": [],
           "failures": [],
-          "title": "盘古 SDL-A1/100 · 三维设备学习手册",
-          "textLength": 432,
-          "canvas": 1,
+          "title": "跳蛋糕 · Cake Hop",
+          "textLength": 230,
+          "canvas": 15,
           "ok": true
         }
       ]
@@ -235,201 +286,66 @@
     "public_catalogue_flows": {
       "ok": true,
       "checks": [
-        "Portal: 165 entries, search, empty state, category and availability filters, 390px viewport",
+        "Portal: 166 entries, search, empty state, category and availability filters, 390px viewport",
         "Module storage isolation: get, set and clear",
         "PDF reader: built-in sample action completes without a visible import/load error"
       ]
     },
     "real_https_resources": {
-      "deployment_sha": "5f3b896ba47d0a4c8e50dfab05a9833e719642b9",
+      "deployment_sha": "6862b68dcfec51929e7b9929867cd71c6c910cb7",
       "real_https": true,
       "local_substitution": false,
-      "verified_files": 29,
-      "verified_bytes": 3510636,
-      "decoded_images": 16,
+      "verified_files": 9,
+      "verified_bytes": 294967,
+      "decoded_images": 1,
       "files": [
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/app.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/art.js",
           "status": 200,
-          "bytes": 32768,
-          "sha256": "7984b8a29f1eb0439c96f5dec6ed8e2a1a3b0bfb72d73be9d984eb9cc4d945e4",
+          "bytes": 10704,
+          "sha256": "92f907d08500bf145b2a75b6d47c5d2b929ffa1366aee84dca27205fc2c03122",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/cabWarning.png",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/game.js",
           "status": 200,
-          "bytes": 2669,
-          "sha256": "96417b9c54ba22e0db215e6b1691035759f79856bd31b2733c15b2bdb27521fb",
-          "image_decoded": {
-            "width": 96,
-            "height": 96
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/caution.png",
-          "status": 200,
-          "bytes": 5345,
-          "sha256": "98b88f50e0b9f907b8fa158d0762bd8cf4f8f4abb525ee0d45a94c81355d7c56",
-          "image_decoded": {
-            "width": 284,
-            "height": 600
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/digital.png",
-          "status": 200,
-          "bytes": 11272,
-          "sha256": "55772a98393bf3fcdf8f6c3a44806ce9de84c9d764f8b8592b9166d59fb6167e",
-          "image_decoded": {
-            "width": 142,
-            "height": 91
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/head-oil-ports.png",
-          "status": 200,
-          "bytes": 2114,
-          "sha256": "32dfa06059d5255723a7c5fe6fb9f4c5e58348bebc493e27648188098e94216a",
-          "image_decoded": {
-            "width": 160,
-            "height": 48
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/helmet.png",
-          "status": 200,
-          "bytes": 9452,
-          "sha256": "86e4059234ede23a9726cbf63df5e601a522e704dfcd0fc87e1e38d51b11ca50",
-          "image_decoded": {
-            "width": 320,
-            "height": 320
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/rig-code.png",
-          "status": 200,
-          "bytes": 17029,
-          "sha256": "d90450d45fd0591590bac1744df2cc22ea8ce151e15d2f95805c963d85f3806f",
-          "image_decoded": {
-            "width": 168,
-            "height": 1154
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/rongtan-brand.png",
-          "status": 200,
-          "bytes": 37336,
-          "sha256": "bf78bd8d6787668de4ff909828f03720b649096500bccb566e1985312cb2b2d7",
-          "image_decoded": {
-            "width": 222,
-            "height": 1170
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/rongtan.png",
-          "status": 200,
-          "bytes": 13007,
-          "sha256": "cfc87d8e3f599431e8404b4ba57323795023d0bd2cd4d7f7298b2eb301013134",
-          "image_decoded": {
-            "width": 145,
-            "height": 105
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/spt.png",
-          "status": 200,
-          "bytes": 42175,
-          "sha256": "b148077a53f1f380a36b5814e76ff4ce559461ee1437d0524e00cec6509bb6f3",
-          "image_decoded": {
-            "width": 250,
-            "height": 675
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/assets/type.png",
-          "status": 200,
-          "bytes": 7406,
-          "sha256": "61bb2f327a8c05193ab48ddd1c7cf2dec8778b604d708d08ed9ab5b23222cbb1",
-          "image_decoded": {
-            "width": 170,
-            "height": 30
-          }
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/catalog.json",
-          "status": 200,
-          "bytes": 29146,
-          "sha256": "d18c0cf35888be95ba623d7f44b2f4664a503a5ce668e4bd10468e1d14544439",
+          "bytes": 30535,
+          "sha256": "fdb39c3956621f4a7cb101d292c02b84c5d983b7b281fdaacde44fdcff217d6c",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/index.html",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/index.html",
           "status": 200,
-          "bytes": 2984,
-          "sha256": "f9d45ebde425a09e5ffc3b1501e312fec98d8ba2afe37e046097b2200f5c3930",
+          "bytes": 4447,
+          "sha256": "cad104736afc34b31592ea622a05ebd62fcb2e2d06362a0e441c15be1a77a3eb",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/inflate.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/migration-config.js",
           "status": 200,
-          "bytes": 4361,
-          "sha256": "f757c6147def4036fbcef379cf389126d0956d0ee018692fb0f0e0416ad0f70d",
+          "bytes": 355,
+          "sha256": "d2417eb26c3d91a7d63ddc8405739aa182ce9df159ae0e50962f68ac9ae0dc2f",
           "image_decoded": null
         },
         {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/migration-config.js",
+          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m166/style.css",
           "status": 200,
-          "bytes": 1440,
-          "sha256": "234215e688cac8696ba904504f812477a012e750a21f10d5208f3269c0b50193",
-          "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/moves.json",
-          "status": 200,
-          "bytes": 1330,
-          "sha256": "ecb6ebd0a894c4784798b7e4ad5fd46e2ff851f7740c3d5698da7918c44adb53",
-          "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/references.json",
-          "status": 200,
-          "bytes": 5968,
-          "sha256": "b44cc895483d05d67472eff8bbbaa2714375b3a6436cd73ad9e63e1ce41f6aba",
-          "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/rig.bin.gz",
-          "status": 200,
-          "bytes": 1636490,
-          "sha256": "cc2824904ced569c557e79dd9e2f988e29c049113cb8c89ab627ead55ccff498",
-          "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/style.css",
-          "status": 200,
-          "bytes": 12389,
-          "sha256": "670a1e12c5df868be7f680c8b651c169b422e7c4c9de2e5f7e71090394517001",
-          "image_decoded": null
-        },
-        {
-          "url": "https://yunjinzh.github.io/yunjin-tools/apps/m165/viewer.js",
-          "status": 200,
-          "bytes": 527090,
-          "sha256": "3ce99de05949252114ffa290c5840df1bfe1f335a2ba01c2c8d653245244729c",
+          "bytes": 13825,
+          "sha256": "3bf2706858661d05bc93b0e17ff3c07410f1a561d2b18aa454801c166a6a30c3",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/index.html",
           "status": 200,
           "bytes": 3854,
-          "sha256": "b24ff0ec1f7c5eae7978a03c8bfe60168cc196f2292ac20c1914743ce3cf3af6",
+          "sha256": "686548003748e6b9253d78a662090d70df077966ef156381f3baf07b4301a766",
           "image_decoded": null
         },
         {
           "url": "https://yunjinzh.github.io/yunjin-tools/modules.json",
           "status": 200,
-          "bytes": 108519,
-          "sha256": "4b284ae12f5e130509b8d0d715a8be308e721d4c07d20330323047eba6dc530b",
+          "bytes": 109118,
+          "sha256": "12674838acf68b1e571988496db885a35d5053752e8d7ad96737f9f0bc390756",
           "image_decoded": null
         },
         {
@@ -440,83 +356,35 @@
           "image_decoded": null
         },
         {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/47b313deadcc506c0220ad9717abc0a52f42ad06d60d0b94628e9244e16774f3.jpg",
+          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/a624c1e806257956068d94f2262c6ddd4d5c708919511d2cda28e0f8c97e0856.webp",
           "status": 200,
-          "bytes": 197363,
-          "sha256": "47b313deadcc506c0220ad9717abc0a52f42ad06d60d0b94628e9244e16774f3",
+          "bytes": 116922,
+          "sha256": "a624c1e806257956068d94f2262c6ddd4d5c708919511d2cda28e0f8c97e0856",
           "image_decoded": {
-            "width": 1344,
-            "height": 1008
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/6c51ee8503affb767c6f90936b645a5fdd56a0d088450d067f75fd5e239df0a3.jpg",
-          "status": 200,
-          "bytes": 95748,
-          "sha256": "6c51ee8503affb767c6f90936b645a5fdd56a0d088450d067f75fd5e239df0a3",
-          "image_decoded": {
-            "width": 1344,
-            "height": 1008
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/bd627fa4caa0a4c771e76189962db7aa94b15c3e3fedfdd7c755571e2f97105a.jpg",
-          "status": 200,
-          "bytes": 195949,
-          "sha256": "bd627fa4caa0a4c771e76189962db7aa94b15c3e3fedfdd7c755571e2f97105a",
-          "image_decoded": {
-            "width": 1140,
-            "height": 1425
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/d9e66faca99538357248e724d0ecd17c5be700e6224097080649dfc61e47d94d.jpg",
-          "status": 200,
-          "bytes": 123218,
-          "sha256": "d9e66faca99538357248e724d0ecd17c5be700e6224097080649dfc61e47d94d",
-          "image_decoded": {
-            "width": 1344,
-            "height": 1008
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/ec7e3a3bead649c011f4dc0447f54a476cd934547ca950a749a434050cfd2b1b.jpg",
-          "status": 200,
-          "bytes": 153213,
-          "sha256": "ec7e3a3bead649c011f4dc0447f54a476cd934547ca950a749a434050cfd2b1b",
-          "image_decoded": {
-            "width": 1024,
-            "height": 1280
-          }
-        },
-        {
-          "url": "https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/f6f4265c9b127edf8f0cad693e3241131a3dbace762b9d200cf7ac9f78400bfa.jpg",
-          "status": 200,
-          "bytes": 225794,
-          "sha256": "f6f4265c9b127edf8f0cad693e3241131a3dbace762b9d200cf7ac9f78400bfa",
-          "image_decoded": {
-            "width": 1344,
-            "height": 1008
+            "width": 1620,
+            "height": 540
           }
         }
       ]
     },
+    "new_package_downloads": {
+      "applicable": false,
+      "reason": "No installer, Release asset or downloadable package introduced."
+    },
     "resolved_prepublication_findings": [
-      "Initial test searched a synonym absent from the source catalogue; corrected the test to use its actual output-shaft label.",
-      "Browser testing found that the shared runtime remapped an original-Site anchor to the module itself. Replaced the photo entry with a direct window.open button; repeated browser checks passed."
+      "Scoped the test resume selector to the open dialog because the page also has a same-named pause/resume control. No product change was required."
     ]
   },
   "adaptations": [
-    "Excluded three uploaded field photographs before source/web copy and deduplication; original Site remains the photo entry.",
-    "Preserved 25 allowed original files byte-for-byte; all 10 embedded model decals match the separate schematic assets.",
-    "Resolved dynamic plate/image paths, enabled anonymous image loading, and clarified the guide for the hosted version.",
-    "Original Sites source repository and access settings were not changed."
+    "Archived all five original runtime files byte-for-byte; the background image uses the existing content-hash asset store.",
+    "No game logic changes; the shared build supplies path adaptation and per-module browser storage.",
+    "Excluded original platform configuration. No original Sites pushes or access changes."
   ],
   "limitations": [
-    "The saved source contains static runtime files, not a separate editable development/build project.",
-    "Model geometry, internal assemblies and animation distances are instructional approximations; equipment specifications and operating procedures were not validated.",
-    "Headless Chromium checks include an emulated 390px touch viewport and software rendering, not physical phone GPUs.",
-    "Uploaded field photos and original browser records are excluded."
+    "The saved commit contains static runtime files without a separate development/build project.",
+    "The 390px touch check uses emulated Chromium, not physical devices.",
+    "Daily tasks follow the device date; this run checks the current task, not every calendar date or every later stage.",
+    "Original browser save data was not imported."
   ],
   "uncompleted": {
     "new_blockers": [],
@@ -620,7 +488,7 @@
     "notify": true,
     "reason": "New tool synchronized and verified online",
     "modules": [
-      "m165"
+      "m166"
     ],
     "channel": "automation result only"
   }
