@@ -5,3 +5,33 @@ dialog{padding:0;max-width:min(580px,calc(100vw - 28px));width:550px;max-height:
 @media(max-width:980px){.wrap{width:calc(100% - 44px)}.modecard{gap:9px;padding:13px 10px}.modeIcon{width:43px;height:43px}.topin{gap:14px}.top nav{padding-left:13px}.modes{gap:11px}.desc{font-size:12px}}
 @media(max-width:680px){.wrap{width:calc(100% - 22px)}.topin{height:63px;gap:5px}.brand{gap:4px}.brand-icon{width:35px;height:39px}.brand h1{font-size:24px;margin-bottom:4px}.brand #wordmark,.brand #wordmark canvas{height:6px}.top nav{gap:5px;border:0;padding:0}.navbtn,.iconbtn{width:31px;height:31px;padding:0;box-shadow:none}.navbtn span,.currency span{display:none}.currency{gap:3px;padding:0 4px;height:27px}.currency i{width:15px;height:17px}.currency b{font-size:14px}.wallet{gap:4px;margin:0 2px}.iconbtn strong{font-size:14px;line-height:16px;width:19px;height:19px}.game{margin-top:14px;border-width:2px;box-shadow:3px 4px #ab8d83;border-radius:9px}.gamebar{height:32px;padding:0 8px}.zone{gap:6px;font-size:13px}.world{font-size:10px}.gamebar-right{gap:4px;font-size:12px}.scene{height:clamp(248px,64vw,330px)}.board{transform:scale(.79);transform-origin:top left;top:9px;left:9px}#goalHud{font-size:11px;right:7px;top:9px}.controlbar{padding:10px 9px 12px;gap:8px;min-height:65px;flex-wrap:wrap}.controlhint{gap:6px}.keyboard{width:25px}.controlhint b{font-size:13px}.controlhint p{font-size:10px}.action{padding:0 11px;min-width:98px;height:37px;gap:5px}.action b{font-size:15px}.meterbox{width:47px}.metertext{font-size:9px;gap:2px}.meter{gap:1px;padding:1px;height:9px}.meter span:nth-child(even){display:none}.under{margin:17px 0 18px}.sectionTitle{margin-bottom:9px}.titleText{gap:6px}.titleText h2{font-size:18px}.titleText i{width:22px;height:22px}.titleText small{font-size:8px}.character{font-size:11px;height:27px;gap:3px;padding:2px 5px}.character i{width:16px;height:20px}.modes{grid-template-columns:1fr;gap:8px}.modecard{min-height:65px;padding:8px 14px;gap:13px}.modeIcon{width:43px;height:43px}.cardtext{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:9px}.cardtext b{grid-row:1;grid-column:1;font-size:18px}.carden{font-size:9px}.desc{grid-column:1/3;margin:0;font-size:12px}.radio{right:12px;top:calc(50% - 5px)}.scenehint{font-size:10px;bottom:5px}.modalhead{padding:11px 13px}#modalBody{padding:13px}.inventory{gap:6px}.option{padding:4px;gap:3px}.option i{width:29px}.option .itemname{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* 山地路线与补给手册 */
+.expedition{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,20%,248px)}
+.expedition .scene{height:clamp(358px,35vw,472px)}
+.fieldbook{display:flex;flex-direction:column;gap:15px;padding:18px 16px;background-color:#fff8e9;background-image:repeating-linear-gradient(0deg,transparent 0 17px,#dabaa125 17px 18px);border-left:2px solid var(--edge)}
+.bookhead{display:flex;gap:10px;align-items:center}
+.bookhead i{width:34px;height:34px;display:block}
+.bookhead h2{font-size:22px;letter-spacing:1px;margin:0;font-weight:950}
+.bookhead .carden{color:#9d6b62;font-size:10px}
+.zoneTrack{padding:10px 11px;background:#f2ecd9;border:1px solid #c7b391;border-radius:5px}
+.tracktext,.provisionHead,.routeInfo{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tracktext{font-size:13px}.tracktext b{color:#874d60}
+.trailbar{height:8px;margin:7px 0 4px;background:#d8cab1;border-radius:2px;overflow:hidden}.trailbar span{display:block;height:100%;background:#d37c91}
+#campName,.provisionHead small,.routeInfo small{font-size:12px;color:#826b68}
+.provisionHead{margin:0 0 -8px}.provisionHead b{font-weight:900}
+.supplyGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.supplyCard{border:1px solid #c6ac9f;border-bottom-width:2px;background:#fffaf4;border-radius:7px;padding:5px 0;display:grid;justify-items:center;gap:3px;font-weight:800;color:#654550;font-size:12px}
+.supplyCard:nth-child(1){background:#fff0cb}.supplyCard:nth-child(2){background:#ffe5e9}.supplyCard:nth-child(3){background:#e2f2f4}.supplyCard:nth-child(4){background:#eae4f5}
+.supplyCard i{width:28px;height:28px}.supplyCard:hover{outline:1px solid #98727c}
+.routeInfo{margin-top:auto;flex-wrap:wrap;padding-top:9px;border-top:1px dashed #b49b90;font-size:13px}
+.switchRoute{padding:3px 6px;font-size:12px;font-weight:850;border:1px solid #926678;background:#ffe3ea;border-radius:4px}
+.switchRoute:disabled{display:none}
+#gearHud{position:absolute;left:16px;bottom:12px;background:#fff7e8e8;color:#57484b;font-size:12px;font-weight:800;border:1px solid #a48a85;border-radius:4px;padding:3px 7px;pointer-events:none}#gearHud:empty{display:none}
+#callout{top:12%;max-width:75%;width:max-content;pointer-events:none;font-size:clamp(15px,1.35vw,22px)}
+#sceneHint{max-width:85%;white-space:normal;text-align:center}
+.guideList{display:grid;gap:8px}.guideRow{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;border:1px solid #d5bdad;background:#fff6e8;border-radius:7px;padding:8px}.guideRow i{width:35px;height:35px}.guideRow p{font-size:13px;color:#745f66;margin:2px 0 0!important}
+.game:fullscreen .expedition,.game.mobilefull .expedition{flex:1;min-height:0}.game:fullscreen .expedition .scene,.game.mobilefull .expedition .scene{height:100%}
+@media(max-width:900px) and (min-width:681px){.fieldbook{padding:12px;gap:9px}.expedition{grid-template-columns:minmax(0,1fr) 185px}}
+@media(max-width:680px){.expedition{display:flex;flex-direction:column}.expedition .scene{height:clamp(334px,54svh,530px)}.fieldbook{flex-direction:row;gap:7px;align-items:center;border-left:0;border-top:1px solid #baaaa0;padding:5px 8px}.bookhead,.zoneTrack,.provisionHead{display:none}.supplyGrid{display:flex;gap:5px}.supplyCard{padding:3px;border:1px solid #b99e8c}.supplyCard i{height:17px;width:17px}.supplyCard span{display:none}.routeInfo{border:0;margin:0 0 0 auto;padding:0;gap:5px;font-size:11px}.routeInfo small{font-size:10px}.switchRoute{font-size:11px}.game:fullscreen .scene,.game.mobilefull .scene{flex:1}#gearHud{left:6px;bottom:8px;font-size:10px}#callout{top:25%;font-size:15px}.scenehint{bottom:4px}}
+.guideList + .smallNote{margin-top:12px!important}

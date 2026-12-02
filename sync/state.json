@@ -384,10 +384,15 @@
       "version": 1
     },
     "appgprj_6b101012c0e4819182c4034f8a0b9736": {
-      "version": 1
+      "version": 2
     }
   },
-  "pending_verification": {},
+  "pending_verification": {
+    "appgprj_6b101012c0e4819182c4034f8a0b9736": {
+      "module": "m166",
+      "version": 2
+    }
+  },
   "verified": {
     "appgprj_6afbcd27f570819193859b4c241e9f8c": {
       "module": "m143",
