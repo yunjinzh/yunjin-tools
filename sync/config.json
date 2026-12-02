@@ -91,6 +91,19 @@
         "cores/tray-metal.jpg"
       ],
       "reason": "Original uploaded classroom video, core photograph, cropped photo textures, and the original specimen script containing six embedded photograph textures. A sanitized specimen script preserves meshes and renderer code separately."
+    },
+    "appgprj_6b0f7cdda5648191820aaf14401b84da": {
+      "source": [
+        "dist/photos/ref1.jpg",
+        "dist/photos/ref2.jpg",
+        "dist/photos/ref3.jpg"
+      ],
+      "web": [
+        "photos/ref1.jpg",
+        "photos/ref2.jpg",
+        "photos/ref3.jpg"
+      ],
+      "reason": "Three uploaded field photographs. Reconstructed model, schematic decals and rendered teaching plates are retained; field photos remain accessible at the original Site."
     }
   },
   "publish_to": "main",

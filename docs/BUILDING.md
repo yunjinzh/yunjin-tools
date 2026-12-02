@@ -197,3 +197,11 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 10 个上传素材文件及脚本中嵌入的六张照片纹理不进入公开仓库；原照操作链接原站，近观采用示意材质。`sources/m164/dist/specimen.sanitized.js` 为保留模型及渲染代码的脱敏副本，其他允许归档的文件保持原样。运行 `python scripts/restore_assets.py m164` 后，执行 `python scripts/prepare_strata_classroom.py --source sources/m164/dist --output /tmp/strata-classroom-web` 可重建静态适配。详见[同步说明](../sources/m164/MIGRATION-NOTES.md)。
 
 运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/strata-classroom.mjs` 检查主要教学操作、本机换展保存与实际作品包下载、390px 视口及 WebGL 禁用后的软件渲染。`APP_URL` 指定实际 Pages 根入口，`OUTPUT_DIR` 指定临时结果目录；线上不替换资源。模型与案例数据用于教学示意，未验证真实手机 GPU 性能。
+
+## 盘古 SDL-A1/100 · 钻机交互学习手册（m165）
+
+第 1 版来自提交 `c17aa5c53842702ca422d49e856873faffe53aad`，提供整机识读、53 件部件拆解、剖切、四段作业动画及六题识图自测。保存提交只有静态运行文件，没有独立开发构建工程。原始代码、模型、示意标识和六张三维图版归档在 [sources/m165](../sources/m165/)；Three.js r160 的 MIT 许可随脚本保留。
+
+三张用户上传现场照片在源码及网页中持续排除；公开版实拍入口打开原站。发布副本适配动态图片路径和跨域纹理加载，并修正指南中的离线文件表述。恢复去重资源后，运行 `python3 scripts/prepare_pangu_drill.py --source sources/m165/dist --output /tmp/pangu-drill-web` 可重建。详见[同步说明](../sources/m165/MIGRATION-NOTES.md)。
+
+运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/pangu-drill.mjs` 检查桌面与 390px 触控视口、软件渲染、部件与动画操作、答错反馈、成绩保存、图版和原站跳转。`APP_URL` 可指定实际 Pages 根入口；线上不替换资源。模型与运动属于教学示意，本次检查不验证实机尺寸、操作规程或真实手机 GPU 性能。

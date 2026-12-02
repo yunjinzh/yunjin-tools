@@ -2464,5 +2464,21 @@
     "migration": "web",
     "web": "web/m164",
     "entry": "index.html"
+  },
+  {
+    "id": "m165",
+    "name": "盘古 SDL-A1/100 · 钻机交互学习手册",
+    "description": "结合设备实拍与融探数字化钻机电子手册的三维结构学习、作业演示和识件练习。",
+    "category": "教学与实训",
+    "original_url": "https://pangu-drill-atlas.yunjinzh.chatgpt.site",
+    "original_status": "原站已保存发布版本；按同步检查范围验证",
+    "source": "sources/m165",
+    "source_project": "appgprj_6b0f7cdda5648191820aaf14401b84da",
+    "source_version": 1,
+    "source_commit": "c17aa5c53842702ca422d49e856873faffe53aad",
+    "kind": "web",
+    "migration": "web",
+    "web": "web/m165",
+    "entry": "index.html"
   }
 ]
