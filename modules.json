@@ -2480,5 +2480,21 @@
     "migration": "web",
     "web": "web/m165",
     "entry": "index.html"
+  },
+  {
+    "id": "m166",
+    "name": "跳蛋糕 · Cake Hop",
+    "description": "在草莓云岛蓄力起跳，收集蛋糕碎片，解锁甜点外观。",
+    "category": "游戏与娱乐",
+    "original_url": "https://cake-hop-sugar-isles.yunjinzh.chatgpt.site",
+    "original_status": "原站已保存发布版本；按同步检查范围验证",
+    "source": "sources/m166",
+    "source_project": "appgprj_6b101012c0e4819182c4034f8a0b9736",
+    "source_version": 1,
+    "source_commit": "468421f2e497a5041ef327ccd685f381c2bcace7",
+    "kind": "web",
+    "migration": "web",
+    "web": "web/m166",
+    "entry": "index.html"
   }
 ]

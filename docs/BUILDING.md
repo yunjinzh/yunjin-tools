@@ -205,3 +205,9 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 三张用户上传现场照片在源码及网页中持续排除；公开版实拍入口打开原站。发布副本适配动态图片路径和跨域纹理加载，并修正指南中的离线文件表述。恢复去重资源后，运行 `python3 scripts/prepare_pangu_drill.py --source sources/m165/dist --output /tmp/pangu-drill-web` 可重建。详见[同步说明](../sources/m165/MIGRATION-NOTES.md)。
 
 运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/pangu-drill.mjs` 检查桌面与 390px 触控视口、软件渲染、部件与动画操作、答错反馈、成绩保存、图版和原站跳转。`APP_URL` 可指定实际 Pages 根入口；线上不替换资源。模型与运动属于教学示意，本次检查不验证实机尺寸、操作规程或真实手机 GPU 性能。
+
+## 跳蛋糕 · Cake Hop（m166）
+
+第 1 版来自提交 `468421f2e497a5041ef327ccd685f381c2bcace7`，原始五个静态运行文件保存在 [sources/m166](../sources/m166/)。运行 `python3 scripts/restore_assets.py m166` 恢复背景图片，再通过 HTTP 静态服务器打开 `dist/index.html` 即可运行；无独立构建工程、后端或外部 API。发布副本保留游戏逻辑，由统一构建处理资源路径与本机存储隔离。
+
+运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/cake-hop.mjs` 检查自由跳跃、失败重试、闯关奖励、商店与换装、每日任务、暂停、存档回读和 390px 触控布局。`APP_URL` 指定真实 Pages 根入口，`OUTPUT_DIR` 指定临时报告目录；线上检查不替换资源。每日任务按设备本地日期轮换，原站与 Pages 的浏览器进度不自动互通。详见[同步说明](../sources/m166/MIGRATION-NOTES.md)。
