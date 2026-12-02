@@ -208,6 +208,6 @@ Pages 保留原图对照、环绕、地面步行、观察点与 78 秒路线导�
 
 ## 跳蛋糕 · Cake Hop（m166）
 
-当前同步第 2 版「蛋糕山大冒险」，源提交 `855f85ae3b510144f7e858a56b0dfb9db7f04f8f`。原始六个静态文件保存在 [sources/m166](../sources/m166/)，包括两个背景。运行 `python3 scripts/restore_assets.py m166` 后，通过 HTTP 静态服务器打开 `dist/index.html` 即可运行；没有独立构建工程、后端或外部 API。发布副本保留游戏逻辑，由统一构建处理资源路径与本机存储隔离。
+当前同步第 3 版「蛋糕山大冒险」，源提交 `2b289fd02dacc0075e1255319ac5260c09c4ac77`。原始六个静态文件保存在 [sources/m166](../sources/m166/)，包括两个背景。运行 `python3 scripts/restore_assets.py m166` 后，通过 HTTP 静态服务器打开 `dist/index.html` 即可运行；没有独立构建工程、后端或外部 API。发布副本仅适配带模块前缀的跨标签页存储事件键；执行 `python3 scripts/prepare_cake_hop.py --source sources/m166/dist --output /tmp/cake-hop-web` 可重建，统一构建继续处理资源路径与存储隔离。
 
-新版加入向上攀登、岔路、弹簧、火箭、护盾及磁铁，继续使用原存储键和 m166 编号。运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/cake-hop.mjs` 检查新机制、奖励结算、商店与换装、每日任务、暂停、存档回读、旧格式存档兼容及 390px 触控布局。`APP_URL` 指定真实 Pages 根入口，`OUTPUT_DIR` 指定临时报告目录；线上检查不替换资源。每日任务按设备本地日期轮换，原站与 Pages 的浏览器进度不自动互通。详见[同步说明](../sources/m166/MIGRATION-NOTES.md)。
+新版改进蓄力反馈、短按保护、键盘与触控布局、弹窗返回和多标签页存档合并，保留攀登、岔路和四种道具，继续使用原存储键和 m166 编号。运行 `CHROMIUM_PATH=/usr/bin/chromium node tests/cake-hop.mjs` 检查玩法、奖励结算、商店与换装、每日任务、旧存档兼容、多标签页同步与存储回退，以及 320px、390px 和横屏布局。`APP_URL` 指定真实 Pages 根入口，`OUTPUT_DIR` 指定临时报告目录；线上检查不替换资源。每日任务按设备本地日期轮换，原站与 Pages 的浏览器进度不自动互通。详见[同步说明](../sources/m166/MIGRATION-NOTES.md)。

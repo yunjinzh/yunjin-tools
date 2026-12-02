@@ -16,7 +16,7 @@ const browser = await chromium.launch({
   ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } } : {})
 });
 
-async function open(mobile, legacySave = null) {
+async function open(mobile, legacySave = null, options = {}) {
   const context = await browser.newContext({
     viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 960 },
     hasTouch: mobile, isMobile: mobile, serviceWorkers: 'block', reducedMotion: 'reduce'
@@ -28,7 +28,9 @@ async function open(mobile, legacySave = null) {
     if (!localStorage.getItem('yunjin:m166:cakeHopSugarIslesV1'))
       localStorage.setItem('yunjin:m166:cakeHopSugarIslesV1', JSON.stringify(fixture));
   }, legacySave);
-  if (local) await page.route('https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/**', route => {
+  if (options.noLocks) await context.addInitScript(() => Object.defineProperty(navigator, 'locks', {value: undefined}));
+  if (options.noStorage) await context.addInitScript(() => { Storage.prototype.setItem = function() { throw new DOMException('Storage blocked by test', 'SecurityError'); }; });
+  if (local) await context.route('https://raw.githubusercontent.com/yunjinzh/yunjin-tools/main/assets/**', route => {
     const file = path.join(root, 'assets', path.basename(new URL(route.request().url()).pathname));
     return fs.existsSync(file) ? route.fulfill({ path: file, headers: { 'Access-Control-Allow-Origin': '*' } }) : route.abort();
   });
@@ -45,6 +47,8 @@ async function open(mobile, legacySave = null) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   return { context, page, errors, failures };
 }
+
+async function settled(page) { await page.waitForFunction(() => !writingSave && pendingWrites.length === 0); }
 
 // Read the visible trajectory's prediction to aim; do not alter game state,
 // rewards, saves or clock. Every jump uses real keyboard, mouse or touch input.
@@ -85,7 +89,7 @@ async function jump(page, method = 'keyboard', pauseBoost = false) {
   if (pauseBoost) {
     await page.waitForFunction(() => state === 'boost');
     await page.locator('#pauseBtn').click();
-    await expect(page.locator('#modalTitle')).toHaveText('休息一口');
+    await expect(page.locator('#modalTitle')).toHaveText('游戏已暂停');
     const paused = await page.evaluate(() => ({ ...runner, score, ride: { ...ride } }));
     await page.waitForTimeout(200);
     assert.deepEqual(await page.evaluate(() => ({ ...runner, score, ride: { ...ride } })), paused);
@@ -101,7 +105,7 @@ async function jump(page, method = 'keyboard', pauseBoost = false) {
 async function miss(page) {
   const before = await page.evaluate(() => ({ score, shield: pack.shield }));
   await page.locator('#play').focus(); await page.keyboard.down('Space');
-  await page.waitForTimeout(30); await page.keyboard.up('Space');
+  await page.waitForTimeout(210); await page.keyboard.up('Space');
   if (before.shield) {
     await page.waitForFunction(() => state === 'rescue', null, { timeout: 10000 });
     await page.waitForFunction(() => state === 'stand');
@@ -120,6 +124,8 @@ async function desktop() {
     await expect(page.locator('#modalTitle')).toHaveText('沿途补给');
     assert.equal(await page.locator('.guideRow').count(), 4);
     await page.locator('#closeDialog').click();
+    await expect(page.locator('#modalTitle')).toHaveText('登山指南');
+    await page.locator('#closeDialog').click();
     await page.locator('#soundBtn').click();
     await expect(page.locator('#soundBtn')).toHaveAttribute('aria-label', '开启音效');
     await page.locator('#closetBtn').click();
@@ -128,16 +134,16 @@ async function desktop() {
     await expect(page.locator('#avatarName')).toHaveText('白衣女孩');
     await page.locator('#shopBtn').click();
     await page.getByRole('button', { name: /薄荷汽水/ }).click();
-    await expect(page.locator('#modalBody')).toContainText('还差 24 枚金币');
+    await expect(page.locator('#modalBody')).toContainText('还差 24 金币');
     assert.equal(await page.evaluate(() => save.coins), 0);
     await page.locator('#closeDialog').click();
     checks.push('Climbing help and four supply guides, audio preference, free character choice and insufficient-balance protection');
 
-    await expect(page.locator('#routeName')).toHaveText('布丁弹簧');
+    await expect(page.locator('#routeName')).toContainText('布丁弹簧');
     await page.locator('#routeBtn').click();
-    await expect(page.locator('#routeName')).toHaveText('糖心金币 ×3');
-    await page.locator('#play').focus(); await page.keyboard.press('ArrowRight');
-    await expect(page.locator('#routeName')).toHaveText('布丁弹簧');
+    await expect(page.locator('#routeName')).toContainText('糖心金币 ×3');
+    await page.locator('#play').focus(); await page.keyboard.press(await page.evaluate(() => routeOptions().find(p=>!p.alt).x < routeOptions().find(p=>p.alt).x ? 'ArrowLeft' : 'ArrowRight'));
+    await expect(page.locator('#routeName')).toContainText('布丁弹簧');
     const spring = await jump(page, 'keyboard', true);
     assert.equal(spring.score, 4); assert.equal(spring.pack.shield, true);
     await miss(page);
@@ -155,7 +161,9 @@ async function desktop() {
     assert.ok(await page.evaluate(() => camera < -400));
     checks.push('Button/keyboard route choice, spring advances three assisted layers, mid-boost pause/resume, shield rescue, five-layer magnet collects both branches, rocket advances five layers and reaches next camp');
     await page.locator('[data-mode=level]').click();
-    await expect(page.locator('#modalTitle')).toHaveText('切换游戏模式？');
+    await expect(page.locator('#modalTitle')).toHaveText('选择关卡');
+    await page.getByRole('button', { name: '挑战第 1 关', exact: true }).click();
+    await expect(page.locator('#modalTitle')).toHaveText('结束本局并开始第 1 关？');
     await page.getByRole('button', { name: '继续本局', exact: true }).click();
     let inputs = 0;
     while (await page.evaluate(() => score < 50)) {
@@ -176,7 +184,7 @@ async function desktop() {
     await page.getByRole('button', { name: '再跳一次', exact: true }).click();
     assert.equal(await page.evaluate(() => state), 'stand');
     await page.locator('[data-mode=level]').click();
-    await expect(page.getByRole('button', { name: '第 2 关', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: /^第 2 关，/ })).toBeDisabled();
     await page.getByRole('button', { name: '挑战第 1 关', exact: true }).click();
     let stageInputs = 0;
     while (await page.evaluate(() => state !== 'won')) { assert.ok(stageInputs++ < 10); await jump(page); }
@@ -185,18 +193,20 @@ async function desktop() {
     assert.equal(await page.evaluate(() => save.maxLevel), 2);
     assert.equal(await page.evaluate(() => score), 8);
     assert.equal(await page.evaluate(() => ride), null);
-    await page.getByRole('button', { name: '返回起点', exact: true }).click();
+    await page.locator('#modalBody').getByRole('button', { name: '返回起点', exact: true }).click();
     checks.push('Failure preserves rewards/best score; retry; stage stops at exactly eight layers despite the rocket pickup, double reward and next-stage unlock');
 
     await page.locator('#shopBtn').click();
     const coins = await page.evaluate(() => save.coins);
     await page.getByRole('button', { name: /蜜桃奶霜/ }).click();
+    await settled(page);
     assert.equal(await page.evaluate(() => save.coins), coins - 12);
     await page.getByRole('button', { name: '蛋糕外观', exact: true }).click();
     await page.getByRole('button', { name: /月光芋云/ }).click();
+    await settled(page);
     assert.deepEqual(await page.evaluate(() => [save.shards, save.cake]), [0, 'ube']);
     await page.getByRole('button', { name: /星糖莓塔/ }).click();
-    await expect(page.locator('#modalBody')).toContainText('还差 6 个蛋糕碎片');
+    await expect(page.locator('#modalBody')).toContainText('还差 6 碎片');
     await page.locator('#closeDialog').click();
     await page.locator('[data-mode=daily]').click();
     await expect(page.locator('#modalTitle')).toHaveText('每日挑战');
@@ -209,6 +219,7 @@ async function desktop() {
     }
     await expect(page.locator('#modalTitle')).toHaveText('今日挑战完成！');
     await page.getByRole('button', { name: '领取限定动态皮肤', exact: true }).click();
+    await settled(page);
     const completed = await page.evaluate(() => JSON.parse(JSON.stringify(save)));
     assert.ok(completed.earned.includes(dailyTask.date));
     assert.ok(completed.claimed.includes(dailyTask.date));
@@ -237,13 +248,13 @@ async function mobile() {
       return { x: r.left + (p.x + W / 2) / W * r.width, y: r.top + (p.y + worldY() - 12) / H * r.height };
     });
     await page.touchscreen.tap(alternate.x, alternate.y);
-    await expect(page.locator('#routeName')).toHaveText('糖心金币 ×3');
+    await expect(page.locator('#routeName')).toContainText('糖心金币 ×3');
     assert.equal(await page.evaluate(() => score), 0);
     await page.locator('#routeBtn').tap();
     await jump(page, 'touch');
     assert.equal(await page.evaluate(() => score), 4);
     await page.locator('#pauseBtn').tap();
-    await expect(page.locator('#modalTitle')).toHaveText('休息一口');
+    await expect(page.locator('#modalTitle')).toHaveText('游戏已暂停');
     await page.locator('#modalBody').getByRole('button', { name: '继续游戏', exact: true }).tap();
     await page.locator('#closetBtn').tap();
     await page.getByRole('button', { name: /白衣女孩/ }).tap();
@@ -268,23 +279,157 @@ async function compatibility() {
     await expect(page.locator('#shards')).toHaveText('2');
     await expect(page.locator('#record')).toHaveText('最佳 51');
     await page.locator('[data-mode=level]').click();
-    await expect(page.getByRole('button', { name: '第 3 关', exact: true })).toBeEnabled();
-    await expect(page.getByRole('button', { name: '第 4 关', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: /^第 3 关，/ })).toBeEnabled();
+    await expect(page.getByRole('button', { name: /^第 4 关，/ })).toBeDisabled();
     await page.locator('#closeDialog').click();
     await page.locator('#closetBtn').click();
     await page.getByRole('button', { name: '我的皮肤', exact: true }).click();
     await expect(page.getByRole('button', { name: /星糖流光 · 11.30/ })).toBeEnabled();
     await page.locator('#closeDialog').click();
     await page.locator('#soundBtn').click();
+    await settled(page);
     await page.reload();
     assert.deepEqual(await page.evaluate(() => JSON.parse(JSON.stringify(save))), { ...fixture, sound: true });
     assert.deepEqual(errors, []); assert.deepEqual(failures, []);
     results.push({ name: 'v1-save-compatibility', ok: true, syntheticFixture: true,
-      checks: ['V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V2 load and save'], errors, failures });
+      checks: ['V1 balances, best scores, level unlocks, owned/equipped appearances and prior daily rewards survive V3 load and save'], errors, failures });
   } finally { await context.close(); }
 }
 
-try { await desktop(); await mobile(); await compatibility(); }
+async function revisedControls() {
+  const { context, page, errors, failures } = await open(false);
+  try {
+    await page.locator('#mainBtn').click();
+    assert.deepEqual(await page.evaluate(() => [state, score]), ['stand', 0]);
+    await expect(page.locator('#controlTitle')).toHaveText('按住久一点');
+    const timing = await page.evaluate(() => (2 - idealCharge()) * PHYS.chargeTime * 1000);
+    await page.locator('#play').focus();
+    await page.keyboard.down('Space');
+    await page.waitForTimeout(timing - 5);
+    await expect(page.locator('#meter')).toHaveAttribute('data-phase', 'safe');
+    await expect(page.locator('#meter')).toHaveAttribute('aria-valuetext', /可以松手/);
+    await page.keyboard.up('Space');
+    await page.waitForFunction(() => state === 'stand' && score === 4);
+    await page.keyboard.press('p');
+    await expect(page.locator('#modalTitle')).toHaveText('游戏已暂停');
+    await page.getByRole('button', { name: '从起点重玩', exact: true }).click();
+    await expect(page.locator('#modalTitle')).toHaveText('从本局起点重玩？');
+    await page.locator('#closeDialog').click();
+    await expect(page.locator('#modalTitle')).toHaveText('游戏已暂停');
+    await page.keyboard.press('p');
+    assert.equal(await page.evaluate(() => score), 4);
+    await page.locator('#helpBtn').click();
+    await page.getByRole('button', { name: '查看四种道具', exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#modalTitle')).toHaveText('登山指南');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => dialog.open), false);
+    await page.locator('#soundBtn').focus();
+    const before = await page.evaluate(() => save.sound);
+    await page.keyboard.press('Space');
+    await settled(page);
+    assert.equal(await page.evaluate(() => save.sound), !before);
+    assert.equal(await page.evaluate(() => state), 'stand');
+    const layouts = [];
+    for (const viewport of [{width:320,height:640}, {width:390,height:844}, {width:844,height:390}]) {
+      await page.setViewportSize(viewport);
+      const dimensions = await page.evaluate(() => {
+        const a = document.querySelector('#mainBtn').getBoundingClientRect();
+        const b = document.querySelector('#routeBtn').getBoundingClientRect();
+        return { overflow: document.documentElement.scrollWidth > innerWidth,
+          action: {width:a.width,height:a.height}, route: {width:b.width,height:b.height},
+          scene: document.querySelector('#scene').getBoundingClientRect().height };
+      });
+      assert.equal(dimensions.overflow, false);
+      assert.ok(dimensions.action.height >= 44 && dimensions.scene >= 200);
+      layouts.push({viewport,...dimensions});
+      await page.screenshot({path:path.join(output, `layout-${viewport.width}.png`),fullPage:true});
+    }
+    await page.locator('#fullBtn').click();
+    await page.waitForFunction(() => !!document.fullscreenElement || document.querySelector('.game').classList.contains('mobilefull'));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.locator('#fullBtn').click();
+    await page.waitForFunction(() => !document.fullscreenElement && !document.querySelector('.game').classList.contains('mobilefull'));
+    assert.deepEqual(errors, []); assert.deepEqual(failures, []);
+    results.push({name:'v3-controls',ok:true,checks:['Short tap cancels jump; charge falls back into safe range with accessible feedback; pause/restart cancellation; nested guide back navigation; focused button keyboard activation; fullscreen round trip'],layouts,errors,failures});
+  } finally { await context.close(); }
+}
+
+async function multipleTabs(noLocks) {
+  const fixture={coins:24,shards:3,maxLevel:2,best:{free:8,level:8,daily:0},owned:['white','mix'],base:'boy',look:'white',cake:'mix',sound:true,earned:['2026-11-30'],claimed:[]};
+  const {context,page:a,errors,failures}=await open(false,fixture,{noLocks});
+  const b=await context.newPage();
+  b.on('pageerror',e=>errors.push(e.message));
+  b.on('response',r=>{if(r.status()>=400)failures.push({url:r.url().split('?')[0],status:r.status()});});
+  b.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')failures.push({url:r.url().split('?')[0],error:r.failure()?.errorText});});
+  try {
+    await b.goto(new URL('apps/m166/index.html',base).href);
+    await b.waitForFunction(()=>background.complete&&background.naturalWidth>0);
+    assert.equal(await a.evaluate(()=>!!navigator.locks),!noLocks);
+    await a.locator('#soundBtn').click();
+    await settled(a);
+    await expect(b.locator('#soundBtn')).toHaveAttribute('aria-label','开启音效');
+    for(const p of [a,b])await p.locator('#shopBtn').click();
+    await Promise.all([a.getByRole('button',{name:/蜜桃奶霜/}).click(),b.getByRole('button',{name:/蜜桃奶霜/}).click()]);
+    for(const p of [a,b]) {
+      await settled(p);
+      await expect(p.locator('#coins')).toHaveText('12');
+      await p.waitForFunction(()=>save.look==='peach');
+      assert.equal(await p.evaluate(()=>save.owned.filter(x=>x==='peach').length),1);
+    }
+    await b.getByRole('button',{name:/薄荷汽水/}).click();
+    await expect(b.locator('#modalBody')).toContainText('还差 12 金币');
+    await a.getByRole('button',{name:'蛋糕外观',exact:true}).click();
+    await a.getByRole('button',{name:/月光芋云/}).click();
+    await settled(a);
+    await expect(b.locator('#shards')).toHaveText('0');
+    await b.waitForFunction(()=>save.cake==='ube');
+    for(const p of [a,b]) {
+      await p.locator('#closeDialog').click();
+      await p.locator('#closetBtn').click();
+      await p.getByRole('button',{name:'我的皮肤',exact:true}).click();
+    }
+    // Two real click operations race for the same previously earned fixture reward.
+    await Promise.all([a.getByRole('button',{name:/2026-11-30 · 领取限定动态皮肤/}).click(),b.getByRole('button',{name:/2026-11-30 · 领取限定动态皮肤/}).click()]);
+    for(const p of [a,b]) {
+      await settled(p);
+      await p.waitForFunction(()=>save.claimed.includes('2026-11-30'));
+      assert.equal(await p.evaluate(()=>save.claimed.filter(x=>x==='2026-11-30').length),1);
+      assert.equal(await p.evaluate(()=>save.owned.filter(x=>x==='daily20261130').length),1);
+    }
+    await a.locator('#closeDialog').click();
+    await a.locator('#soundBtn').click();
+    await settled(a);
+    await b.waitForFunction(()=>save.sound);
+    const current=await a.evaluate(()=>copySave(save));
+    assert.equal(current.coins,12); assert.equal(current.shards,0);
+    await b.reload();await b.waitForFunction(()=>background.complete&&background.naturalWidth>0);
+    assert.deepEqual(await b.evaluate(()=>copySave(save)),current);
+    assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
+    results.push({name:noLocks?'multitab-indexeddb-fallback':'multitab-web-locks',ok:true,syntheticFixture:true,
+      checks:['Live preference and wallet events across tabs; simultaneous purchase charges once; insufficient funds rejected; appearance updates; old reward claimed once; preferences preserve wallet and unlocks; reload persistence'],errors,failures});
+  }finally{await context.close();}
+}
+
+async function blockedStorage(){
+  const {context,page,errors,failures}=await open(false,null,{noStorage:true});
+  try{
+    await page.locator('#soundBtn').click();await settled(page);
+    await expect(page.locator('#toast')).toContainText('进度仅在本次打开期间有效');
+    const landed=await jump(page);
+    await settled(page);
+    assert.equal(landed.score,4);assert.ok(landed.coins>0);
+    await page.locator('#soundBtn').click();await settled(page);
+    assert.equal(await page.evaluate(()=>save.coins),landed.coins);
+    await page.reload();await page.waitForFunction(()=>background.complete&&background.naturalWidth>0);
+    assert.equal(await page.evaluate(()=>save.coins),0);
+    assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
+    results.push({name:'blocked-storage',ok:true,checks:['Storage denial warns once and keeps in-session rewards while allowing play; reload starts with defaults'],errors,failures});
+  }finally{await context.close();}
+}
+
+const suites={desktop,mobile,compatibility,controls:revisedControls,multitab:()=>multipleTabs(false),fallback:()=>multipleTabs(true),blocked:blockedStorage};
+try { for(const name of (process.env.CASES||Object.keys(suites).join(',')).split(',')) await suites[name](); }
 catch (e) { results.push({ ok: false, error: e.message, stack: e.stack }); process.exitCode = 1; }
 finally {
   await browser.close();
